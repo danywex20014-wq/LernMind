@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LernMind - Bienestar Digital</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo" onclick="mostrarSeccion('inicio')">
+            <h1>🧠 LernMind</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><button onclick="mostrarSeccion('inicio')">Inicio</button></li>
+                <li><button onclick="mostrarSeccion('mod1')">Bienestar Digital</button></li>
+                <li><button onclick="mostrarSeccion('mod2')">Gestión del Tiempo</button></li>
+                <li><button onclick="mostrarSeccion('mod3')">Hábitos Saludables</button></li>
+                <li><button onclick="mostrarSeccion('mod4')">Ciberseguridad</button></li>
+                <li><button onclick="mostrarSeccion('mod5')">Bienestar Mental</button></li>
+                <li><button onclick="mostrarSeccion('creditos')">Créditos</button></li>
+            </ul>
+        </nav>
+        <button id="btn-lang" class="btn-lang" onclick="cambiarIdioma()">English</button>
+    </header>
+
+    <main class="content">
+
+        <!-- INICIO -->
+        <section id="inicio" class="modulo-card active">
+            <div class="hero">
+                <h2 data-es="Bienvenido a LernMind" data-en="Welcome to LernMind">Bienvenido a LernMind</h2>
+                <p data-es="Recurso multimedia educativo sobre bienestar digital para estudiantes universitarios." 
+                   data-en="Educational multimedia resource on digital wellbeing for university students.">
+                   Recurso multimedia educativo sobre bienestar digital para estudiantes universitarios.
+                </p>
+            </div>
+            
+            <div class="grid-modulos">
+                <div class="card" onclick="mostrarSeccion('mod1')">
+                    <h3>1. Bienestar Digital</h3>
+                    <p>Screen Time, Fatiga Visual y Hábitos Digitales.</p>
+                </div>
+                <div class="card" onclick="mostrarSeccion('mod2')">
+                    <h3>2. Gestión del Tiempo</h3>
+                    <p>Planificación, Técnica Pomodoro y Procrastinación.</p>
+                </div>
+                <div class="card" onclick="mostrarSeccion('mod3')">
+                    <h3>3. Hábitos Saludables</h3>
+                    <p>Higiene del Sueño, Postura y Ergonomía.</p>
+                </div>
+                <div class="card" onclick="mostrarSeccion('mod4')">
+                    <h3>4. Ciberseguridad</h3>
+                    <p>Contraseñas Seguras y Detección de Phishing.</p>
+                </div>
+                <div class="card" onclick="mostrarSeccion('mod5')">
+                    <h3>5. Bienestar Mental</h3>
+                    <p>Manejo del Estrés Digital, FOMO y Redes Sociales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 1 -->
+        <section id="mod1" class="modulo-card hidden">
+            <h2>Módulo 1: Bienestar Digital / Digital Wellbeing</h2>
+            <article class="subseccion">
+                <h3>1.1 Tiempo de Pantalla y Fatiga Digital (Screen Time & Digital Fatigue)</h3>
+                <p>El uso prolongado de dispositivos expone la vista a esfuerzo constante, derivando en el Síndrome de Visión por Computadora (CVS), sequedad ocular y fatiga acumulada.</p>
+            </article>
+            <article class="subseccion">
+                <h3>1.2 Hábitos Digitales Saludables (Healthy Digital Habits)</h3>
+                <p>Aplica la Regla 20-20-20: cada 20 minutos de uso de pantalla, mira un objeto a 20 pies (6 metros) de distancia durante 20 segundos.</p>
+            </article>
+            <div class="interactivo-box">
+                <h4>🎚️ Simulador: Horas de Pantalla vs. Nivel de Fatiga Visual</h4>
+                <label for="slider-fatiga">Horas diarias de uso: <strong id="val-horas">5</strong> hrs</label>
+                <input type="range" id="slider-fatiga" min="1" max="14" value="5" oninput="calcularFatiga(this.value)">
+                <div id="resultado-fatiga" class="indicador-resultado">Nivel de Fatiga: Moderado 🟡</div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 2 -->
+        <section id="mod2" class="modulo-card hidden">
+            <h2>Módulo 2: Gestión del Tiempo / Time Management</h2>
+            <article class="subseccion">
+                <h3>2.1 Planifica tu Tiempo (Planning Your Time)</h3>
+                <p>Aplica la Técnica Pomodoro y la Matriz de Eisenhower para priorizar tareas académicas según urgencia e importancia.</p>
+            </article>
+            <article class="subseccion">
+                <h3>2.2 Evitar la Procrastinación (Avoiding Procrastination)</h3>
+                <p>Gestiona notificaciones y crea bloques libres de distracciones para evitar la dispersión de la atención.</p>
+            </article>
+            <div class="interactivo-box">
+                <h4>⏱️ Temporizador de Estudio Pomodoro</h4>
+                <div id="timer-display" class="timer">25:00</div>
+                <div class="timer-controls">
+                    <button class="btn-primary" onclick="iniciarTimer()">Iniciar Bloque (25 min)</button>
+                    <button class="btn-secondary" onclick="pausarTimer()">Pausar</button>
+                    <button class="btn-secondary" onclick="reiniciarTimer()">Reiniciar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 3 -->
+        <section id="mod3" class="modulo-card hidden">
+            <h2>Módulo 3: Hábitos Saludables / Healthy Habits</h2>
+            <article class="subseccion">
+                <h3>3.1 Sueño y Tecnología (Sleep and Technology)</h3>
+                <p>La luz azul inhibe la melatonina. Se recomienda desconectar de pantallas 1 hora antes de ir a dormir.</p>
+            </article>
+            <article class="subseccion">
+                <h3>3.2 Actividad Física y Ergonomía (Physical Activity & Ergonomics)</h3>
+                <p>Mantén la postura erguida, apoya la espalda y ubica el borde superior del monitor al nivel de tus ojos.</p>
+            </article>
+            <div class="interactivo-box">
+                <h4>🃏 Tarjetas Interactivas de Ergonomía (Haz clic para voltear)</h4>
+                <div class="cards-container">
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">📐 Postura de Espalda</div>
+                            <div class="flip-card-back">Mantén la espalda apoyada firmemente a 90°-100°.</div>
+                        </div>
+                    </div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">👀 Altura de Pantalla</div>
+                            <div class="flip-card-back">El borde superior debe estar al nivel horizontal de tus ojos.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 4 -->
+        <section id="mod4" class="modulo-card hidden">
+            <h2>Módulo 4: Ciberseguridad Práctica / Cybersecurity</h2>
+            <article class="subseccion">
+                <h3>4.1 Contraseñas y Autenticación (Passwords & Authentication)</h3>
+                <p>Combina letras, números y símbolos. Habilita siempre la Verificación en Dos Pasos (2FA).</p>
+            </article>
+            <article class="subseccion">
+                <h3>4.2 Phishing y Estafas (Phishing & Scams)</h3>
+                <p>Revisa la dirección del remitente y desconfía de correos amenazantes que exijan tus datos institucionales.</p>
+            </article>
+            <div class="interactivo-box">
+                <h4>🛡️ Quiz Interactivo de Phishing</h4>
+                <p><strong>Caso:</strong> Recibes un correo con el asunto: <em>"Aviso urgente: Su cuenta institucional UNAD será bloqueada hoy. Ingrese sus claves aquí."</em></p>
+                <div class="quiz-buttons">
+                    <button class="btn-danger" onclick="validarQuiz(true)">Es Phishing / Fraude</button>
+                    <button class="btn-success" onclick="validarQuiz(false)">Es un Correo Legítimo</button>
+                </div>
+                <div id="quiz-resultado" class="indicador-resultado hidden"></div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 5 -->
+        <section id="mod5" class="modulo-card hidden">
+            <h2>Módulo 5: Bienestar Mental y Emocional / Mental Wellbeing</h2>
+            <article class="subseccion">
+                <h3>5.1 Estrés Digital y FOMO (Digital Stress & FOMO)</h3>
+                <p>Afronta la sobrecarga de información y el miedo a perderte de algo (FOMO) estableciendo pausas de desconexión.</p>
+            </article>
+            <article class="subseccion">
+                <h3>5.2 Redes Sociales y Autocuidado (Social Media & Self-Care)</h3>
+                <p>Promueve el consumo consciente de contenido y la desconexión programada antes de estudiar.</p>
+            </article>
+            <div class="interactivo-box">
+                <h4>📊 Test de Autoevaluación de Estrés Digital</h4>
+                <div class="checklist">
+                    <label><input type="checkbox" class="chk-estres" onchange="actualizarTest()"> Reviso el teléfono inmediatamente al despertar.</label><br>
+                    <label><input type="checkbox" class="chk-estres" onchange="actualizarTest()"> Siento ansiedad si no puedo revisar notificaciones.</label><br>
+                    <label><input type="checkbox" class="chk-estres" onchange="actualizarTest()"> Uso el celular mientras estudio o durante las comidas.</label>
+                </div>
+                <div id="test-resultado" class="indicador-resultado">Marca las casillas para calcular tu nivel.</div>
+            </div>
+        </section>
+
+        <!-- CRÉDITOS -->
+        <section id="creditos" class="modulo-card hidden">
+            <h2>Créditos y Referencias Académicas</h2>
+            <p><strong>Desarrollado por:</strong> Daniela Cristina Niño Sierra</p>
+            <p><strong>Curso:</strong> Aplicaciones Multimedia - Universidad Nacional Abierta y a Distancia (UNAD)</p>
+            <h3>Referencias Bibliográficas Consultadas (Norma APA):</h3>
+            <ul>
+                <li>National Institute of Standards and Technology. (2021). <em>Digital Identity Guidelines</em>. NIST Special Publication 800-63.</li>
+                <li>World Health Organization. (2020). <em>Guidelines on physical activity, sedentary behaviour and sleep</em>.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
