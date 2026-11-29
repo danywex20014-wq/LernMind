@@ -138,6 +138,32 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
 .cel-card{position:relative;background:#fff;border:3px solid #10B981;border-radius:28px;padding:30px 34px;max-width:420px;margin:20px;text-align:center;box-shadow:0 24px 50px -10px rgba(16,185,129,.45);animation:pop .6s}
 .cel-card h2{color:#047857;font-size:1.9rem;margin:8px 0}
 .cel-card p{color:var(--text-muted);margin-bottom:18px}
+
+/* ===== v1.0 (Fase 5) ===== */
+.tip-day{display:flex;align-items:center;gap:16px;margin:26px 0 4px;padding:16px 18px;background:linear-gradient(135deg,var(--lilac-soft),#fff);border:2px dashed var(--lilac);border-radius:var(--radius)}
+.tip-day .talk-skull{width:58px;height:58px}
+.tip-body{flex:1;min-width:0}
+.tip-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;color:var(--primary);font-size:.95rem}
+.tip-head .who{background:var(--primary);color:#fff;border-radius:20px;padding:2px 10px;font-size:.75rem}
+.tip-head .face{font-size:1.15rem}
+.tip-body p{color:var(--ink);font-weight:600;font-size:.93rem;margin-top:4px}
+.tip-add{flex:none;background:var(--primary);color:#fff;border:0;border-radius:20px;padding:9px 16px;font-weight:700;font-size:.82rem;cursor:pointer;transition:.2s}
+.tip-add:hover{background:var(--primary-hover);transform:translateY(-1px)}
+.tip-add.done{background:#10B981;cursor:default;transform:none}
+.plan-group{margin-bottom:18px}
+.plan-group h4{color:var(--primary);margin-bottom:8px}
+.plan-out{margin-top:8px;background:var(--lilac-soft);border:2px dashed var(--lilac);border-radius:16px;padding:18px}
+.plan-out ol{padding-left:22px;line-height:1.9;color:var(--ink);font-weight:600}
+.plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.plan-actions .btn[disabled]{opacity:.45;cursor:not-allowed}
+.mascot-card{display:flex;align-items:center;gap:16px;text-align:left;margin-top:8px;padding:14px;background:var(--lilac-soft);border-radius:16px}
+.mascot-card .talk-skull{width:70px;height:70px}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.flip-card:focus-visible{border-radius:var(--radius)}
+@media(min-width:901px) and (max-width:1500px){.nav-btn{padding:8px 8px;font-size:.78rem;gap:4px}nav{gap:1px}.brand{font-size:1.2rem}}
+@media(max-width:600px){.tip-day{flex-direction:column;text-align:center}.tip-head{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{header,footer,.mod-nav,.plan-actions,.tip-day,.toast,#plan-pick{display:none!important}body{padding-top:0;background:#fff}.tab-content{display:none!important}#plan{display:block!important}}
 </style>
 </head>
 <body>
@@ -190,6 +216,7 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
     <button class="nav-btn" data-tab="habitos"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-heart-pulse"/></svg><span>3. Hábitos</span></button>
     <button class="nav-btn" data-tab="ciberseguridad"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-shield-halved"/></svg><span>4. Ciberseguridad</span></button>
     <button class="nav-btn" data-tab="mental"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-brain"/></svg><span>5. Bienestar Mental</span></button>
+    <button class="nav-btn" data-tab="plan"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-circle-info"/></svg><span>Mi plan</span></button>
     <button class="nav-btn" data-tab="creditos"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-graduation-cap"/></svg><span>Créditos</span></button>
   </nav>
   <button class="lang-btn" onclick="toggleLanguage()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-globe"/></svg><span id="lang-label">EN</span></button>
@@ -226,9 +253,10 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
           <input type="range" id="fatigaRange" min="1" max="12" value="4" aria-label="Horas continuas de pantalla" oninput="actualizarFatiga(this.value)">
         </div>
         <p style="margin-top:10px;font-weight:700"><span id="horasVal">4</span> Horas continuas</p>
-        <div id="fatigaResult" class="result-badge" data-k="fat-mod" style="background:#FEF3C7;color:#92400E">Nivel de Fatiga: Moderado 🟡 - Aplica la regla 20-20-20.</div>
+        <div id="fatigaResult" aria-live="polite" class="result-badge" data-k="fat-mod" style="background:#FEF3C7;color:#92400E">Nivel de Fatiga: Moderado 🟡 - Aplica la regla 20-20-20.</div>
       </div></div>
   </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#7C3AED" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">👀</span></div><p data-k="c1">Pon una alarma cada 20 minutos y mira algo lejano durante 20 segundos. Tus ojos te lo agradecerán.</p></div><button class="tip-add" data-plan="0" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
   <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="tiempo"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
  
@@ -257,9 +285,10 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
         <button class="btn btn-secondary" onclick="pausarManual()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-pause"/></svg> Pausar</button>
         <button class="btn btn-secondary" onclick="reiniciarTimer()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-rotate-right"/></svg> Reiniciar</button>
       </div>
-      <div id="pomoMsg" class="result-badge" style="display:none"></div>
+      <div id="pomoMsg" aria-live="polite" class="result-badge" style="display:none"></div>
     </div>
   </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#F59E0B" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">⏱️</span></div><p data-k="c2">Antes de empezar, silencia las notificaciones y elige una sola tarea para tu próximo bloque de 25 minutos.</p></div><button class="tip-add" data-plan="3" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
   <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="habitos"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
  
@@ -277,6 +306,7 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
       <div class="flip-card-front"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true" style="font-size:2rem;color:var(--primary);margin-bottom:10px"><use href="#fa-moon"/></svg><h3>Luz Azul y Sueño</h3><p style="font-size:.8rem;margin-top:8px;color:var(--text-muted)">(Haz clic para voltear)</p></div>
       <div class="flip-card-back"><h4>Higiene del Sueño</h4><p style="font-size:.85rem;margin-top:8px">Evita pantallas 45 minutos antes de dormir para permitir la producción natural de melatonina.</p><div class="hab-ask"><p class="hab-q">¿Lo intentarás?</p><div class="hab-btns"><button class="hab-btn yes" onclick="habito(event,true)">¡Claro, lo intentaré!</button><button class="hab-btn no" onclick="habito(event,false)">Mejor no</button></div><p class="hab-reply"></p></div></div></div></div>
   </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#10B981" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">💪</span></div><p data-k="c3">Esta noche, carga el celular lejos de tu cama y apaga las pantallas 45 minutos antes de dormir.</p></div><button class="tip-add" data-plan="4" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
   <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="ciberseguridad"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
  
@@ -292,8 +322,9 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
       <button class="quiz-option" onclick="responderQuiz(false)">A) Hago clic de inmediato e ingreso mis claves para no perder mi cuenta.</button>
       <button class="quiz-option" onclick="responderQuiz(true)">B) Verifico la dirección del remitente y reporto el correo sospechoso.</button>
       <button class="quiz-option" onclick="responderQuiz(false)">C) Se lo reenvío a mis compañeros para ver si a ellos también les llegó.</button>
-      <div id="quiz-feedback" class="quiz-feedback"></div></div>
+      <div id="quiz-feedback" aria-live="polite" class="quiz-feedback"></div></div>
   </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#3B82F6" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">🛡️</span></div><p data-k="c4">Activa hoy la verificación en dos pasos (2FA) en tu correo universitario. Solo toma un par de minutos.</p></div><button class="tip-add" data-plan="6" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
   <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="mental"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
  
@@ -310,7 +341,7 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
     </div>
     <p style="margin-top:16px;font-weight:700">Nivel de Sobrecarga Digital:</p>
     <div class="progress-bar-container"><div id="progress-bar" class="progress-bar"></div></div>
-    <div id="mental-diagnosis" class="result-badge" data-k="men-ok" style="background:#D1FAE5;color:#065F46">Estado: Saludable 🟢 - Mantienes un equilibrio digital adecuado.</div>
+    <div id="mental-diagnosis" aria-live="polite" class="result-badge" data-k="men-ok" style="background:#D1FAE5;color:#065F46">Estado: Saludable 🟢 - Mantienes un equilibrio digital adecuado.</div>
     <div id="tips-wrap" class="tips-wrap" hidden>
       <button class="btn btn-primary" id="tipsBtn" data-k="tips-btn" onclick="toggleTips()">Pero puedes hacer esto 💜</button>
       <div id="tips-panel" class="tips-panel" hidden>
@@ -319,14 +350,56 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
       </div>
     </div>
   </div>
-  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="creditos"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+  <div class="tip-day"><span class="talk-skull" style="background:#F19CBF" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">💜</span></div><p data-k="c5">Elige un momento del día para desconectarte de las redes sociales, aunque sean solo 10 minutos.</p></div><button class="tip-add" data-plan="8" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="plan"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
  
+<section id="plan" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Mi Plan de Hábitos</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Elige los hábitos que quieres poner en práctica a partir de hoy. Tu plan se arma solo y puedes descargarlo.</p>
+  <div class="grid-2">
+    <div class="card" id="plan-pick"><h3>Elige tus hábitos</h3>
+      <div class="plan-group"><h4>Módulo 1: Bienestar Digital</h4>
+        <label class="check-item"><input type="checkbox" data-plan="0" onchange="renderPlan()"> <span data-k="p0">Aplicar la regla 20-20-20 mientras estudio.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="1" onchange="renderPlan()"> <span data-k="p1">Poner una alarma de descanso para no pasar muchas horas seguidas frente a la pantalla.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 2: Gestión del Tiempo</h4>
+        <label class="check-item"><input type="checkbox" data-plan="2" onchange="renderPlan()"> <span data-k="p2">Estudiar en bloques Pomodoro de 25 minutos.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="3" onchange="renderPlan()"> <span data-k="p3">Silenciar las notificaciones durante mis bloques de estudio.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 3: Hábitos Saludables</h4>
+        <label class="check-item"><input type="checkbox" data-plan="4" onchange="renderPlan()"> <span data-k="p4">Apagar las pantallas 45 minutos antes de dormir.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="5" onchange="renderPlan()"> <span data-k="p5">Hacer un estiramiento de cuello en mis pausas activas.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 4: Ciberseguridad Práctica</h4>
+        <label class="check-item"><input type="checkbox" data-plan="6" onchange="renderPlan()"> <span data-k="p6">Activar la verificación en dos pasos (2FA) en mi correo.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="7" onchange="renderPlan()"> <span data-k="p7">Verificar el remitente antes de abrir enlaces de correos urgentes.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 5: Bienestar Mental</h4>
+        <label class="check-item"><input type="checkbox" data-plan="8" onchange="renderPlan()"> <span data-k="p8">Reservar un momento diario para desconectarme de las redes sociales.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="9" onchange="renderPlan()"> <span data-k="p9">Hablar con alguien de confianza si siento sobrecarga digital.</span></label>
+      </div>
+    </div>
+    <div class="card"><h3>Tu plan personal</h3>
+      <p style="font-weight:700;margin:6px 0" id="plan-count" data-k="plan-count"></p>
+      <div class="progress-bar-container"><div id="plan-bar" class="progress-bar"></div></div>
+      <div class="plan-out" id="plan-out" aria-live="polite"></div>
+      <div class="plan-actions">
+        <button class="btn btn-primary" id="plan-dl" onclick="descargarPlan()">Descargar mi plan</button>
+        <button class="btn btn-secondary" id="plan-pr" onclick="window.print()">Imprimir</button>
+      </div>
+      <div class="mascot-card"><span class="talk-skull" aria-hidden="true"></span><div class="bubble" data-k="plan-say"></div></div>
+    </div>
+  </div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="creditos"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+
 <section id="creditos" class="tab-content" style="text-align:center">
   <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Información del Proyecto</h2>
   <div class="card" style="margin:20px auto 0;max-width:780px"><h3>LernMind - Recurso Multimedia Interactivo</h3>
     <p style="margin-top:12px"><strong>Asignatura:</strong> Aplicaciones Multimedia</p>
-    <p><strong>Fase:</strong> Fase 1 - Planificación y Estrategia de Diseño</p>
+    <p><strong>Fase:</strong> Versión 1.0 - Versión final (Fase 5)</p>
+    <p><strong>Autora:</strong> Daniela Cristina Niño Sierra</p>
     <p><strong>Semestre:</strong> Séptimo Semestre</p>
     <p><strong>Objetivo:</strong> Promover hábitos digitales saludables, ergonomía, gestión del tiempo y ciberseguridad en la comunidad universitaria.</p>
     <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
@@ -337,6 +410,7 @@ footer{text-align:center;padding:30px;color:var(--text-muted);border-top:2px sol
       <div class="art"><span class="ic ic-ghost" style="width:54px;color:var(--primary)"></span></div>
       <div class="art"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><use href="#horn-heart"/></svg></div>
     </div>
+    <div class="mascot-card" style="max-width:560px;margin:10px auto 14px"><span class="talk-skull" aria-hidden="true"></span><div><p><strong>Mascota:</strong> Lerni</p><p style="font-size:.9rem;color:var(--text-muted)">Lerni, la pequeña calavera lila que te acompaña, te felicita y te da un consejo en cada módulo.</p></div></div>
     <p><strong>Autoría:</strong> Todas las imágenes de este proyecto son de autoría propia, creadas en Adobe Illustrator.</p>
   </div>
   <div class="skull-talk thanks"><span class="talk-skull"></span><div class="bubble">¡Gracias por tomarte el tiempo de recorrer LernMind! Cuidar tu bienestar digital empieza con pasos como este. 💜</div></div>
@@ -368,6 +442,27 @@ const D={
     'men-ok':"Estado: Saludable 🟢 - Mantienes un equilibrio digital adecuado.",
     'men-mod':"Estado: Estrés Moderado 🟡 - Considera reducir el uso de pantallas en la noche.",
     'men-high':"Estado: Sobrecarga Digital Alta 🔴 - Aplica pausas de desconexión consciente.",
+    'c1':"Pon una alarma cada 20 minutos y mira algo lejano durante 20 segundos. Tus ojos te lo agradecerán.",
+    'c2':"Antes de empezar, silencia las notificaciones y elige una sola tarea para tu próximo bloque de 25 minutos.",
+    'c3':"Esta noche, carga el celular lejos de tu cama y apaga las pantallas 45 minutos antes de dormir.",
+    'c4':"Activa hoy la verificación en dos pasos (2FA) en tu correo universitario. Solo toma un par de minutos.",
+    'c5':"Elige un momento del día para desconectarte de las redes sociales, aunque sean solo 10 minutos.",
+    'plan-count':"",
+    'plan-say':"¡Cada hábito cuenta! Elige los que sientas posibles hoy y empieza poco a poco. 💜",
+    'plan-empty':"Aún no has elegido hábitos. Marca al menos uno para armar tu plan.",
+    'plan-title':"MI PLAN DE HÁBITOS - LernMind",
+    'plan-added':"Agregado a tu plan 💜",
+    'tip-added':"Agregado ✓",
+    'p0':"Aplicar la regla 20-20-20 mientras estudio.",
+    'p1':"Poner una alarma de descanso para no pasar muchas horas seguidas frente a la pantalla.",
+    'p2':"Estudiar en bloques Pomodoro de 25 minutos.",
+    'p3':"Silenciar las notificaciones durante mis bloques de estudio.",
+    'p4':"Apagar las pantallas 45 minutos antes de dormir.",
+    'p5':"Hacer un estiramiento de cuello en mis pausas activas.",
+    'p6':"Activar la verificación en dos pasos (2FA) en mi correo.",
+    'p7':"Verificar el remitente antes de abrir enlaces de correos urgentes.",
+    'p8':"Reservar un momento diario para desconectarme de las redes sociales.",
+    'p9':"Hablar con alguien de confianza si siento sobrecarga digital.",
     'pomo-done':"¡Tiempo completado! 🟢",
     'quiz-title':"¡Correcto!",
     'quiz-text':"¡Excelente! Detectaste el phishing y protegiste tu cuenta. ¡Estoy muy orgulloso de ti!",
@@ -398,6 +493,27 @@ const D={
     'men-ok':"Status: Healthy 🟢 - You keep an adequate digital balance.",
     'men-mod':"Status: Moderate Stress 🟡 - Consider reducing screen use at night.",
     'men-high':"Status: High Digital Overload 🔴 - Take mindful disconnection breaks.",
+    'c1':"Set an alarm every 20 minutes and look at something far away for 20 seconds. Your eyes will thank you.",
+    'c2':"Before you start, silence notifications and pick a single task for your next 25-minute block.",
+    'c3':"Tonight, charge your phone away from your bed and turn off screens 45 minutes before sleeping.",
+    'c4':"Turn on two-step verification (2FA) on your university email today. It only takes a couple of minutes.",
+    'c5':"Pick a time of day to disconnect from social media, even if it is just 10 minutes.",
+    'plan-count':"",
+    'plan-say':"Every habit counts! Pick the ones that feel possible today and start small. 💜",
+    'plan-empty':"You haven't chosen any habits yet. Check at least one to build your plan.",
+    'plan-title':"MY HABIT PLAN - LernMind",
+    'plan-added':"Added to your plan 💜",
+    'tip-added':"Added ✓",
+    'p0':"Apply the 20-20-20 rule while I study.",
+    'p1':"Set a break alarm so I do not spend many hours in a row in front of the screen.",
+    'p2':"Study in 25-minute Pomodoro blocks.",
+    'p3':"Silence notifications during my study blocks.",
+    'p4':"Turn off screens 45 minutes before sleeping.",
+    'p5':"Do a neck stretch during my active breaks.",
+    'p6':"Turn on two-step verification (2FA) on my email.",
+    'p7':"Check the sender before opening links in urgent emails.",
+    'p8':"Set aside a daily moment to disconnect from social media.",
+    'p9':"Talk to someone I trust if I feel digitally overloaded.",
     'pomo-done':"Time completed! 🟢",
     'quiz-title':"Correct!",
     'quiz-text':"Excellent! You spotted the phishing and protected your account. So proud of you!",
@@ -423,6 +539,19 @@ const D={
  
 /* ---------- Diccionario de contenido estático ES -> EN ---------- */
 const EN={
+  "Mi plan":"My plan",
+  "Mi Plan de Hábitos":"My Habit Plan",
+  "Elige los hábitos que quieres poner en práctica a partir de hoy. Tu plan se arma solo y puedes descargarlo.":"Choose the habits you want to start practicing today. Your plan builds itself and you can download it.",
+  "Elige tus hábitos":"Choose your habits",
+  "Tu plan personal":"Your personal plan",
+  "Descargar mi plan":"Download my plan",
+  "Imprimir":"Print",
+  "Tu consejo para hoy":"Your tip for today",
+  "Sumar a mi plan":"Add to my plan",
+  "Versión 1.0 - Versión final (Fase 5)":"Version 1.0 - Final version (Phase 5)",
+  "Autora:":"Author:",
+  "Mascota:":"Mascot:",
+  "Lerni, la pequeña calavera lila que te acompaña, te felicita y te da un consejo en cada módulo.":"Lerni, the little lilac skull who accompanies you, cheers you on and gives you a tip in every module.",
   "Inicio":"Home","1. Bienestar Digital":"1. Digital Wellbeing","2. Gestión Tiempo":"2. Time Mgmt","3. Hábitos":"3. Habits","4. Ciberseguridad":"4. Cybersecurity","5. Bienestar Mental":"5. Mental Wellbeing","Créditos":"Credits","Siguiente módulo":"Next module",
   "Aplicaciones Multimedia":"Multimedia Applications","Bienvenido a LernMind":"Welcome to LernMind",
   "Recurso multimedia educativo sobre bienestar digital, ciberseguridad y productividad consciente para estudiantes universitarios.":"Educational multimedia resource on digital wellbeing, cybersecurity and conscious productivity for college students.",
@@ -526,6 +655,7 @@ function toggleLanguage(){
   translateStatic();
   document.querySelectorAll('[data-k]').forEach(el=>{el.innerText=D[currentLang][el.dataset.k]});
   if(tipsOpen)renderTips();
+  renderPlan();
 }
  
 /* ---------- Navegación ---------- */
@@ -689,7 +819,49 @@ function evaluarEstres(){
   if(n===0){tipsOpen=false;currentTip=-1;document.getElementById('tips-panel').hidden=true}
   else if(tipsOpen)renderTips();
 }
+
+/* ---------- v1.0: Mi plan de hábitos ---------- */
+function planBoxes(){return [...document.querySelectorAll('#plan input[type=checkbox]')]}
+function renderPlan(){
+  const L=D[currentLang],bx=planBoxes(),sel=bx.filter(c=>c.checked);
+  const out=document.getElementById('plan-out');
+  document.getElementById('plan-bar').style.width=(sel.length/bx.length*100)+'%';
+  const cnt=document.getElementById('plan-count');
+  cnt.innerText=currentLang==='ES'?sel.length+' de '+bx.length+' hábitos elegidos':sel.length+' of '+bx.length+' habits chosen';
+  if(!sel.length){out.innerHTML='';const p=document.createElement('p');p.textContent=L['plan-empty'];p.style.color='var(--text-muted)';out.appendChild(p)}
+  else{out.innerHTML='';const ol=document.createElement('ol');sel.forEach(c=>{const li=document.createElement('li');li.textContent=L['p'+c.dataset.plan];ol.appendChild(li)});out.appendChild(ol)}
+  document.getElementById('plan-dl').disabled=!sel.length;
+  document.getElementById('plan-pr').disabled=!sel.length;
+  document.querySelectorAll('.tip-add').forEach(b=>{
+    const on=bx.find(c=>c.dataset.plan===b.dataset.plan).checked;
+    b.classList.toggle('done',on);
+    b.innerText=on?L['tip-added']:(currentLang==='ES'?'Sumar a mi plan':'Add to my plan');
+  });
+}
+function sumarPlan(btn){
+  const c=planBoxes().find(x=>x.dataset.plan===btn.dataset.plan);
+  if(c.checked)return;
+  c.checked=true;renderPlan();
+  const t=document.getElementById('toast');
+  t.querySelector('span:last-child').innerText=D[currentLang]['plan-added'];
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);
+  setTimeout(()=>{t.querySelector('span:last-child').innerText=D[currentLang]['toast-msg']},3200);
+}
+function descargarPlan(){
+  const L=D[currentLang],sel=planBoxes().filter(c=>c.checked);
+  if(!sel.length)return;
+  const txt=L['plan-title']+'\n\n'+sel.map((c,i)=>(i+1)+'. '+L['p'+c.dataset.plan]).join('\n')+'\n';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+  a.download='mi-plan-lernmind.txt';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+document.querySelectorAll('.flip-card').forEach(c=>{
+  c.tabIndex=0;c.setAttribute('role','button');
+  c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+});
+document.querySelectorAll('[data-k]').forEach(el=>{if(!el.innerText.trim()&&D[currentLang][el.dataset.k])el.innerText=D[currentLang][el.dataset.k]});
+renderPlan();
 </script>
 </body>
 </html>
- 
