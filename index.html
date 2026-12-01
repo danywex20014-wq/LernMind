@@ -3167,10 +3167,28 @@ function sync(){
   if(!API_ON||syncing)return Promise.resolve();
   syncing=true;
   return api('GET').then(arr=>{
-    items=clean(arr).sort((a,b)=>b.t-a.t).slice(0,MAX);
+    const srv=clean(arr);
+    /* Servidor vacio pero este dispositivo tiene reseñas guardadas: NO borrarlas, ofrecer conservarlas */
+    if(!srv.length&&items.length){offerKeep();return}
+    items=srv.sort((a,b)=>b.t-a.t).slice(0,MAX);
     save();render();
   }).catch(e=>console.warn('No se pudo sincronizar reseñas:',e))
     .finally(()=>{syncing=false});
+}
+/* Conservar reseñas ya publicadas cuando el servidor nuevo aun esta vacio (se pasan con la contraseña) */
+let keepAsked=false;
+function offerKeep(){
+  if(keepAsked)return;keepAsked=true;
+  try{if(localStorage.getItem('lernmind_keep_skip'))return}catch(e){}
+  fetch(API_URL+'?status').then(r=>r.json()).then(j=>{
+    if(!j||j.init)return;
+    const en=T().loc==='en-US',ov=$('pinOv'),cancel=$('pinCancel');
+    openPin(pin=>api('POST',{import:true,items:items,pin}).then(()=>{syncing=false;return sync()}),'keep');
+    $('pinTitle').textContent=en?'Keep existing reviews':'Conservar reseñas existentes';
+    $('pinMsg').textContent=en?'I found reviews already published. Enter your password to keep them on the board. Nothing will be deleted 💜':'Encontré reseñas ya publicadas. Escribe tu contraseña para conservarlas en el tablero. No se borrará ninguna 💜';
+    $('pinOk').textContent=en?'Verify and keep':'Verificar y conservar';
+    cancel.onclick=()=>{ov.hidden=true;$('pinIn').value='';try{localStorage.setItem('lernmind_keep_skip','1')}catch(e){}};
+  }).catch(()=>{});
 }
 const patching=new Set();
 const WIN=120000;
@@ -3296,7 +3314,7 @@ $('rvSend').onclick=()=>{
   const owner=isOwnerName(name)||modImpersona(name,true)||modImpersona(msg,false);
   const p={name,msg,s:tRated,att:(sel&&thumb)?thumb:'',nd:(thumb&&!sel)?1:0,c:Math.floor(Math.random()*COL.length)};
   if(owner)return openPin(pin=>publish(p,pin));
-  publish(p,'').catch(e=>{console.warn(e);say(errMsg(e))});
+  publish(p,'').catch(e=>{console.warn(e);const c=e&&e.code;if(c==='pin_needed'||c==='pin_bad'||c==='pin_required'){say('');openPin(pin=>publish(p,pin));return}say(errMsg(e))});
 };
 function relang(){notice='';noticeUntil=0;drawRate();render();refreshPick();say('');count()}
 window.LM_rv={refresh:()=>{refreshPick();sync()},relang:relang,drawRate:drawRate};
