@@ -1,0 +1,3509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LernMind | Bienestar Digital para Universitarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Base y tipografía
+   ============================================================ */
+:root {
+  --primary: #7C3AED;
+  --primary-hover: #6D28D9;
+  --lilac: #C4B5FD;
+  --lilac-soft: #F3EEFF;
+  --lilac-mid: #DDD1FF;
+  --pink: #F19CBF;
+  --ink: #2A1B4D;
+  --bg: #FAF7FF;
+  --surface: #fff;
+  --text: #2A1B4D;
+  --text-muted: #6B5F8A;
+  --border: #E6DEFA;
+  --radius: 18px;
+  --shadow: 0 10px 28px -8px rgba(124,58,237,.14);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans',sans-serif;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding-top: 80px;
+  background-image: radial-gradient(circle at 1px 1px,#E6DEFA 1px,transparent 0);
+  background-size: 26px 26px;
+}
+h2 {
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 3px solid #F59E0B;
+  outline-offset: 2px;
+}
+body.tour-on #tour-spot {
+  display: block;
+}
+
+/* ============================================================
+   Animaciones
+   ============================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.25) rotate(-10deg);
+  }
+}
+@keyframes skfall {
+  to {
+    transform: translateY(calc(100vh + 160px)) rotate(var(--r));
+  }
+}
+@keyframes tgL {
+  from {
+    opacity: 0;
+    transform: translateX(-140px);
+  }
+}
+@keyframes tgR {
+  from {
+    opacity: 0;
+    transform: translateX(140px);
+  }
+}
+@keyframes tgfloat {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes tgtalk {
+  to {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+}
+
+/* ============================================================
+   Encabezado y navegación
+   ============================================================ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 72px;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--lilac-mid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 3%;
+  z-index: 1000;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand svg {
+  width: 40px;
+  height: 40px;
+}
+.brand b {
+  color: var(--primary);
+}
+nav {
+  display: flex;
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar {
+  display: none;
+}
+nav > .nav-btn:first-child {
+  margin-left: auto;
+}
+nav > .nav-btn:last-child {
+  margin-right: auto;
+}
+.nav-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: .2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  white-space: nowrap;
+}
+.nav-btn:hover {
+  color: var(--primary);
+  background: var(--lilac-soft);
+}
+.nav-btn.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 6px 14px -4px rgba(124,58,237,.5);
+}
+.lang-btn {
+  background: var(--lilac-soft);
+  border: 1px solid var(--lilac-mid);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lang-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+@media(max-width:900px) {
+  header {
+    flex-direction: column;
+    padding: 10px;
+  }
+  body {
+    padding-top: 170px;
+  }
+  nav {
+    width: 100%;
+  }
+}
+@media(min-width:901px) and (max-width:1800px) {
+  .nav-btn {
+    padding: 7px 7px;
+    font-size: .76rem;
+    gap: 4px;
+  }
+  nav {
+    gap: 1px;
+  }
+  .brand {
+    font-size: 1.2rem;
+  }
+}
+@media(min-width:901px) and (max-width:1450px) {
+  .nav-btn {
+    padding: 6px 5px;
+    font-size: .72rem;
+    gap: 3px;
+  }
+}
+
+/* ============================================================
+   Estructura de página
+   ============================================================ */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+}
+.tab-content {
+  display: none;
+  animation: fadeIn .4s ease-out;
+}
+.tab-content.active {
+  display: block;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-muted);
+  border-top: 2px solid var(--lilac-mid);
+  margin-top: 60px;
+  font-size: .9rem;
+}
+.logo {
+  width: 46px;
+  height: 46px;
+}
+.mod-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--lilac-mid);
+}
+.arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: 2px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: .92rem;
+  cursor: pointer;
+  transition: .2s;
+}
+.fi {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+  vertical-align: -.125em;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.arrow-btn .fi {
+  transition: transform .2s;
+}
+.arrow-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.arrow-btn.next {
+  background: var(--primary);
+  color: #fff;
+  margin-left: auto;
+}
+.arrow-btn.next:hover {
+  background: var(--primary-hover);
+}
+.arrow-btn.next:hover .fi {
+  transform: translateX(5px);
+}
+.arrow-btn.home:hover .fi {
+  transform: translateX(-5px);
+}
+
+/* ============================================================
+   Hero y tarjetas
+   ============================================================ */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg,#7C3AED 0%,#A78BFA 60%,#C4B5FD 100%);
+  color: #fff;
+  border-radius: 28px;
+  padding: 44px;
+  margin-bottom: 32px;
+  box-shadow: 0 22px 34px -12px rgba(124,58,237,.4);
+}
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--k-head) center/cover;
+  opacity: .18;
+}
+.hero-card>* {
+  position: relative;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-block;
+  background: #fff;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: .78rem;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.hero-card h1 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.hero-card p {
+  font-size: 1.08rem;
+  max-width: 560px;
+  opacity: .97;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--lilac);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transition: .2s;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--pink);
+}
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--lilac-soft);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+.card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.card p {
+  color: var(--text-muted);
+  font-size: .93rem;
+}
+.interactive-box {
+  background: var(--lilac-soft);
+  border: 2px dashed var(--lilac);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 16px;
+  text-align: center;
+}
+.hero-card::after {
+  content: "";
+  position: absolute;
+  right: 36px;
+  bottom: 24px;
+  width: 240px;
+  height: 240px;
+  background: #fff;
+  opacity: .3;
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  animation: float 6s ease-in-out infinite;
+}
+.card[data-go] {
+  position: relative;
+}
+.card[data-go]::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  width: 44px;
+  height: 35px;
+  background: var(--pink);
+  -webkit-mask: var(--k-head) center/contain no-repeat;
+  mask: var(--k-head) center/contain no-repeat;
+  transition: .3s;
+}
+.card[data-go]:hover::after {
+  transform: rotate(-12deg) scale(1.15);
+}
+@media(max-width:900px) {
+  .hero-card::after {
+    opacity: .18;
+    width: 170px;
+    height: 170px;
+  }
+}
+.hero-tag .hh {
+  margin-right: 4px;
+  margin-top: -3px;
+}
+
+/* ============================================================
+   Controles (botones, chips, barras, quiz)
+   ============================================================ */
+input[type=range] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.result-badge {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: .9rem;
+  margin-top: 12px;
+}
+.timer-display {
+  font-size: 3.5rem;
+  font-weight: 800;
+  font-family: monospace;
+  color: var(--primary);
+  margin: 15px 0;
+}
+.btn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+.btn-secondary {
+  background: var(--lilac-mid);
+  color: var(--ink);
+}
+.btn-secondary:hover {
+  background: var(--lilac);
+}
+.quiz-option {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  margin: 8px 0;
+  background: var(--lilac-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: .2s;
+}
+.quiz-option:hover {
+  background: var(--lilac-mid);
+  border-color: var(--primary);
+}
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: none;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--lilac-soft);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.check-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+.progress-bar-container {
+  width: 100%;
+  height: 16px;
+  background: var(--lilac-mid);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#C4B5FD,#7C3AED,#F19CBF);
+  transition: width .4s;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 10px 0 0;
+}
+.chip {
+  min-width: 46px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 2px solid var(--lilac-mid);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+.chip:hover {
+  border-color: var(--primary);
+}
+.chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+.chip-custom input {
+  width: 76px;
+  padding: 8px 10px;
+  border-radius: 20px;
+  border: 2px solid var(--lilac-mid);
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  outline: none;
+}
+.chip-custom input:focus {
+  border-color: var(--primary);
+}
+.btn.on {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ============================================================
+   Mascota Lerni y burbujas
+   ============================================================ */
+.skull-talk {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  text-align: left;
+}
+.talk-skull {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  background: var(--primary);
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(42,27,77,.28));
+}
+.talk-skull.pop {
+  animation: pop .4s;
+}
+.bubble {
+  position: relative;
+  flex: 1;
+  background: #fff;
+  border: 2px solid var(--lilac);
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: .93rem;
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  margin-top: -8px;
+  border: 8px solid transparent;
+  border-left: 0;
+  border-right: 10px solid var(--lilac);
+}
+.skull-talk.thanks {
+  justify-content: center;
+  max-width: 620px;
+  margin: 28px auto 0;
+}
+.skull-talk.thanks .talk-skull {
+  width: 72px;
+  height: 72px;
+}
+.ic {
+  display: inline-block;
+  vertical-align: middle;
+  background: currentColor;
+  -webkit-mask: var(--k-m) center/contain no-repeat;
+  mask: var(--k-m) center/contain no-repeat;
+}
+.ic-head {
+  --k-m: var(--k-head);
+  aspect-ratio: 714/560;
+}
+.ic-ghost {
+  --k-m: var(--k-ghost);
+  aspect-ratio: 1/1;
+}
+.mod-title .ic {
+  width: 40px;
+  color: var(--primary);
+  margin-right: 6px;
+}
+.hh {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+.tip-day {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 26px 0 4px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg,var(--lilac-soft),#fff);
+  border: 2px dashed var(--lilac);
+  border-radius: var(--radius);
+}
+.tip-day .talk-skull {
+  width: 58px;
+  height: 58px;
+}
+.tip-body {
+  flex: 1;
+  min-width: 0;
+}
+.tip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 800;
+  color: var(--primary);
+  font-size: .95rem;
+}
+.tip-head .who {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: .75rem;
+}
+.tip-head .face {
+  font-size: 1.15rem;
+}
+.tip-body p {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: .93rem;
+  margin-top: 4px;
+}
+.tip-add {
+  flex: none;
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  padding: 9px 16px;
+  font-weight: 700;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: .2s;
+}
+.tip-add:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+.tip-add.done {
+  background: #10B981;
+  cursor: default;
+  transform: none;
+}
+.mascot-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  margin-top: 8px;
+  padding: 14px;
+  background: var(--lilac-soft);
+  border-radius: 16px;
+}
+.mascot-card .talk-skull {
+  width: 70px;
+  height: 70px;
+}
+@media(max-width:600px) {
+  .tip-day {
+    flex-direction: column;
+    text-align: center;
+  }
+  .tip-head {
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   Módulo 1: simulador de fatiga
+   ============================================================ */
+.skull-slider {
+  position: relative;
+  height: 52px;
+  margin: 6px 0 2px;
+}
+.ss-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 10px;
+  border-radius: 10px;
+  background: var(--lilac-mid);
+  overflow: hidden;
+}
+.ss-fill {
+  height: 100%;
+  width: calc(var(--p)*100%);
+  background: var(--c);
+  border-radius: 10px;
+  transition: width .15s,background .3s;
+}
+.ss-skull {
+  position: absolute;
+  top: 4px;
+  width: 44px;
+  height: 44px;
+  left: calc(var(--p)*(100% - 44px));
+  background: var(--c);
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  transition: background .3s;
+  filter: drop-shadow(0 4px 6px rgba(42,27,77,.28));
+  pointer-events: none;
+}
+.ss-skull.pop {
+  animation: pop .35s;
+}
+.skull-slider input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  margin: 0;
+}
+
+/* ============================================================
+   Módulo 2: Pomodoro
+   ============================================================ */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pomo-wrap {
+  position: relative;
+  height: 52px;
+  margin: 0 6px 16px;
+}
+.pomo-wrap .ss-track {
+  top: 21px;
+}
+.pomo-skull {
+  position: absolute;
+  top: 4px;
+  width: 44px;
+  height: 44px;
+  left: calc(var(--p)*(100% - 44px));
+  background: var(--c);
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  filter: drop-shadow(0 4px 6px rgba(42,27,77,.28));
+  opacity: 0;
+  transform: scale(.2);
+  transition: left 1s linear,background .4s,opacity .3s,transform .3s;
+}
+.pomo-wrap.on .pomo-skull {
+  opacity: 1;
+  transform: scale(1);
+}
+.pomo-wrap.done .pomo-skull {
+  animation: pop .5s 2;
+}
+
+/* ============================================================
+   Módulo 3: tarjetas de hábitos
+   ============================================================ */
+.flip-card {
+  height: 270px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform .6s;
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front,.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.flip-card-front {
+  background: #fff;
+}
+.flip-card-back {
+  background: linear-gradient(135deg,#7C3AED,#A78BFA);
+  color: #fff;
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+.flip-card-back::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 120px;
+  height: 120px;
+  background: var(--lilac);
+  opacity: .55;
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+.flip-card-back {
+  padding: 18px;
+}
+.hab-q {
+  font-size: .85rem;
+  font-weight: 800;
+  margin-top: 12px;
+}
+.hab-btns {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.hab-btn {
+  border: none;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: .76rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-shadow: none;
+  transition: .2s;
+  font-family: inherit;
+}
+.hab-btn.yes {
+  background: #fff;
+  color: var(--primary);
+}
+.hab-btn.yes:hover {
+  transform: scale(1.06);
+}
+.hab-btn.no {
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.65);
+}
+.hab-btn.no:hover {
+  background: rgba(255,255,255,.32);
+}
+.hab-reply {
+  display: none;
+  font-size: .9rem;
+  font-weight: 700;
+  margin-top: 12px;
+}
+.hab-ask.answered .hab-reply {
+  display: block;
+}
+.hab-ask.answered .hab-q,.hab-ask.answered .hab-btns {
+  display: none;
+}
+.flip-card-back>* {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 6px rgba(76,29,149,.45);
+}
+.flip-card:focus-visible {
+  border-radius: var(--radius);
+}
+
+/* ============================================================
+   Módulo 5: bienestar mental
+   ============================================================ */
+.tips-wrap {
+  margin-top: 18px;
+  text-align: center;
+}
+.tips-panel {
+  margin-top: 16px;
+  background: var(--lilac-soft);
+  border: 2px dashed var(--lilac);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+/* ============================================================
+   Mi plan
+   ============================================================ */
+.plan-group {
+  margin-bottom: 18px;
+}
+.plan-group h4 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.plan-out {
+  margin-top: 8px;
+  background: var(--lilac-soft);
+  border: 2px dashed var(--lilac);
+  border-radius: 16px;
+  padding: 18px;
+}
+.plan-out ol {
+  padding-left: 22px;
+  line-height: 1.9;
+  color: var(--ink);
+  font-weight: 600;
+}
+.plan-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.plan-actions .btn[disabled] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Pintar a Lerni
+   ============================================================ */
+.paint-grid {
+  grid-template-columns: minmax(0,1.3fr) minmax(280px,1fr);
+}
+@media(max-width:800px) {
+  .paint-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.paint-stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  background: #fff;
+  border: 2px dashed var(--lilac);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.paint-stage canvas,.paint-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.paint-stage img {
+  pointer-events: none;
+  user-select: none;
+}
+#pCanvas {
+  touch-action: none;
+  cursor: none!important;
+}
+#pRing {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  z-index: 9998;
+  display: none;
+  border: 2px dashed var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff;
+  will-change: transform;
+}
+#pCur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+  will-change: transform;
+  filter: drop-shadow(0 2px 3px rgba(42,27,77,.3));
+}
+.paint-tools .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.sw {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--lilac-mid);
+  padding: 0;
+}
+.sw.on {
+  box-shadow: 0 0 0 3px var(--primary);
+  transform: scale(1.12);
+}
+.paint-tools input[type=color] {
+  width: 42px;
+  height: 34px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+#paint-sheet {
+  display: none;
+}
+
+/* ============================================================
+   Créditos y calificación
+   ============================================================ */
+.art-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.art {
+  width: 92px;
+  height: 92px;
+  border-radius: 20px;
+  background: var(--lilac-soft);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.thanks-btn {
+  margin-top: 22px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  border-radius: 30px;
+}
+.rate-row {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin: 8px 0;
+}
+.rate-skull {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 2px;
+}
+.rate-skull span {
+  display: block;
+  width: 34px;
+  height: 34px;
+  background: #CFC6E6;
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  transition: .15s;
+}
+.rate-skull.on span {
+  background: var(--primary);
+}
+.rate-skull:hover span {
+  transform: scale(1.15);
+}
+
+/* ============================================================
+   Celebración y avisos
+   ============================================================ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 34px;
+  transform: translate(-50%,30px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 2px solid var(--primary);
+  color: var(--ink);
+  padding: 14px 22px;
+  border-radius: 18px;
+  font-weight: 700;
+  box-shadow: 0 18px 40px -10px rgba(124,58,237,.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: .35s;
+  z-index: 3500;
+  max-width: 92vw;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+.celebrate.hab .cel-card {
+  border-color: var(--primary);
+  box-shadow: 0 24px 50px -10px rgba(124,58,237,.5);
+}
+.celebrate.hab .cel-card h2 {
+  color: var(--primary);
+}
+.celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(124,58,237,.38);
+  backdrop-filter: blur(3px);
+}
+.cel-skulls {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cel-skull {
+  position: absolute;
+  top: -80px;
+  background: var(--c);
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  animation: skfall linear forwards;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
+}
+.cel-card {
+  position: relative;
+  background: #fff;
+  border: 3px solid #10B981;
+  border-radius: 28px;
+  padding: 30px 34px;
+  max-width: 420px;
+  margin: 20px;
+  text-align: center;
+  box-shadow: 0 24px 50px -10px rgba(16,185,129,.45);
+  animation: pop .6s;
+}
+.cel-card h2 {
+  color: #047857;
+  font-size: 1.9rem;
+  margin: 8px 0;
+}
+.cel-card p {
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+/* ============================================================
+   Guía de Lerni (recorrido)
+   ============================================================ */
+#tour-spot {
+  position: fixed;
+  z-index: 2400;
+  pointer-events: none;
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px #A78BFA,0 0 0 100vmax rgba(28,14,58,.68);
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  display: none;
+}
+.tour-dock {
+  position: fixed;
+  z-index: 2600;
+  bottom: 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: min(820px,calc(100% - 20px));
+  pointer-events: none;
+}
+.tour-dock[hidden] {
+  display: none;
+}
+.tour-dock>* {
+  pointer-events: auto;
+}
+.tour-dock.side-l {
+  left: 10px;
+  flex-direction: row;
+  animation: tgL .5s cubic-bezier(.2,1.2,.4,1);
+}
+.tour-dock.side-r {
+  right: 10px;
+  flex-direction: row-reverse;
+  animation: tgR .5s cubic-bezier(.2,1.2,.4,1);
+}
+.tg-mascot {
+  display: block;
+  flex: none;
+  width: clamp(140px,28vw,340px);
+  aspect-ratio: 1;
+  animation: tgfloat 3s ease-in-out infinite;
+}
+.tg-mascot .talk-skull {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 14px rgba(42,27,77,.4));
+}
+.tg-mascot.talking .talk-skull {
+  animation: tgtalk .32s ease-in-out infinite alternate;
+}
+.tg-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 70px;
+  background: #fff;
+  border: 3px solid var(--lilac);
+  border-radius: 22px;
+  padding: 14px 16px;
+  box-shadow: 0 18px 40px -10px rgba(42,27,77,.55);
+}
+.tg-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: 44px;
+  border: 10px solid transparent;
+}
+.side-l .tg-bubble::before {
+  left: -20px;
+  border-right-color: var(--lilac);
+  border-left: 0;
+}
+.side-r .tg-bubble::before {
+  right: -20px;
+  border-left-color: var(--lilac);
+  border-right: 0;
+}
+#tgText {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 1.02rem;
+  min-height: 3.2em;
+  line-height: 1.5;
+}
+.tg-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tg-skip {
+  background: #fff;
+  color: var(--primary);
+  border: 2px solid var(--lilac);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: .8rem;
+  cursor: pointer;
+}
+.tg-next {
+  flex: 1;
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  padding: 9px;
+  font-weight: 700;
+  font-size: .9rem;
+  cursor: pointer;
+}
+.tg-next:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+.tg-next:disabled {
+  opacity: .5;
+  cursor: default;
+}
+.tg-bubble .rate-skull span {
+  width: 28px;
+  height: 28px;
+}
+@media(max-width:600px) {
+  .tg-mascot {
+    width: 120px;
+  }
+  .tg-bubble {
+    margin-bottom: 40px;
+    padding: 10px 12px;
+  }
+  #tgText {
+    font-size: .85rem;
+  }
+}
+.tour-launch {
+  position: fixed;
+  left: 14px;
+  bottom: 18px;
+  z-index: 2500;
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 3px solid var(--primary);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -8px rgba(124,58,237,.55);
+  transition: transform .2s;
+}
+.tour-launch[hidden] {
+  display: none;
+}
+.tour-launch:hover,.tour-launch:focus-visible {
+  transform: scale(1.08);
+}
+.tl-ico {
+  position: absolute;
+  inset: 9px;
+  transition: opacity .2s,transform .25s;
+}
+.tl-ghost {
+  background: var(--primary);
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+}
+.tl-q {
+  background: var(--pink);
+  -webkit-mask: var(--k-q) center/contain no-repeat;
+  mask: var(--k-q) center/contain no-repeat;
+  opacity: 0;
+  transform: scale(.6) rotate(-12deg);
+}
+.tour-launch:hover .tl-ghost,.tour-launch:focus-visible .tl-ghost {
+  opacity: 0;
+  transform: scale(.6);
+}
+.tour-launch:hover .tl-q,.tour-launch:focus-visible .tl-q {
+  opacity: 1;
+  transform: none;
+}
+.tl-tip {
+  position: absolute;
+  left: 80px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-8px);
+  width: max-content;
+  max-width: 210px;
+  background: var(--ink);
+  color: #fff;
+  padding: 9px 13px;
+  border-radius: 14px;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: .2s;
+}
+.tour-launch:hover .tl-tip,.tour-launch:focus-visible .tl-tip {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+/* ============================================================
+   Impresión (hoja de notas del plan)
+   ============================================================ */
+#plan-sheet {
+  display: none;
+}
+.ps-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.ps-title {
+  font-size: 26pt;
+  font-weight: 800;
+  color: #7C3AED;
+}
+.ps-sub {
+  font-size: 11pt;
+  color: #6B5F8A;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.ps-meta {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 2px dashed #C4B5FD;
+  border-radius: 14px;
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: #2A1B4D;
+}
+.ps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 18px;
+  padding-top: 10px;
+}
+.ps-note {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 24px 16px 14px;
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 rgba(42,27,77,.18);
+  color: #2A1B4D;
+  font-weight: 600;
+  break-inside: avoid;
+}
+.ps-note:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+.ps-note:nth-child(even) {
+  transform: rotate(1deg);
+}
+.ps-note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 74px;
+  height: 18px;
+  margin-left: -37px;
+  background: rgba(241,156,191,.7);
+  transform: rotate(-3deg);
+}
+.ps-emoji {
+  font-size: 26pt;
+  line-height: 1;
+}
+.ps-text {
+  font-size: 11.5pt;
+  line-height: 1.4;
+}
+.ps-check {
+  margin-top: 8px;
+  font-size: 9.5pt;
+  color: #6B5F8A;
+}
+.ps-foot {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 12pt;
+  font-weight: 800;
+  color: #7C3AED;
+}
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  header,main,footer,.toast,.celebrate,.tour-dock,.tour-launch,#tour-spot,#pCur,#pRing {
+    display: none!important;
+  }
+  body {
+    padding: 0!important;
+    background: #fff!important;
+    background-image: none!important;
+  }
+  #plan-sheet {
+    display: block!important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+@media print {
+  body.printing-paint #paint-sheet {
+    display: block!important;
+    text-align: center;
+  }
+  body.printing-paint #paint-sheet img {
+    max-width: 100%;
+    max-height: 95vh;
+  }
+  body.printing-paint #plan-sheet {
+    display: none!important;
+  }
+}
+
+/* ============================================================
+   Reseñas
+   ============================================================ */
+.rv-grid {
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr);
+  align-items: start;
+}
+@media(max-width:900px) {
+  .rv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.card .rv-label {
+  display: block;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: var(--ink);
+  font-size: .9rem;
+}
+.rv-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--lilac-mid);
+  border-radius: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  resize: vertical;
+}
+.rv-input:focus {
+  border-color: var(--primary);
+}
+.rv-count {
+  text-align: right;
+  font-size: .78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.rv-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--lilac-soft);
+  border: 2px dashed var(--lilac);
+  border-radius: 16px;
+  padding: 12px;
+}
+.rv-tile {
+  position: relative;
+  flex: none;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: 3px solid var(--lilac-mid);
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+  transition: .2s;
+}
+.rv-tile[hidden] {
+  display: none;
+}
+.rv-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rv-tile:hover {
+  border-color: var(--primary);
+}
+.rv-tile.on {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124,58,237,.25);
+}
+.rv-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+}
+.rv-tile.on .rv-check {
+  display: flex;
+}
+.rv-pick-info {
+  flex: 1;
+  min-width: 150px;
+}
+.card .rv-pick-info p {
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.rv-pick-info .btn[hidden] {
+  display: none;
+}
+.rv-err {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: .88rem;
+  background: #FEE2E2;
+  color: #991B1B;
+}
+.rv-err[hidden] {
+  display: none;
+}
+.rv-err.ok {
+  background: #D1FAE5;
+  color: #065F46;
+}
+.rv-form > .btn-primary {
+  margin-top: 14px;
+}
+.rv-board {
+  background: var(--lilac-soft);
+  border: 2px dashed var(--lilac);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.rv-wallhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rv-wallhead h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.rv-total {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.rv-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(290px,1fr));
+  gap: 28px 18px;
+  padding-top: 22px;
+}
+.rv-empty {
+  grid-column: 1/-1;
+}
+.rv-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 16px 14px;
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 rgba(42,27,77,.18);
+  color: var(--ink);
+  font-weight: 600;
+  transition: transform .2s;
+  animation: fadeIn .4s ease-out;
+}
+.rv-note:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+.rv-note:nth-child(even) {
+  transform: rotate(1deg);
+}
+.rv-note:hover {
+  transform: rotate(0) translateY(-3px);
+}
+.rv-note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 74px;
+  height: 18px;
+  margin-left: -37px;
+  background: rgba(241,156,191,.7);
+  transform: rotate(-3deg);
+}
+.rv-note::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 64px;
+  height: 64px;
+  background: var(--c);
+  opacity: .14;
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  pointer-events: none;
+}
+.rv-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 22px;
+}
+.rv-skull {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: var(--c);
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(42,27,77,.25));
+}
+.rv-who {
+  min-width: 0;
+}
+.rv-name {
+  font-weight: 800;
+  font-size: .95rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.rv-date {
+  font-size: .74rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.rv-text {
+  font-size: .92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  position: relative;
+  z-index: 1;
+}
+.rv-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.rv-body .rv-text {
+  flex: 1;
+  min-width: 0;
+}
+.rv-mini {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 96px;
+  margin-top: 6px;
+  padding: 6px 6px 4px;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 2px 3px 0 rgba(42,27,77,.18);
+  transform: rotate(-2.5deg);
+  text-align: center;
+}
+.rv-mini::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 40px;
+  height: 12px;
+  margin-left: -20px;
+  background: rgba(241,156,191,.7);
+  transform: rotate(3deg);
+}
+.rv-mini .rv-draw {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+}
+.rv-mini span {
+  display: block;
+  font-size: .68rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.rv-rate {
+  display: flex;
+  gap: 6px;
+}
+.rv-star {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  line-height: 0;
+  color: #D9D3EA;
+  cursor: pointer;
+  transition: transform .15s, color .15s;
+}
+.rv-star .fi {
+  width: 30px;
+  height: 30px;
+}
+.rv-star.on {
+  color: #F59E0B;
+}
+.rv-star:hover {
+  transform: scale(1.15);
+}
+.rv-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #D9D3EA;
+  position: relative;
+  z-index: 1;
+}
+.rv-stars .fi {
+  width: 16px;
+  height: 16px;
+}
+.rv-sk {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: #CFC6E6;
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+}
+.rv-sk.on {
+  background: var(--primary);
+}
+.rv-stars b {
+  margin-left: 6px;
+  font-size: .78rem;
+  color: var(--ink);
+}
+.rv-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+}
+.rv-delp {
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255,255,255,.75);
+  color: #B91C1C;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: .2s;
+}
+.rv-delp:hover {
+  background: #fff;
+}
+.rv-delp.low {
+  background: #FEE2E2;
+}
+.rv-delp .fi {
+  width: 13px;
+  height: 13px;
+}
+.rv-del {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.7);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+  transition: .2s;
+}
+.rv-del:hover {
+  background: #fff;
+  color: #DC2626;
+}
+
+/* ============================================================
+   Accesibilidad y reducción de movimiento
+   ============================================================ */
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms!important;
+    animation-iteration-count: 1!important;
+    transition-duration: .01ms!important;
+  }
+}
+
+/* ============================================================
+   Recursos gráficos (máscaras SVG y cursores)
+   ============================================================ */
+:root {
+  --k-ghost: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8xIiBkYXRhLW5hbWU9IkNhcGEgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZjE5Y2JmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNjYuMjQsODI4LjQ2Yy0yNS43OS0xOC43Ny04LjQzLTUyLjU3LTIwLjE2LTY0LjExLTQuNDEtNC4yMi0xMC4zLTUuOTktMTYuNjMtOC43MS0xNS44OS02LjQ1LTM5LjA0LTE1Ljg2LTU0LjUzLTIyLjE1LTE1LjM4LTUuODktMjguMDEtMTIuMTgtNDEuMTItMjEuOTQtNjcuNjEtNDguMTEtMTA0LjE3LTEyNi45My0xMDMuNjctMjA5LjEuMS0xNTkuNDgsMTM1Ljc2LTI4OC44NiwyODYuOTctMzEyLjQ1LDE1My43Ni0zMS4zOCwzMjguNjUsMjYuNDQsNDA5LjM2LDE2My45NCwzOS4wOCw2My42MSw1NC40OCwxNDUuNDksMzQuODcsMjE3LjM4LTIyLjQ4LDg4LjMtODguOTcsMTUzLjYyLTE3NS4wNywxODIuNzYtNy45MSwzLjYxLTE1Ljc1LDguNDgtMjAuNzksMTUuMzYtMTUuMjIsMjAuOTktNC4xOSw1NS42Ny0zMS43OCw2NC42MS0xMS44OCw0LjQ1LTI1LjQ1LDMuMzktMzcuOTYsMy4wMy03LjU1LS40OS0xMy40Ny0uNDktMTguMTctMy40MS0zLjUxLTIuMzEtNC41Ny02LjU3LTQuOTItMTMuMTYtLjQzLTkuNjQtLjUzLTIzLjgxLS43OS0zNC4xOSwwLTEyLjMzLS41My0yOC40My0xMC42Mi0zNS44Mi0yMC4yMS0xNS41Ni0yOS4yOCwxNy4xOS0zMi40NCwzNi4wNC0xLjksMTAuNjktMi40LDIyLjU5LTIuNzksMzIuNi4xMywxMy41OS0xMy4yNiwxNi42MS0yNC45NywxNi42NS05LjM5LS4wNS0xMy4zOS0zLjMyLTE0LjM0LTE0LjM4LTIuMjQtMTguMzEtMy40NS00Mi4yNC02LjM2LTYwLjA2LTIuNzktMTMuNC0yMC44LTEwLjg2LTMwLjAxLTUuNzEtMTMuNjMsNy44My0xMy4wMSwyOC43NC0xMy42OSw0Mi44OS0uMzIsMTAuNzguODYsMjEuMTMtNS43OSwyOS4yMy00Ljg0LDUuNTgtMTIuOTIsNy4yNC0yMC4xMiw3Ljk1LTE1LjcxLDEuMzgtMzIuMDYsMS4yNi00NC4zMy03LjE1bC0uMTUtLjFaTTMyNC41Miw2MzcuNGM0Ni41OC0zNy4wMSw3MS4yMS0xMTgsMjcuOC0xNjYuMDktMTAuMTEtMTEuMjMtMjIuNDgtMTguODItMzcuNDktMTcuNDktMTAuNDkuNzUtMjEuMzIsNC4xNy0zMC41LDguNy00Ni40MiwyMy4zOS03MC41NCw4Ni4xNy01Ny42NCwxMzcuNDgsMy45NywxNC42OSwxMi4zMiwyOS4yMywyNC4yLDM4LjE3LDIwLjc5LDE1LjE4LDUyLjc1LDE1LjAzLDczLjQ2LS42NWwuMTYtLjEyWk03NzAuNTYsNjEzLjNjMTIuNjctNDQuMTYsMi4xOC05NC4zNC0yOC45My0xMjcuNjQtMTcuNTQtMTguODQtNDIuNDUtMzMuNDMtNjguMjEtMjUuOTQtMTIuMDIsMy4xMy0yMy44LDguNjEtMzIuMDksMTguMTctMTEuNDgsMTQuMDEtMTUuODksMzcuMTgtMTYuNjYsNTQuODUtLjc5LDIzLjM0LDkuMTUsNDQuNzksMTYuNDEsNjYuNDUsOC42NSwyOC4xOCwzMC4zOSw1MC45OCw1OS42Nyw1NS45NCwxNy41MywzLjQzLDM0Ljk2LS4zNyw0OC44OS0xMi4zNiw5LjQ0LTcuNjUsMTcuMjEtMTcuODgsMjAuODctMjkuMjhsLjA2LS4xOVoiLz4KPC9zdmc+");
+  --k-head: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNzE0LjI1IDU2MC40OCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogbm9uZTsKICAgICAgICBzdHJva2U6ICNmMTljYmY7CiAgICAgICAgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOwogICAgICAgIHN0cm9rZS1saW5lam9pbjogcm91bmQ7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiA5cHg7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJDYXBhXzItMiIgZGF0YS1uYW1lPSJDYXBhIDIiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUwLjg3LDQ1LjUybDIuNjQtMTEuNTNjMy4wMy0xMy4yNC01LjYyLTI1LjcyLTE4LjMyLTI4Ljc4QzIxLjczLDEuOTcsOC4zMiwxMC4xNSw1LjE3LDIzLjI1Yy0zLjE2LDEzLjE3LDUuMTMsMjYuNDEsMTkuMDYsMjkuNDhsOS4xLDIuMDEsMS40Mi4zMiIvPgogICAgICA8bGluZSBjbGFzcz0iY2xzLTEiIHgxPSI1MC44NyIgeTE9IjQ1LjUyIiB4Mj0iMzQuNzYiIHkyPSI1NS4wNSIvPgogICAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjUwLjg3IDQ1LjUyIDUxLjg0IDQ2LjE3IDIxNC40IDE1NS4zMSAyMTMuMDYgMTg5Ljk4Ii8+CiAgICAgIDxwb2x5bGluZSBjbGFzcz0iY2xzLTEiIHBvaW50cz0iNzkuODIgMjgwLjg4IDQxLjIyIDI2MC40NyAzNS4wMyA1NS4wOCIvPgogICAgPC9nPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY3MS4wMywxMzcuMzlsMS4zNi4wNCwxMS44Ni4zYzEzLjg3LjM1LDI0Ljc4LTEwLjIzLDI1LjQ2LTIzLjE0LjcyLTEzLjY4LTEwLjA2LTI1LjE0LTIzLjgtMjUuNjYtMTMuODItLjUyLTI2LjA4LDEwLjEyLTI1LjgsMjQuMjNsLjE4LDkuMDUuMDQsMS40MSIvPgogICAgICA8bGluZSBjbGFzcz0iY2xzLTEiIHgxPSI2NjAuMzMiIHkxPSIxMjMuNjEiIHgyPSI2NzEuMDMiIHkyPSIxMzcuMzkiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNjcxLjAzLDEzNy4zOWwtLjI5LDEuMy0yLjE0LDkuMy01OC42NCwxODAuODVjLTEuMzUsNC4xNy01LjExLDUuNi04Ljg1LDYuM2wtMzUuNTgsNi42OSIvPgogICAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjY2MC4zMyAxMjMuNjEgNjU5LjIxIDEyMy45NiA0NzEuNDcgMTg0LjU4IDQ2My4yNyAyMTcuMTgiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE3Ni4xMyw1NDEuNjljLTEzLjA1LTIuNDktMzYuMzQtOC42OS02MC4wNC0yNS43Mi04LjQxLTYuMDQtMjcuOTYtMjEuNDItNDIuNjQtNDcuNTItMzYuMjEtNjQuNC0xMS4wNi0xMzYuMTgtMy43Ny0xNTIuMzQsMi4wMS00LjQ2LDIuNDQtOC44OCw1LjEyLTEyLjU3bDcuNTMtMTAuMzljMjguODMtNDUuMjIsNjYuMjItNzAuODMsMTE0LjM5LTkyLjIxLjU1LS4yNCwxLjExLS43MywxLjQzLjAzLDc0Ljc0LTI3Ljc2LDE1OC4yNy0yMy44NiwyMzEuMjgsNy44OGwyNC40NiwxMy45N2M0MC4xMSwyMi45MSw2OS41NSw1Ny41NCw4OS40MSw5Ny4wOGw0LjQ4LDExLjYxYzIwLjk2LDU0LjI2LDE1LDExOS42Ni0yMy43NCwxNjUuNzQtMTIuMzEsMTQuNjUtMjcuNDIsMjYuNDEtNDMuNjIsMzYuMzFsLTI0LjU1LDEwLjM4Yy0yLjcxLDEuMy01LjQyLDIuNjEtOC4xNCwzLjkxIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjQuMTksNTA0LjE4Yy0xOC4xOS0yMC45NS0xOS41OS00My4yNy0xOS45My01MC40Mi0xLjY4LTM1LjY5LDIwLjYtNjQuMyw0MC4yLTc4LjIsMTguNzEtMTMuMjcsMzkuNDUtMjIuMzUsNjIuNzktMjcuNDgsNS45OC0xLjA3LDExLjg3LS42OCwxNy41NSwxLjUxbDg3LjY0LDMzLjc5LDkyLjEyLTI4LjI4YzcuNTQtMi4zMiwxNC4xOS40MywyMS42MiwyLjQzLDMwLjE3LDkuOTIsNTYuNDcsMjcuMTYsNzMuNjEsNTEuMDUsMjIuOTcsMzIuMDEsMjAuMjMsNzAuNy0zLjA3LDEwMS4wNC01LjczLDcuNDYtMTAuMzksMTQuMzItMTkuMDIsMTkuODEtNS41NCwzLjUyLTEwLjQsOC4zMy0xNy4wNiwxMC4xNC00MC45OSwxMS4xNS04Mi4wMiwxNi4xNi0xMjUuMDEsMTYuNGwtNTYuNDctMS45MmMtMjAuMjgtMi4wNi0zOC42My00LjM2LTU0Ljc2LTYuNjUtMjQuMDktMy40MS0zNi45Mi02LjM1LTUzLjIzLTEyLjk4LTEzLjIxLTUuMzctMzIuMDItMTMuMDItNDYuOTgtMzAuMjVaIi8+CiAgPC9nPgo8L3N2Zz4=");
+}
+.celebrate.show {
+  display: flex;
+  animation: fadeIn .3s;
+}
+:root {
+  --k-q: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV81IiBkYXRhLW5hbWU9IkNhcGEgNSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZjE5Y2JmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04MjUuNjMsMzMwLjE0Yy04MC43MS0xMzcuNS0yNTUuNi0xOTUuMzItNDA5LjM2LTE2My45NC0xNTEuMjEsMjMuNTktMjg2Ljg3LDE1Mi45Ny0yODYuOTcsMzEyLjQ1LS41MSw4Mi4xNywzNi4wNiwxNjAuOTksMTAzLjY3LDIwOS4xLDEzLjExLDkuNzYsMjUuNzQsMTYuMDUsNDEuMTIsMjEuOTQsMTUuNDksNi4yOSwzOC42NCwxNS43LDU0LjUzLDIyLjE1LDYuMzMsMi43MiwxMi4yMyw0LjQ5LDE2LjYzLDguNzEsMTEuNzQsMTEuNTUtNS42Miw0NS4zNSwyMC4xNiw2NC4xMWwuMTUuMWMxMi4yNyw4LjQxLDI4LjYzLDguNTMsNDQuMzMsNy4xNSw3LjItLjcxLDE1LjI4LTIuMzcsMjAuMTItNy45NSw2LjY1LTguMSw1LjQ2LTE4LjQ1LDUuNzktMjkuMjMuNjctMTQuMTUuMDUtMzUuMDYsMTMuNjktNDIuODksOS4yMS01LjE1LDI3LjIyLTcuNjksMzAuMDEsNS43MSwyLjkxLDE3LjgyLDQuMTMsNDEuNzUsNi4zNiw2MC4wNi45NSwxMS4wNiw0Ljk1LDE0LjMzLDE0LjM0LDE0LjM4LDExLjcxLS4wNCwyNS4xLTMuMDYsMjQuOTctMTYuNjUuMzktMTAuMDEuODktMjEuOSwyLjc5LTMyLjYsMy4xNi0xOC44NiwxMi4yMy01MS42LDMyLjQ0LTM2LjA0LDEwLjA5LDcuMzgsMTAuNjIsMjMuNDksMTAuNjIsMzUuODIuMjcsMTAuMzguMzcsMjQuNTQuNzksMzQuMTkuMzUsNi42LDEuNDEsMTAuODYsNC45MiwxMy4xNiw0LjcsMi45MiwxMC42MiwyLjkyLDE4LjE3LDMuNDEsMTIuNTEuMzYsMjYuMDksMS40MiwzNy45Ni0zLjAzLDI3LjU5LTguOTQsMTYuNTYtNDMuNjIsMzEuNzgtNjQuNjEsNS4wNC02Ljg4LDEyLjg4LTExLjc1LDIwLjc5LTE1LjM2LDg2LjEtMjkuMTUsMTUyLjU5LTk0LjQ2LDE3NS4wNy0xODIuNzYsMTkuNjEtNzEuODksNC4yMS0xNTMuNzctMzQuODctMjE3LjM4Wk01MjMuMzksNTgwLjI3Yy01Ljg1LDUuODUtMTIuNiw4Ljc4LTIwLjI0LDguNzgtOS4zNiwwLTE2LjkzLTIuOTctMjIuNy04Ljg5LTUuNzctNS45My04LjY2LTEyLjcyLTguNjYtMjAuMzYsMC04LjExLDIuOTYtMTUuMSw4Ljg5LTIwLjk1LDUuOTMtNS44NSwxMy4wMy04Ljc4LDIxLjMtOC43OHMxNS4zNywyLjkzLDIxLjMsOC43OGM1LjkzLDUuODUsOC44OSwxMi44NCw4Ljg5LDIwLjk1cy0yLjkzLDE0LjYzLTguNzgsMjAuNDhaTTU5NC44OCwzMzMuNmMtNS4xNSwxMi40LTE4LjU3LDI4LjktNDAuMjUsNDkuNS0xNi4zOCwxNS40NS0yNy4zOCwyNy41NC0zMywzNi4yOC01LjYyLDguNzQtOC40MywxOC4xOC04LjQzLDI4LjMyLDAsMTEuMzksMi43MywyMy4yNSw4LjE5LDM1LjU3aC00My43NmMtMy45LTExLjU0LTUuODUtMjMuODctNS44NS0zNi45OCwwLTEwLjMsMi4zNC0yMC43MSw3LjAyLTMxLjI0LDQuNjgtMTAuNTMsMTYuNjItMjUuMDgsMzUuODEtNDMuNjUsMTkuNjYtMTguNTcsMzEuNzEtMzIuNTMsMzYuMTYtNDEuODksNC40NS05LjM2LDYuNjctMTguMjUsNi42Ny0yNi42OCwwLTE0Ljk4LTUuMzEtMjYuOC0xNS45MS0zNS40Ni0xMC42MS04LjY2LTI0LjExLTEyLjk5LTQwLjQ5LTEyLjk5LTI4LjU1LDAtNTMuNTIsMTEuMjMtNzQuODksMzMuN3YtNDcuOThjMjYuMDUtMTYuMjMsNTMuMTMtMjQuMzQsODEuMjEtMjQuMzRzNTEuNzYsNy4yNiw2OS4xNiwyMS43N2MxNy40LDE0LjUxLDI2LjA5LDM0LjMzLDI2LjA5LDU5LjQ0LDAsMTIuMDItMi41NywyNC4yMi03LjcyLDM2LjYzWiIvPgo8L3N2Zz4=");
+}
+:root {
+  --cur-feliz: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEwMDAgMTAwMCI+PGRlZnM+PHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmMTljYmY7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2VmYjRjZjsKICAgICAgfQogICAgPC9zdHlsZT48L2RlZnM+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzY2LjI0LDgyOC40NmMtMjUuNzktMTguNzctOC40My01Mi41Ny0yMC4xNi02NC4xMS00LjQxLTQuMjItMTAuMy01Ljk5LTE2LjYzLTguNzEtMTUuODktNi40NS0zOS4wNC0xNS44Ni01NC41My0yMi4xNS0xNS4zOC01Ljg5LTI4LjAxLTEyLjE4LTQxLjEyLTIxLjk0LTY3LjYxLTQ4LjExLTEwNC4xNy0xMjYuOTMtMTAzLjY3LTIwOS4xLjEtMTU5LjQ4LDEzNS43Ni0yODguODYsMjg2Ljk3LTMxMi40NSwxNTMuNzYtMzEuMzgsMzI4LjY1LDI2LjQ0LDQwOS4zNiwxNjMuOTQsMzkuMDgsNjMuNjEsNTQuNDgsMTQ1LjQ5LDM0Ljg3LDIxNy4zOC0yMi40OCw4OC4zLTg4Ljk3LDE1My42Mi0xNzUuMDcsMTgyLjc2LTcuOTEsMy42MS0xNS43NSw4LjQ4LTIwLjc5LDE1LjM2LTE1LjIyLDIwLjk5LTQuMTksNTUuNjctMzEuNzgsNjQuNjEtMTEuODgsNC40NS0yNS40NSwzLjM5LTM3Ljk2LDMuMDMtNy41NS0uNDktMTMuNDctLjQ5LTE4LjE3LTMuNDEtMy41MS0yLjMxLTQuNTctNi41Ny00LjkyLTEzLjE2LS40My05LjY0LS41My0yMy44MS0uNzktMzQuMTksMC0xMi4zMy0uNTMtMjguNDMtMTAuNjItMzUuODItMjAuMjEtMTUuNTYtMjkuMjgsMTcuMTktMzIuNDQsMzYuMDQtMS45LDEwLjY5LTIuNCwyMi41OS0yLjc5LDMyLjYuMTMsMTMuNTktMTMuMjYsMTYuNjEtMjQuOTcsMTYuNjUtOS4zOS0uMDUtMTMuMzktMy4zMi0xNC4zNC0xNC4zOC0yLjI0LTE4LjMxLTMuNDUtNDIuMjQtNi4zNi02MC4wNi0yLjc5LTEzLjQtMjAuOC0xMC44Ni0zMC4wMS01LjcxLTEzLjYzLDcuODMtMTMuMDEsMjguNzQtMTMuNjksNDIuODktLjMyLDEwLjc4Ljg2LDIxLjEzLTUuNzksMjkuMjMtNC44NCw1LjU4LTEyLjkyLDcuMjQtMjAuMTIsNy45NS0xNS43MSwxLjM4LTMyLjA2LDEuMjYtNDQuMzMtNy4xNWwtLjE1LS4xWk0zMjQuNTIsNjM3LjRjNDYuNTgtMzcuMDEsNzEuMjEtMTE4LDI3LjgtMTY2LjA5LTEwLjExLTExLjIzLTIyLjQ4LTE4LjgyLTM3LjQ5LTE3LjQ5LTEwLjQ5Ljc1LTIxLjMyLDQuMTctMzAuNSw4LjctNDYuNDIsMjMuMzktNzAuNTQsODYuMTctNTcuNjQsMTM3LjQ4LDMuOTcsMTQuNjksMTIuMzIsMjkuMjMsMjQuMiwzOC4xNywyMC43OSwxNS4xOCw1Mi43NSwxNS4wMyw3My40Ni0uNjVsLjE2LS4xMlpNNzcwLjU2LDYxMy4zYzEyLjY3LTQ0LjE2LDIuMTgtOTQuMzQtMjguOTMtMTI3LjY0LTE3LjU0LTE4Ljg0LTQyLjQ1LTMzLjQzLTY4LjIxLTI1Ljk0LTEyLjAyLDMuMTMtMjMuOCw4LjYxLTMyLjA5LDE4LjE3LTExLjQ4LDE0LjAxLTE1Ljg5LDM3LjE4LTE2LjY2LDU0Ljg1LS43OSwyMy4zNCw5LjE1LDQ0Ljc5LDE2LjQxLDY2LjQ1LDguNjUsMjguMTgsMzAuMzksNTAuOTgsNTkuNjcsNTUuOTQsMTcuNTMsMy40MywzNC45Ni0uMzcsNDguODktMTIuMzYsOS40NC03LjY1LDE3LjIxLTE3Ljg4LDIwLjg3LTI5LjI4bC4wNi0uMTlaIi8+PGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNzAzLjg2IiBjeT0iNDk1IiByeD0iMTQuMjkiIHJ5PSIxOS4wNSIvPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjY4MS4yNCIgY3k9IjU5Ni4xOSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIyNzIuOSIgY3k9IjQ5My44MSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIzMTMuMzgiIGN5PSI1OTguNTciIHJ4PSIxNC4yOSIgcnk9IjE5LjA1Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjI3My4wOCA1NDUuMjMgMjg0Ljg5IDUwOC4xNSAzMDAuMDYgNTQzLjk4IDMzNy4xNCA1NTUuOCAzMDEuMyA1NzAuOTcgMjg5LjQ5IDYwOC4wNCAyNzQuMzIgNTcyLjIxIDIzNy4yNCA1NjAuMzkgMjczLjA4IDU0NS4yMyIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1MC45MiwxMjAuMTVsOS4wNi0yOC40NSwxMS42NCwyNy40OWMxMS44MywyNy45NiwzNS4yOSw0OS4zNiw2NC4yMiw1OC41OGwyOC40NSw5LjA2LTI3LjQ5LDExLjY0Yy0yNy45NiwxMS44My00OS4zNiwzNS4yOS01OC41OCw2NC4yMmwtOS4wNiwyOC40NS0xMS42NC0yNy40OWMtMTEuODMtMjcuOTYtMzUuMjktNDkuMzYtNjQuMjItNTguNThsLTI4LjQ1LTkuMDYsMjcuNDktMTEuNjRjMjcuOTYtMTEuODMsNDkuMzYtMzUuMjksNTguNTgtNjQuMjJaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTMyLjA4LDI2MC43MmgwczAsMCwwLDBjMi4zOCwzMi4zMiwyOS42LDU3LjE1LDYyLDU2LjU1aDBzMCwwLDAsMGMtMzIuMzIsMi4zOC01Ny4xNSwyOS42LTU2LjU1LDYyaDBzMCwwLDAsMGMtMi4zOC0zMi4zMi0yOS42LTU3LjE1LTYyLTU2LjU1aDBzMCwwLDAsMGMzMi4zMi0yLjM4LDU3LjE1LTI5LjYsNTYuNTUtNjJaIi8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjY5Ni44OSA1NDYuNDIgNzA4LjcgNTA5LjM0IDcyMy44NyA1NDUuMTggNzYwLjk1IDU1Ni45OSA3MjUuMTEgNTcyLjE2IDcxMy4zIDYwOS4yMyA2OTguMTMgNTczLjQgNjYxLjA1IDU2MS41OCA2OTYuODkgNTQ2LjQyIi8+PGVsbGlwc2UgY2xhc3M9ImNscy0yIiBjeD0iMzQ3LjkiIGN5PSI2ODkuNjQiIHJ4PSI1Ny4xNCIgcnk9IjI2Ljc5Ii8+PGVsbGlwc2UgY2xhc3M9ImNscy0yIiBjeD0iNjYyLjE5IiBjeT0iNjg5LjY0IiByeD0iNTcuMTQiIHJ5PSIyNi43OSIvPjwvc3ZnPg==") 16 16;
+  --cur-emocionada: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDgyNS43MyA3NDUuNzQiPjxkZWZzPjxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZjE5Y2JmOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNlZmI0Y2Y7CiAgICAgIH0KICAgIDwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTMwMS4zOSw3MzYuNzZjLTI1Ljc5LTE4Ljc3LTguNDMtNTIuNTctMjAuMTYtNjQuMTEtNC40MS00LjIyLTEwLjMtNS45OS0xNi42My04LjcxLTE1Ljg5LTYuNDUtMzkuMDQtMTUuODYtNTQuNTMtMjIuMTUtMTUuMzgtNS44OS0yOC4wMS0xMi4xOC00MS4xMi0yMS45NC02Ny42MS00OC4xMS0xMDQuMTctMTI2LjkzLTEwMy42Ny0yMDkuMS4xLTE1OS40OCwxMzUuNzYtMjg4Ljg2LDI4Ni45Ny0zMTIuNDUsMTUzLjc2LTMxLjM4LDMyOC42NSwyNi40NCw0MDkuMzYsMTYzLjk0LDM5LjA4LDYzLjYxLDU0LjQ4LDE0NS40OSwzNC44NywyMTcuMzgtMjIuNDgsODguMy04OC45NywxNTMuNjItMTc1LjA3LDE4Mi43Ni03LjkxLDMuNjEtMTUuNzUsOC40OC0yMC43OSwxNS4zNi0xNS4yMiwyMC45OS00LjE5LDU1LjY3LTMxLjc4LDY0LjYxLTExLjg4LDQuNDUtMjUuNDUsMy4zOS0zNy45NiwzLjAzLTcuNTUtLjQ5LTEzLjQ3LS40OS0xOC4xNy0zLjQxLTMuNTEtMi4zMS00LjU3LTYuNTctNC45Mi0xMy4xNi0uNDMtOS42NC0uNTMtMjMuODEtLjc5LTM0LjE5LDAtMTIuMzMtLjUzLTI4LjQzLTEwLjYyLTM1LjgyLTIwLjIxLTE1LjU2LTI5LjI4LDE3LjE5LTMyLjQ0LDM2LjA0LTEuOSwxMC42OS0yLjQsMjIuNTktMi43OSwzMi42LjEzLDEzLjU5LTEzLjI2LDE2LjYxLTI0Ljk3LDE2LjY1LTkuMzktLjA1LTEzLjM5LTMuMzItMTQuMzQtMTQuMzgtMi4yNC0xOC4zMS0zLjQ1LTQyLjI0LTYuMzYtNjAuMDYtMi43OS0xMy40LTIwLjgtMTAuODYtMzAuMDEtNS43MS0xMy42Myw3LjgzLTEzLjAxLDI4Ljc0LTEzLjY5LDQyLjg5LS4zMiwxMC43OC44NiwyMS4xMy01Ljc5LDI5LjIzLTQuODQsNS41OC0xMi45Miw3LjI0LTIwLjEyLDcuOTUtMTUuNzEsMS4zOC0zMi4wNiwxLjI2LTQ0LjMzLTcuMTVsLS4xNS0uMVpNMjU5LjY3LDU0NS42OWM0Ni41OC0zNy4wMSw3MS4yMS0xMTgsMjcuOC0xNjYuMDktMTAuMTEtMTEuMjMtMjIuNDgtMTguODItMzcuNDktMTcuNDktMTAuNDkuNzUtMjEuMzIsNC4xNy0zMC41LDguNy00Ni40MiwyMy4zOS03MC41NCw4Ni4xNy01Ny42NCwxMzcuNDgsMy45NywxNC42OSwxMi4zMiwyOS4yMywyNC4yLDM4LjE3LDIwLjc5LDE1LjE4LDUyLjc1LDE1LjAzLDczLjQ2LS42NWwuMTYtLjEyWk03MDUuNzEsNTIxLjZjMTIuNjctNDQuMTYsMi4xOC05NC4zNC0yOC45My0xMjcuNjQtMTcuNTQtMTguODQtNDIuNDUtMzMuNDMtNjguMjEtMjUuOTQtMTIuMDIsMy4xMy0yMy44LDguNjEtMzIuMDksMTguMTctMTEuNDgsMTQuMDEtMTUuODksMzcuMTgtMTYuNjYsNTQuODUtLjc5LDIzLjM0LDkuMTUsNDQuNzksMTYuNDEsNjYuNDUsOC42NSwyOC4xOCwzMC4zOSw1MC45OCw1OS42Nyw1NS45NCwxNy41MywzLjQzLDM0Ljk2LS4zNyw0OC44OS0xMi4zNiw5LjQ0LTcuNjUsMTcuMjEtMTcuODgsMjAuODctMjkuMjhsLjA2LS4xOVoiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSI2MzkuMDEiIGN5PSI0MDMuMjkiIHJ4PSIxNC4yOSIgcnk9IjE5LjA1Ii8+PGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNjE2LjM5IiBjeT0iNTA0LjQ4IiByeD0iMTQuMjkiIHJ5PSIxOS4wNSIvPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjIwOC4wNSIgY3k9IjQwMi4xIiByeD0iMTQuMjkiIHJ5PSIxOS4wNSIvPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjI0OC41MyIgY3k9IjUwNi44NiIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz48cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMjA4LjIzIDQ1My41MiAyMjAuMDQgNDE2LjQ0IDIzNS4yMSA0NTIuMjggMjcyLjI5IDQ2NC4wOSAyMzYuNDUgNDc5LjI2IDIyNC42NCA1MTYuMzMgMjA5LjQ3IDQ4MC41IDE3Mi4zOSA0NjguNjggMjA4LjIzIDQ1My41MiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg2LjA3LDI4LjQ1TDk1LjE0LDBsMTEuNjQsMjcuNDljMTEuODMsMjcuOTYsMzUuMjksNDkuMzYsNjQuMjIsNTguNThsMjguNDUsOS4wNi0yNy40OSwxMS42NGMtMjcuOTYsMTEuODMtNDkuMzYsMzUuMjktNTguNTgsNjQuMjJsLTkuMDYsMjguNDUtMTEuNjQtMjcuNDljLTExLjgzLTI3Ljk2LTM1LjI5LTQ5LjM2LTY0LjIyLTU4LjU4TDAsMTA0LjMxbDI3LjQ5LTExLjY0YzI3Ljk2LTExLjgzLDQ5LjM2LTM1LjI5LDU4LjU4LTY0LjIyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY3LjIzLDE2OS4wMmgwczAsMCwwLDBjMi4zOCwzMi4zMiwyOS42LDU3LjE1LDYyLDU2LjU1aDBzMCwwLDAsMGMtMzIuMzIsMi4zOC01Ny4xNSwyOS42LTU2LjU1LDYyaDBzMCwwLDAsMGMtMi4zOC0zMi4zMi0yOS42LTU3LjE1LTYyLTU2LjU1aDBzMCwwLDAsMGMzMi4zMi0yLjM4LDU3LjE1LTI5LjYsNTYuNTUtNjJaIi8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjYzMi4wNCA0NTQuNzEgNjQzLjg1IDQxNy42MyA2NTkuMDIgNDUzLjQ3IDY5Ni4xIDQ2NS4yOCA2NjAuMjYgNDgwLjQ1IDY0OC40NSA1MTcuNTMgNjMzLjI4IDQ4MS42OSA1OTYuMiA0NjkuODcgNjMyLjA0IDQ1NC43MSIvPjxlbGxpcHNlIGNsYXNzPSJjbHMtMiIgY3g9IjI4My4wNSIgY3k9IjU5Ny45NCIgcng9IjU3LjE0IiByeT0iMjYuNzkiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTIiIGN4PSI1OTcuMzQiIGN5PSI1OTcuOTQiIHJ4PSI1Ny4xNCIgcnk9IjI2Ljc5Ii8+PC9zdmc+") 13 12;
+}
+* {
+  cursor: var(--cur-feliz),auto!important;
+}
+:is(button,a,label,.card[data-go],.flip-card,.chip,.quiz-option,
+    .rate-skull,.tip-add,input[type=range],input[type=checkbox],.skull-slider input),
+.celebrate.show,.celebrate.show * {
+  cursor: var(--cur-emocionada),pointer!important;
+}
+
+/* Ventana de contraseña y sello de verificado */
+.pin-ov{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(42,27,77,.45);backdrop-filter:blur(4px)}
+.pin-ov[hidden]{display:none}
+.pin-card{width:100%;max-width:420px;animation:fadeIn .25s}
+.pin-card:hover{transform:none;border-top-color:var(--lilac)}
+.pin-card h3{color:var(--ink);margin-bottom:10px}
+.pin-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+.rv-ver{display:inline-block;width:1.1em;height:1.1em;margin-left:6px;vertical-align:-.18em;flex:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="fa-house" viewBox="0 0 512 512"><path d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272l16 0 0 176c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-176 16 0c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1l-224-208zM240 320l32 0c26.5 0 48 21.5 48 48l0 96-128 0 0-96c0-26.5 21.5-48 48-48z"/></symbol>
+<symbol id="fa-eye" viewBox="0 0 576 512"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6-46.8 43.5-78.1 95.4-93 131.1-3.3 7.9-3.3 16.7 0 24.6 14.9 35.7 46.2 87.7 93 131.1 47.1 43.7 111.8 80.6 192.6 80.6s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1 3.3-7.9 3.3-16.7 0-24.6-14.9-35.7-46.2-87.7-93-131.1-47.1-43.7-111.8-80.6-192.6-80.6zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64-11.5 0-22.3-3-31.7-8.4-1 10.9-.1 22.1 2.9 33.2 13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-12.2-45.7-55.5-74.8-101.1-70.8 5.3 9.3 8.4 20.1 8.4 31.7z"/></symbol>
+<symbol id="fa-clock" viewBox="0 0 512 512"><path d="M256 0a256 256 0 1 1 0 512 256 256 0 1 1 0-512zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol>
+<symbol id="fa-heart-pulse" viewBox="0 0 512 512"><path d="M256 107.9L241 87.1C216 52.5 175.9 32 133.1 32 59.6 32 0 91.6 0 165.1l0 2.6c0 23.6 6.2 48 16.6 72.3l106 0c3.2 0 6.1-1.9 7.4-4.9l31.8-76.3c3.7-8.8 12.3-14.6 21.8-14.8s18.3 5.4 22.2 14.1l51.3 113.9 41.4-82.8c4.1-8.1 12.4-13.3 21.5-13.3s17.4 5.1 21.5 13.3l23.2 46.3c1.4 2.7 4.1 4.4 7.2 4.4l123.6 0c10.5-24.3 16.6-48.7 16.6-72.3l0-2.6C512 91.6 452.4 32 378.9 32 336.2 32 296 52.5 271 87.1l-15 20.7zM469.6 288l-97.8 0c-21.2 0-40.6-12-50.1-31l-1.7-3.4-42.5 85.1c-4.1 8.3-12.7 13.5-22 13.3s-17.6-5.7-21.4-14.1l-49.3-109.5-10.5 25.2c-8.7 20.9-29.1 34.5-51.7 34.5l-80.2 0c47.2 73.8 123 141.7 170.4 177.9 12.4 9.4 27.6 14.1 43.1 14.1s30.8-4.6 43.1-14.1C346.6 429.7 422.4 361.8 469.6 288z"/></symbol>
+<symbol id="fa-shield-halved" viewBox="0 0 512 512"><path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z"/></symbol>
+<symbol id="fa-brain" viewBox="0 0 512 512"><path d="M120 56c0-30.9 25.1-56 56-56l24 0c17.7 0 32 14.3 32 32l0 448c0 17.7-14.3 32-32 32l-32 0c-29.8 0-54.9-20.4-62-48-.7 0-1.3 0-2 0-44.2 0-80-35.8-80-80 0-18 6-34.6 16-48-19.4-14.6-32-37.8-32-64 0-30.9 17.6-57.8 43.2-71.1-7.1-12-11.2-26-11.2-40.9 0-44.2 35.8-80 80-80l0-24zm272 0l0 24c44.2 0 80 35.8 80 80 0 15-4.1 29-11.2 40.9 25.7 13.3 43.2 40.1 43.2 71.1 0 26.2-12.6 49.4-32 64 10 13.4 16 30 16 48 0 44.2-35.8 80-80 80-.7 0-1.3 0-2 0-7.1 27.6-32.2 48-62 48l-32 0c-17.7 0-32-14.3-32-32l0-448c0-17.7 14.3-32 32-32l24 0c30.9 0 56 25.1 56 56z"/></symbol>
+<symbol id="fa-graduation-cap" viewBox="0 0 576 512"><path d="M48 195.8l209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1C309 34.1 298.6 32 288 32s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160L0 456c0 13.3 10.7 24 24 24s24-10.7 24-24l0-260.2zm48 71.7L96 384c0 53 86 96 192 96s192-43 192-96l0-116.6-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></symbol>
+<symbol id="fa-globe" viewBox="0 0 512 512"><path d="M351.9 280l-190.9 0c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zM160.9 232l190.9 0C349 167.5 334.7 108.1 314.4 64.6 303 40.2 290.7 22.8 279.3 12.2 268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4zm-48 0C116.4 146.4 138.5 66.9 170.8 14.7 78.7 47.3 10.9 131.2 1.5 232l111.4 0zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3L1.5 280zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3l-111.4 0zm111.4-48C501.9 131.2 434.1 47.3 342 14.7 374.3 66.9 396.4 146.4 399.9 232l111.4 0z"/></symbol>
+<symbol id="fa-desktop" viewBox="0 0 512 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 352c0 35.3 28.7 64 64 64l144 0-16 48-72 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l272 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-72 0-16-48 144 0c35.3 0 64-28.7 64-64l0-256c0-35.3-28.7-64-64-64L64 32zM96 96l320 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32L96 320c-17.7 0-32-14.3-32-32l0-160c0-17.7 14.3-32 32-32z"/></symbol>
+<symbol id="fa-hourglass-half" viewBox="0 0 384 512"><path d="M32 0C14.3 0 0 14.3 0 32S14.3 64 32 64l0 11c0 42.4 16.9 83.1 46.9 113.1l67.9 67.9-67.9 67.9C48.9 353.9 32 394.6 32 437l0 11c-17.7 0-32 14.3-32 32s14.3 32 32 32l320 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-11c0-42.4-16.9-83.1-46.9-113.1l-67.9-67.9 67.9-67.9c30-30 46.9-70.7 46.9-113.1l0-11c17.7 0 32-14.3 32-32S369.7 0 352 0L32 0zM96 75l0-11 192 0 0 11c0 19-5.6 37.4-16 53L112 128c-10.3-15.6-16-34-16-53zm16 309c3.5-5.3 7.6-10.3 12.1-14.9l67.9-67.9 67.9 67.9c4.6 4.6 8.6 9.6 12.2 14.9L112 384z"/></symbol>
+<symbol id="fa-person-walking" viewBox="0 0 384 512"><path d="M192 80a56 56 0 1 0 0-112 56 56 0 1 0 0 112zM105.4 227.9l22.6-22.6 0 69.3c0 28 12.2 54.7 33.5 72.9l71.4 61.2c5.9 5.1 9.8 12.1 10.9 19.8l12.6 88.1c2.5 17.5 18.7 29.7 36.2 27.2s29.7-18.7 27.2-36.2l-12.6-88.1c-3.3-23.1-14.9-44.1-32.6-59.3l-34.5-29.6 0-115.2 3.8 4.7c18.2 22.8 45.8 36 75 36l33.2 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-33.2 0c-9.7 0-18.9-4.4-25-12l-17.9-22.4c-23-28.8-57.9-45.6-94.8-45.6-32.2 0-63.1 12.8-85.8 35.6L60.1 182.6C42.1 200.6 32 225 32 250.5L32 288c0 17.7 14.3 32 32 32s32-14.3 32-32l0-37.5c0-8.5 3.4-16.6 9.4-22.6zm12.4 179.4c-1.5 5.2-4.3 10-8.1 13.8L41.4 489.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l68.3-68.3c11.5-11.5 19.9-25.8 24.4-41.5l2.2-7.6-46-39.4c-2.5-2.2-5-4.4-7.4-6.8l-10.4 36.2z"/></symbol>
+<symbol id="fa-user-shield" viewBox="0 0 576 512"><path d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l251.5 0C261 469.4 240 414.5 240 356.4l0-31.1c0-7.3 1-14.5 2.9-21.3l-48.6 0zm251 184.5l-13.3 6.3 0-188.1 96 32 0 19.6c0 55.8-32.2 106.5-82.7 130.3zM421.9 259.5l-112 37.3c-13.1 4.4-21.9 16.6-21.9 30.4l0 31.1c0 74.4 43 142.1 110.2 173.7l18.5 8.7c4.8 2.2 10 3.4 15.2 3.4s10.5-1.2 15.2-3.4l18.5-8.7C533 500.3 576 432.6 576 358.2l0-31.1c0-13.8-8.8-26-21.9-30.4l-112-37.3c-6.6-2.2-13.7-2.2-20.2 0z"/></symbol>
+<symbol id="fa-face-smile" viewBox="0 0 512 512"><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM165.4 321.9c20.4 28 53.4 46.1 90.6 46.1s70.2-18.1 90.6-46.1c7.8-10.7 22.8-13.1 33.5-5.3s13.1 22.8 5.3 33.5C356.3 390 309.2 416 256 416s-100.3-26-129.4-65.9c-7.8-10.7-5.4-25.7 5.3-33.5s25.7-5.4 33.5 5.3zM144 208a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm192-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></symbol>
+<symbol id="fa-circle-info" viewBox="0 0 512 512"><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM224 160a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm-8 64l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24z"/></symbol>
+<symbol id="fa-arrow-left" viewBox="0 0 512 512"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></symbol>
+<symbol id="fa-arrow-right" viewBox="0 0 512 512"><path d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+<symbol id="fa-play" viewBox="0 0 448 512"><path d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></symbol>
+<symbol id="fa-pause" viewBox="0 0 384 512"><path d="M48 32C21.5 32 0 53.5 0 80L0 432c0 26.5 21.5 48 48 48l64 0c26.5 0 48-21.5 48-48l0-352c0-26.5-21.5-48-48-48L48 32zm224 0c-26.5 0-48 21.5-48 48l0 352c0 26.5 21.5 48 48 48l64 0c26.5 0 48-21.5 48-48l0-352c0-26.5-21.5-48-48-48l-64 0z"/></symbol>
+<symbol id="fa-rotate-right" viewBox="0 0 512 512"><path d="M488 192l-144 0c-9.7 0-18.5-5.8-22.2-14.8s-1.7-19.3 5.2-26.2l46.7-46.7c-75.3-58.6-184.3-53.3-253.5 15.9-75 75-75 196.5 0 271.5s196.5 75 271.5 0c8.2-8.2 15.5-16.9 21.9-26.1 10.1-14.5 30.1-18 44.6-7.9s18 30.1 7.9 44.6c-8.5 12.2-18.2 23.8-29.1 34.7-100 100-262.1 100-362 0S-25 175 75 75c94.3-94.3 243.7-99.6 344.3-16.2L471 7c6.9-6.9 17.2-8.9 26.2-5.2S512 14.3 512 24l0 144c0 13.3-10.7 24-24 24z"/></symbol>
+<symbol id="fa-chair" viewBox="0 0 448 512"><path d="M152 256l0-181.8c-24.5 20.5-40 51.4-40 85.8l0 96 40 0zm48 0l48 0 0-205.4c-7.7-1.7-15.8-2.6-24-2.6s-16.3 .9-24 2.6L200 256zM296 74.2l0 181.8 40 0 0-96c0-34.4-15.5-65.2-40-85.8zM32 256l32 0 0-96C64 71.6 135.6 0 224 0S384 71.6 384 160l0 96 32 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96-256 0 0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32z"/></symbol>
+<symbol id="fa-child-reaching" viewBox="0 0 384 512"><path d="M256 64a64 64 0 1 0 -128 0 64 64 0 1 0 128 0zM152.9 169.3c-23.7-8.4-44.5-24.3-58.8-45.8L74.6 94.2C64.8 79.5 45 75.6 30.3 85.4S11.6 115 21.4 129.8L40.9 159c18.1 27.1 42.8 48.4 71.1 62.4L112 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96 32 0 0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-258.4c29.1-14.2 54.4-36.2 72.7-64.2l18.2-27.9c9.6-14.8 5.4-34.6-9.4-44.3s-34.6-5.5-44.3 9.4L291 122.4c-21.8 33.4-58.9 53.6-98.8 53.6-12.6 0-24.9-2-36.6-5.8-.9-.3-1.8-.7-2.7-.9z"/></symbol>
+<symbol id="fa-moon" viewBox="0 0 512 512"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></symbol>
+<symbol id="fa-palette" viewBox="0 0 512 512"><path d="M512 256c0 .9 0 1.8 0 2.7-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48 0 3.4 .4 6.7 1 9.9 2.1 10.2 6.5 20 10.8 29.9 6.1 13.8 12.1 27.5 12.1 42 0 31.8-21.6 60.7-53.4 62-3.5 .1-7 .2-10.6 .2-141.4 0-256-114.6-256-256S114.6 0 256 0 512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></symbol>
+<symbol id="fa-paintbrush" viewBox="0 0 576 512"><path d="M480.5 10.3L259.1 158c-29.1 19.4-47.6 50.9-50.6 85.3 62.3 12.8 111.4 61.9 124.3 124.3 34.5-3 65.9-21.5 85.3-50.6L565.7 95.5c6.7-10.1 10.3-21.9 10.3-34.1 0-33.9-27.5-61.4-61.4-61.4-12.1 0-24 3.6-34.1 10.3zM288 400c0-61.9-50.1-112-112-112S64 338.1 64 400c0 3.9 .2 7.8 .6 11.6 1.8 17.5-10.2 36.4-27.8 36.4L32 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0c61.9 0 112-50.1 112-112z"/></symbol>
+<symbol id="fa-eraser" viewBox="0 0 576 512"><path d="M178.5 416l123 0 65.3-65.3-173.5-173.5-126.7 126.7 112 112zM224 480l-45.5 0c-17 0-33.3-6.7-45.3-18.7L17 345C6.1 334.1 0 319.4 0 304s6.1-30.1 17-41L263 17C273.9 6.1 288.6 0 304 0s30.1 6.1 41 17L527 199c10.9 10.9 17 25.6 17 41s-6.1 30.1-17 41l-135 135 120 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0z"/></symbol>
+<symbol id="fa-rotate-left" viewBox="0 0 512 512"><path d="M24 192l144 0c9.7 0 18.5-5.8 22.2-14.8s1.7-19.3-5.2-26.2l-46.7-46.7c75.3-58.6 184.3-53.3 253.5 15.9 75 75 75 196.5 0 271.5s-196.5 75-271.5 0c-10.2-10.2-19-21.3-26.4-33-9.5-14.9-29.3-19.3-44.2-9.8s-19.3 29.3-9.8 44.2C49.7 408.7 61.4 423.5 75 437 175 537 337 537 437 437S537 175 437 75C342.8-19.3 193.3-24.7 92.7 58.8L41 7C34.1 .2 23.8-1.9 14.8 1.8S0 14.3 0 24L0 168c0 13.3 10.7 24 24 24z"/></symbol>
+<symbol id="fa-trash-can" viewBox="0 0 448 512"><path d="M136.7 5.9C141.1-7.2 153.3-16 167.1-16l113.9 0c13.8 0 26 8.8 30.4 21.9L320 32 416 32c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l96 0 8.7-26.1zM32 144l384 0 0 304c0 35.3-28.7 64-64 64L96 512c-35.3 0-64-28.7-64-64l0-304zm88 64c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24z"/></symbol>
+<symbol id="fa-floppy-disk" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-242.7c0-17-6.7-33.3-18.7-45.3L352 50.7C340 38.7 323.7 32 306.7 32L64 32zm32 96c0-17.7 14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-64zM224 288a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol>
+<symbol id="fa-print" viewBox="0 0 512 512"><path d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></symbol>
+<symbol id="fa-star" viewBox="0 0 576 512"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></symbol>
+<symbol id="fa-comments" viewBox="0 0 576 512"><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z"/></symbol>
+<symbol id="fa-paper-plane" viewBox="0 0 576 512"><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9L229.2 276.1c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8l496.9-178z"/></symbol>
+<symbol id="fa-image" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm64 80a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM272 224c8.4 0 16.1 4.4 20.5 11.5l88 144c4.5 7.4 4.7 16.7 .5 24.3S368.7 416 360 416L88 416c-8.9 0-17.2-5-21.3-12.9s-3.5-17.5 1.6-24.8l56-80c4.5-6.4 11.8-10.2 19.7-10.2s15.2 3.8 19.7 10.2l26.4 37.8 61.4-100.5c4.4-7.1 12.1-11.5 20.5-11.5z"/></symbol>
+<symbol id="fa-check" viewBox="0 0 448 512"><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></symbol>
+</defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo-mark" viewBox="0 0 64 64">
+<path d="M13 27C5 22 5 8 9 3c7 3 14 9 15 17z" fill="#2A1B4D"/><path d="M51 27c8-5 8-19 4-24-7 3-14 9-15 17z" fill="#2A1B4D"/>
+<path d="M32 12c-8-4-20 0-21 11-5 3-6 11-2 15-1 8 6 14 13 12 3 5 11 5 14 0 7 2 14-4 13-12 4-4 3-12-2-15C44 12 36 8 32 12z" fill="#7C3AED"/>
+<path d="M32 13v37M32 24c-6 0-9 3-10 7M32 33c-5 0-8 3-8 7M32 24c6 0 9 3 10 7M32 33c5 0 8 3 8 7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<circle cx="50" cy="50" r="10" fill="#fff" stroke="#2A1B4D" stroke-width="2"/><path d="M50 43.5c-3.4 0-5 2.3-5 4.6 0 1.5.8 2.6 1.8 3.2v1.8h6.4v-1.8c1-.6 1.8-1.7 1.8-3.2 0-2.3-1.6-4.6-5-4.6z" fill="#F19CBF"/><circle cx="48.2" cy="48" r="1.3" fill="#2A1B4D"/><circle cx="51.8" cy="48" r="1.3" fill="#2A1B4D"/>
+</symbol>
+<symbol id="horn-heart" viewBox="0 0 64 64">
+<path d="M10 24C6 16 8 8 12 4c6 3 11 8 12 14z M54 24c4-8 2-16-2-20-6 3-11 8-12 14z" fill="#2A1B4D"/>
+<path d="M32 58C10 42 6 32 6 25c0-8 6-13 12-13 6 0 11 4 14 9 3-5 8-9 14-9 6 0 12 5 12 13 0 7-4 17-26 33z" fill="#F19CBF"/>
+<path d="M20 26c0-3 2-5 5-5" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+</symbol></defs></svg>
+ 
+<header>
+  <a href="#" class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-label="LernMind"><use href="#logo-mark"/></svg>
+    Lern<b>Mind</b>
+  </a>
+  <nav>
+    <button class="nav-btn active" data-tab="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-house"/></svg><span>Inicio</span></button>
+    <button class="nav-btn" data-tab="bienestar"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-eye"/></svg><span>1. Bienestar Digital</span></button>
+    <button class="nav-btn" data-tab="tiempo"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-clock"/></svg><span>2. Gestión Tiempo</span></button>
+    <button class="nav-btn" data-tab="habitos"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-heart-pulse"/></svg><span>3. Hábitos</span></button>
+    <button class="nav-btn" data-tab="ciberseguridad"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-shield-halved"/></svg><span>4. Ciberseguridad</span></button>
+    <button class="nav-btn" data-tab="mental"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-brain"/></svg><span>5. Bienestar Mental</span></button>
+    <button class="nav-btn" data-tab="plan"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-circle-info"/></svg><span>Mi plan</span></button>
+    <button class="nav-btn" data-tab="pintar"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-palette"/></svg><span data-pt="nav">Pintar</span></button>
+    <button class="nav-btn" data-tab="resenas"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-comments"/></svg><span>Reseñas</span></button>
+    <button class="nav-btn" data-tab="creditos"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-graduation-cap"/></svg><span>Créditos</span></button>
+  </nav>
+  <button class="lang-btn" onclick="toggleLanguage()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-globe"/></svg><span id="lang-label">EN</span></button>
+</header>
+ 
+<main>
+<section id="inicio" class="tab-content active">
+  <div class="hero-card">
+    <span class="hero-tag"><svg class="hh" viewBox="0 0 64 64"><use href="#horn-heart"/></svg> Aplicaciones Multimedia</span>
+    <h1>Bienvenido a LernMind</h1>
+    <p>Recurso multimedia educativo sobre bienestar digital, ciberseguridad y productividad consciente para estudiantes universitarios.</p>
+  </div>
+  <h2 style="margin-bottom:16px">Los 5 Módulos de Aprendizaje</h2>
+  <div class="grid-3">
+    <div class="card" data-go="bienestar" style="cursor:pointer"><div class="card-icon"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-desktop"/></svg></div><h3>1. Bienestar Digital</h3><p>Tiempo de pantalla, prevención de fatiga ocular y simulador visual.</p></div>
+    <div class="card" data-go="tiempo" style="cursor:pointer"><div class="card-icon"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-hourglass-half"/></svg></div><h3>2. Gestión del Tiempo</h3><p>Técnica Pomodoro, control de procrastinación y temporizador interactivo.</p></div>
+    <div class="card" data-go="habitos" style="cursor:pointer"><div class="card-icon"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-person-walking"/></svg></div><h3>3. Hábitos Saludables</h3><p>Ergonomía, higiene del sueño y tarjetas giratorias de estiramientos.</p></div>
+    <div class="card" data-go="ciberseguridad" style="cursor:pointer"><div class="card-icon"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-user-shield"/></svg></div><h3>4. Ciberseguridad Práctica</h3><p>Contraseñas seguras, 2FA y Quiz de detección de Phishing.</p></div>
+    <div class="card" data-go="mental" style="cursor:pointer"><div class="card-icon"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-face-smile"/></svg></div><h3>5. Bienestar Mental</h3><p>Estrés digital, FOMO y test de autoevaluación emocional con barra de progreso.</p></div>
+    <div class="card" data-go="creditos" style="cursor:pointer"><div class="card-icon"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-circle-info"/></svg></div><h3>Información del Proyecto</h3><p>Créditos académicos y detalles de la asignatura Aplicaciones Multimedia.</p></div>
+  </div>
+</section>
+ 
+<section id="bienestar" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Módulo 1: Bienestar Digital</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Aprende sobre la salud visual y la administración del tiempo en dispositivos digitales.</p>
+  <div class="grid-2">
+    <div class="card"><h3>Tiempo de Pantalla y Fatiga Digital</h3><p style="margin-bottom:12px">El uso prolongado de pantallas causa sequedad ocular y Síndrome de Visión por Computadora (CVS).</p><hr style="border:0;border-top:1px solid var(--border);margin:12px 0"><h4>Regla 20-20-20:</h4><p>Cada <strong>20 minutos</strong>, mira un punto a <strong>20 pies (6 metros)</strong> durante al menos <strong>20 segundos</strong>.</p></div>
+    <div class="card"><h3>Simulador de Fatiga Visual</h3><p>Desliza para calcular tu nivel de fatiga según horas de pantalla continuas:</p>
+      <div class="interactive-box">
+        <div class="skull-slider" id="skullSlider" style="--p:.273;--c:#F59E0B">
+          <div class="ss-track"><div class="ss-fill"></div></div>
+          <span class="ss-skull" id="ssSkull"></span>
+          <input type="range" id="fatigaRange" min="1" max="12" value="4" aria-label="Horas continuas de pantalla" oninput="actualizarFatiga(this.value)">
+        </div>
+        <p style="margin-top:10px;font-weight:700"><span id="horasVal">4</span> Horas continuas</p>
+        <div id="fatigaResult" aria-live="polite" class="result-badge" data-k="fat-mod" style="background:#FEF3C7;color:#92400E">Nivel de Fatiga: Moderado 🟡 - Aplica la regla 20-20-20.</div>
+      </div></div>
+  </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#7C3AED" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">👀</span></div><p data-k="c1">Pon una alarma cada 20 minutos y mira algo lejano durante 20 segundos. Tus ojos te lo agradecerán.</p></div><button class="tip-add" data-plan="0" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="tiempo"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+ 
+<section id="tiempo" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Módulo 2: Gestión del Tiempo</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Supera la procrastinación organizando bloques de estudio enfocados.</p>
+  <div class="grid-2">
+    <div class="card"><h3>Estrategias Anti-Procrastinación</h3>
+      <ul style="padding-left:20px;color:var(--text-muted);line-height:1.8">
+        <li><strong>Matriz de Eisenhower:</strong> Diferencia lo urgente de lo importante.</li>
+        <li><strong>Silencia Notificaciones:</strong> Elimina disparadores visuales de distracción.</li>
+        <li><strong>Bloques de Estudio:</strong> Alterna trabajo duro con descansos activos.</li></ul></div>
+    <div class="card" style="text-align:center"><h3>Temporizador Pomodoro</h3>
+      <p style="font-weight:700;margin-top:6px"><span>Elige el tiempo (minutos)</span></p>
+      <div class="chips" id="chips">
+        <button class="chip" data-m="5">5</button><button class="chip" data-m="15">15</button><button class="chip active" data-m="25">25</button><button class="chip" data-m="45">45</button><button class="chip" data-m="60">60</button>
+        <label class="chip-custom"><input type="number" id="customMin" min="1" max="180" placeholder="Otro" aria-label="Minutos personalizados"></label>
+      </div>
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="pomo-wrap" id="pomoWrap" style="--p:0;--c:#EF4444">
+        <div class="ss-track"><div class="ss-fill"></div></div>
+        <span class="pomo-skull" id="pomoSkull"></span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="iniciarTimer()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-play"/></svg> Iniciar</button>
+        <button class="btn btn-secondary" onclick="pausarManual()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-pause"/></svg> Pausar</button>
+        <button class="btn btn-secondary" onclick="reiniciarTimer()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-rotate-right"/></svg> Reiniciar</button>
+      </div>
+      <div id="pomoMsg" aria-live="polite" class="result-badge" style="display:none"></div>
+    </div>
+  </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#F59E0B" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">⏱️</span></div><p data-k="c2">Antes de empezar, silencia las notificaciones y elige una sola tarea para tu próximo bloque de 25 minutos.</p></div><button class="tip-add" data-plan="3" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="habitos"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+ 
+<section id="habitos" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Módulo 3: Hábitos Saludables</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Haz clic en las tarjetas para descubrir ejercicios ergonómicos y consejos de postura:</p>
+  <div class="grid-3">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
+      <div class="flip-card-front"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true" style="font-size:2rem;color:var(--primary);margin-bottom:10px"><use href="#fa-chair"/></svg><h3>Postura Ergonómica</h3><p style="font-size:.8rem;margin-top:8px;color:var(--text-muted)">(Haz clic para voltear)</p></div>
+      <div class="flip-card-back"><h4>Alineación Corporal</h4><p style="font-size:.85rem;margin-top:8px">Pies firmes en el suelo, codos a 90° y borde superior del monitor a la altura de los ojos.</p><div class="hab-ask"><p class="hab-q">¿Lo intentarás?</p><div class="hab-btns"><button class="hab-btn yes" onclick="habito(event,true)">¡Claro, lo intentaré!</button><button class="hab-btn no" onclick="habito(event,false)">Mejor no</button></div><p class="hab-reply"></p></div></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
+      <div class="flip-card-front"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true" style="font-size:2rem;color:var(--primary);margin-bottom:10px"><use href="#fa-child-reaching"/></svg><h3>Estiramiento de Cuello</h3><p style="font-size:.8rem;margin-top:8px;color:var(--text-muted)">(Haz clic para voltear)</p></div>
+      <div class="flip-card-back"><h4>Pausa Activa</h4><p style="font-size:.85rem;margin-top:8px">Inclina suavemente la cabeza hacia cada hombro durante 15 segundos para aliviar la tensión cervical.</p><div class="hab-ask"><p class="hab-q">¿Lo intentarás?</p><div class="hab-btns"><button class="hab-btn yes" onclick="habito(event,true)">¡Claro, lo intentaré!</button><button class="hab-btn no" onclick="habito(event,false)">Mejor no</button></div><p class="hab-reply"></p></div></div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-card-inner">
+      <div class="flip-card-front"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true" style="font-size:2rem;color:var(--primary);margin-bottom:10px"><use href="#fa-moon"/></svg><h3>Luz Azul y Sueño</h3><p style="font-size:.8rem;margin-top:8px;color:var(--text-muted)">(Haz clic para voltear)</p></div>
+      <div class="flip-card-back"><h4>Higiene del Sueño</h4><p style="font-size:.85rem;margin-top:8px">Evita pantallas 45 minutos antes de dormir para permitir la producción natural de melatonina.</p><div class="hab-ask"><p class="hab-q">¿Lo intentarás?</p><div class="hab-btns"><button class="hab-btn yes" onclick="habito(event,true)">¡Claro, lo intentaré!</button><button class="hab-btn no" onclick="habito(event,false)">Mejor no</button></div><p class="hab-reply"></p></div></div></div></div>
+  </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#10B981" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">💪</span></div><p data-k="c3">Esta noche, carga el celular lejos de tu cama y apaga las pantallas 45 minutos antes de dormir.</p></div><button class="tip-add" data-plan="4" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="ciberseguridad"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+ 
+<section id="ciberseguridad" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Módulo 4: Ciberseguridad Práctica</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Protege tus datos personales e institucionales contra ataques cibernéticos.</p>
+  <div class="grid-2">
+    <div class="card"><h3>Seguridad Digital Básica</h3>
+      <p><strong>Contraseñas Robustas:</strong> Usa más de 12 caracteres mezclando mayúsculas, números y símbolos.</p><br>
+      <p><strong>Autenticación 2FA:</strong> Activa siempre la verificación en dos pasos en tu correo universitario y redes sociales.</p></div>
+    <div class="card"><h3><span class="ic ic-head" style="width:26px;color:var(--pink)"></span> Quiz: Detecta el Phishing</h3>
+      <p style="margin-bottom:12px">Recibes un correo: <em>"Tu cuenta institucional será suspendida hoy. Haz clic aquí e inicia sesión para evitarlo."</em> ¿Qué haces?</p>
+      <button class="quiz-option" onclick="responderQuiz(false)">A) Hago clic de inmediato e ingreso mis claves para no perder mi cuenta.</button>
+      <button class="quiz-option" onclick="responderQuiz(true)">B) Verifico la dirección del remitente y reporto el correo sospechoso.</button>
+      <button class="quiz-option" onclick="responderQuiz(false)">C) Se lo reenvío a mis compañeros para ver si a ellos también les llegó.</button>
+      <div id="quiz-feedback" aria-live="polite" class="quiz-feedback"></div></div>
+  </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#3B82F6" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">🛡️</span></div><p data-k="c4">Activa hoy la verificación en dos pasos (2FA) en tu correo universitario. Solo toma un par de minutos.</p></div><button class="tip-add" data-plan="6" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="mental"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+ 
+<section id="mental" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Módulo 5: Bienestar Mental</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Manejo del estrés digital, sobrecarga informativa y ansiedad por desconexión (FOMO).</p>
+  <div class="card"><h3>Test de Autoevaluación de Estrés Digital</h3>
+    <p>Marca los síntomas que has experimentado durante esta semana académica:</p>
+    <div style="margin-top:16px">
+      <label class="check-item"><input type="checkbox" onchange="evaluarEstres()"> Siento ansiedad si me alejo del celular por más de 1 hora.</label>
+      <label class="check-item"><input type="checkbox" onchange="evaluarEstres()"> Reviso notificaciones constantemente durante mis clases o estudio.</label>
+      <label class="check-item"><input type="checkbox" onchange="evaluarEstres()"> Experimento insomnio o cansancio al despertar por usar el celular en la cama.</label>
+      <label class="check-item"><input type="checkbox" onchange="evaluarEstres()"> Siento angustia o saturación por la cantidad de mensajes y correos pendientes.</label>
+    </div>
+    <p style="margin-top:16px;font-weight:700">Nivel de Sobrecarga Digital:</p>
+    <div class="progress-bar-container"><div id="progress-bar" class="progress-bar"></div></div>
+    <div id="mental-diagnosis" aria-live="polite" class="result-badge" data-k="men-ok" style="background:#D1FAE5;color:#065F46">Estado: Saludable 🟢 - Mantienes un equilibrio digital adecuado.</div>
+    <div id="tips-wrap" class="tips-wrap" hidden>
+      <button class="btn btn-primary" id="tipsBtn" data-k="tips-btn" onclick="toggleTips()">Pero puedes hacer esto 💜</button>
+      <div id="tips-panel" class="tips-panel" hidden>
+        <div class="chips" id="tipsChips"></div>
+        <div class="skull-talk"><span class="talk-skull" id="talkSkull"></span><div class="bubble" id="tipsSay"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip-day"><span class="talk-skull" style="background:#F19CBF" aria-hidden="true"></span><div class="tip-body"><div class="tip-head"><span class="who">Lerni</span><span>Tu consejo para hoy</span><span class="face" aria-hidden="true">💜</span></div><p data-k="c5">Elige un momento del día para desconectarte de las redes sociales, aunque sean solo 10 minutos.</p></div><button class="tip-add" data-plan="8" onclick="sumarPlan(this)">Sumar a mi plan</button></div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="plan"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+ 
+<section id="plan" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Mi Plan de Hábitos</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Elige los hábitos que quieres poner en práctica a partir de hoy. Tu plan se arma solo y puedes descargarlo.</p>
+  <div class="grid-2">
+    <div class="card" id="plan-pick"><h3>Elige tus hábitos</h3>
+      <div class="plan-group"><h4>Módulo 1: Bienestar Digital</h4>
+        <label class="check-item"><input type="checkbox" data-plan="0" onchange="renderPlan()"> <span data-k="p0">Aplicar la regla 20-20-20 mientras estudio.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="1" onchange="renderPlan()"> <span data-k="p1">Poner una alarma de descanso para no pasar muchas horas seguidas frente a la pantalla.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 2: Gestión del Tiempo</h4>
+        <label class="check-item"><input type="checkbox" data-plan="2" onchange="renderPlan()"> <span data-k="p2">Estudiar en bloques Pomodoro de 25 minutos.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="3" onchange="renderPlan()"> <span data-k="p3">Silenciar las notificaciones durante mis bloques de estudio.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 3: Hábitos Saludables</h4>
+        <label class="check-item"><input type="checkbox" data-plan="4" onchange="renderPlan()"> <span data-k="p4">Apagar las pantallas 45 minutos antes de dormir.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="5" onchange="renderPlan()"> <span data-k="p5">Hacer un estiramiento de cuello en mis pausas activas.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 4: Ciberseguridad Práctica</h4>
+        <label class="check-item"><input type="checkbox" data-plan="6" onchange="renderPlan()"> <span data-k="p6">Activar la verificación en dos pasos (2FA) en mi correo.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="7" onchange="renderPlan()"> <span data-k="p7">Verificar el remitente antes de abrir enlaces de correos urgentes.</span></label>
+      </div>
+      <div class="plan-group"><h4>Módulo 5: Bienestar Mental</h4>
+        <label class="check-item"><input type="checkbox" data-plan="8" onchange="renderPlan()"> <span data-k="p8">Reservar un momento diario para desconectarme de las redes sociales.</span></label>
+        <label class="check-item"><input type="checkbox" data-plan="9" onchange="renderPlan()"> <span data-k="p9">Hablar con alguien de confianza si siento sobrecarga digital.</span></label>
+      </div>
+    </div>
+    <div class="card"><h3>Tu plan personal</h3>
+      <p style="font-weight:700;margin:6px 0" id="plan-count" data-k="plan-count"></p>
+      <div class="progress-bar-container"><div id="plan-bar" class="progress-bar"></div></div>
+      <div class="plan-out" id="plan-out" aria-live="polite"></div>
+      <div class="plan-actions">
+        <button class="btn btn-primary" id="plan-dl" onclick="descargarPlan()">Descargar mi plan</button>
+        <button class="btn btn-secondary" id="plan-pr" onclick="window.print()">Imprimir</button>
+      </div>
+      <div class="mascot-card"><span class="talk-skull" aria-hidden="true"></span><div class="bubble" data-k="plan-say"></div></div>
+    </div>
+  </div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="pintar"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+
+<section id="pintar" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> <span data-pt="title">Módulo 6: Pinta a Lerni</span></h2>
+  <p style="color:var(--text-muted);margin-bottom:24px" data-pt="sub">Colorea el dibujo como quieras con tu pincel y luego guárdalo o imprímelo.</p>
+  <div class="grid-2 paint-grid">
+    <div class="card"><div class="paint-stage"><canvas id="pCanvas" width="1000" height="1000"></canvas><img id="pArt" alt="Lerni"></div></div>
+    <div class="card paint-tools"><h3 data-pt="tools">Herramientas</h3>
+      <div class="row"><button class="btn btn-primary on" id="pBrush"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-paintbrush"/></svg> <span data-pt="brush">Pincel</span></button><button class="btn btn-secondary" id="pEraser"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-eraser"/></svg> <span data-pt="eraser">Borrador</span></button></div>
+      <p style="font-weight:700;margin-top:8px" data-pt="color">Color</p>
+      <div class="swatches" id="pSw"></div>
+      <div class="row" style="align-items:center"><input type="color" id="pPick" value="#7C3AED" aria-label="Color"></div>
+      <p style="font-weight:700" data-pt="size">Grosor del pincel</p><input type="range" id="pSize" min="4" max="70" value="22">
+      <div class="row"><button class="btn btn-secondary" id="pUndo"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-rotate-left"/></svg> <span data-pt="undo">Deshacer</span></button><button class="btn btn-secondary" id="pClear"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-trash-can"/></svg> <span data-pt="clear">Borrar todo</span></button></div>
+      <div class="row"><button class="btn btn-primary" id="pSave"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-floppy-disk"/></svg> <span data-pt="save">Guardar PNG</span></button><button class="btn btn-primary" id="pPrint"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-print"/></svg> <span data-pt="print">Imprimir</span></button></div>
+      <div class="mascot-card"><span class="talk-skull" aria-hidden="true"></span><div class="bubble" data-pt="say">¡Hazme del color que quieras! Mi favorito es el lila 💜</div></div>
+    </div>
+  </div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span data-pt="home">Inicio</span></button><button class="arrow-btn next" data-go="resenas"><span data-pt="next">Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+
+<section id="resenas" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Módulo 7: Reseñas</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Deja tu opinión sobre LernMind en una notita con calavera. Puedes adjuntar el dibujo que pintaste de Lerni 💜</p>
+  <div class="grid-2 rv-grid">
+    <div class="card rv-form"><h3>Deja tu reseña</h3>
+      <label class="rv-label" for="rvName">Tu nombre</label>
+      <input id="rvName" class="rv-input" type="text" maxlength="20" autocomplete="off" placeholder="Escribe el nombre que quieras">
+      <label class="rv-label" for="rvMsg">Tu reseña</label>
+      <textarea id="rvMsg" class="rv-input" rows="4" maxlength="180" placeholder="Cuéntanos qué te pareció LernMind..."></textarea>
+      <div class="rv-count" id="rvCount">0/180</div>
+      <div class="rv-label" id="rvRateLbl">Tu puntuación</div>
+      <div class="rv-rate" id="rvRate" role="radiogroup" aria-labelledby="rvRateLbl"></div>
+      <div class="rv-label">Tu dibujo (opcional)</div>
+      <div class="rv-pick">
+        <button type="button" class="rv-tile" id="rvTile" aria-pressed="false" hidden><img id="rvThumb" alt=""><span class="rv-check"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-check"/></svg></span></button>
+        <div class="rv-pick-info"><p id="rvPickMsg"></p><button type="button" class="btn btn-secondary" id="rvGoPaint" data-go="pintar"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-palette"/></svg> <span>Ir a Pintar</span></button></div>
+      </div>
+      <p style="margin-top:10px;font-size:.85rem">La fecha se agrega automáticamente 📅</p>
+      <div id="rvErr" class="rv-err" role="alert" hidden></div>
+      <button type="button" class="btn btn-primary" id="rvSend"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-paper-plane"/></svg> <span>Publicar reseña</span></button>
+      <div class="mascot-card"><span class="talk-skull" aria-hidden="true"></span><div class="bubble" id="rvBubble" aria-live="polite">¡Cuéntame qué te pareció! Aquí cuidamos las palabras, así que sé amable 💜</div></div>
+    </div>
+    <div class="rv-board"><div class="rv-wallhead"><h3>Lo que dice la comunidad</h3><span class="rv-total" id="rvTotal"></span></div>
+      <div class="rv-wall" id="rvList" aria-live="polite"></div></div>
+  </div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="creditos"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+
+<section id="creditos" class="tab-content" style="text-align:center">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Información del Proyecto</h2>
+  <div class="card" style="margin:20px auto 0;max-width:780px"><h3>LernMind - Recurso Multimedia Interactivo</h3>
+    <p style="margin-top:12px"><strong>Asignatura:</strong> Aplicaciones Multimedia</p>
+    <p><strong>Fase:</strong> Versión 1.0 - Versión final (Fase 5)</p>
+    <p><strong>Autora:</strong> Daniela Cristina Niño Sierra</p>
+    <p><strong>Semestre:</strong> Séptimo Semestre</p>
+    <p><strong>Objetivo:</strong> Promover hábitos digitales saludables, ergonomía, gestión del tiempo y ciberseguridad en la comunidad universitaria.</p>
+    <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+    <h3>Ilustraciones</h3>
+    <div class="art-row">
+      <div class="art"><svg viewBox="0 0 64 64" style="width:58px;height:58px"><use href="#logo-mark"/></svg></div>
+      <div class="art"><span class="ic ic-head" style="width:66px;color:var(--pink)"></span></div>
+      <div class="art"><span class="ic ic-ghost" style="width:54px;color:var(--primary)"></span></div>
+      <div class="art"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><use href="#horn-heart"/></svg></div>
+      <div class="art" title="Lerni emocionada"><img id="aEmo" alt="Lerni emocionada" style="width:64px"></div>
+      <div class="art" title="Borrador"><img id="aBorrador" alt="Borrador" style="width:72px"></div>
+      <div class="art" title="Pincel"><img id="aPincel" alt="Pincel" style="width:60px;height:60px"></div>
+      <div class="art" title="Signo de pregunta"><span class="ic" style="--k-m:var(--k-q);width:54px;aspect-ratio:1;color:var(--pink)"></span></div>
+      <div class="art" title="Dibujo para pintar"><img id="aDibujo" alt="Dibujo para pintar" style="width:70px;height:70px"></div>
+    </div>
+    <div class="mascot-card" style="max-width:560px;margin:10px auto 14px"><span class="talk-skull" aria-hidden="true"></span><div><p><strong>Mascota:</strong> Lerni</p><p style="font-size:.9rem;color:var(--text-muted)">Lerni, la pequeña calavera lila que te acompaña, te felicita y te da un consejo en cada módulo.</p></div></div>
+    <p><strong>Autoría:</strong> Todas las imágenes de este proyecto son de autoría propia, creadas en Adobe Illustrator.</p>
+  </div>
+  <div id="ratingCard" class="card" style="margin:18px auto 0;max-width:780px;text-align:center"><h3>¿Qué tal tu experiencia?</h3>
+    <p>Califica LernMind de 1 a 5 calaveras</p>
+    <div class="rate-row">
+      <button class="rate-skull" data-n="1" aria-label="1/5"><span></span></button><button class="rate-skull" data-n="2" aria-label="2/5"><span></span></button><button class="rate-skull" data-n="3" aria-label="3/5"><span></span></button><button class="rate-skull" data-n="4" aria-label="4/5"><span></span></button><button class="rate-skull" data-n="5" aria-label="5/5"><span></span></button>
+    </div>
+    <p id="rateMsg" aria-live="polite" style="font-weight:700;color:var(--primary);min-height:1.5em"></p></div>
+  <div class="skull-talk thanks"><span class="talk-skull"></span><div class="bubble">¡Gracias por tomarte el tiempo de recorrer LernMind! Cuidar tu bienestar digital empieza con pasos como este. 💜</div></div>
+  <button class="btn btn-primary thanks-btn" onclick="agradecer()">Finalizar y volver al inicio</button>
+  <div class="mod-nav" style="justify-content:center"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button></div>
+</section>
+</main>
+ 
+<div id="celebrate" class="celebrate" aria-live="polite">
+  <div class="cel-skulls" id="celSkulls"></div>
+  <div class="cel-card"><svg class="hh" viewBox="0 0 64 64" style="width:46px;height:46px"><use href="#horn-heart"/></svg>
+    <h2 id="celTitle">¡Lo lograste!</h2><p id="celText">Completaste tu tiempo de enfoque. ¡Estoy muy orgulloso de ti! Toma un descanso activo.</p>
+    <button class="btn btn-primary" onclick="cerrarCelebracion()" id="celBtn">Continuar</button></div>
+</div>
+<div id="tour-spot" aria-hidden="true"></div>
+<div id="tour-dock" class="tour-dock" role="dialog" aria-label="Lerni" hidden>
+  <div class="tg-mascot"><span class="talk-skull"></span></div>
+  <div class="tg-bubble">
+    <p id="tgText" aria-live="polite"></p>
+    <div id="tgRate"></div>
+    <div class="tg-btns"><button id="waSkip" class="tg-skip" onclick="tourClose()">Omitir intro</button><button id="waNext" class="tg-next" onclick="tourNext()">Siguiente 👉</button></div>
+  </div>
+</div>
+<button id="tour-launch" class="tour-launch" onclick="tourStart()" aria-label="Dar clic si necesitas ver el recorrido de nuevo">
+  <span class="tl-ico tl-ghost"></span><span class="tl-ico tl-q"></span><span class="tl-tip" id="launchTxt">Dar clic si necesitas ver el recorrido de nuevo</span>
+</button>
+<div class="toast" id="toast" role="status"><svg class="hh" viewBox="0 0 64 64"><use href="#horn-heart"/></svg><span data-k="toast-msg">¡Gracias por tu tiempo! 💜 Te llevamos al inicio.</span></div>
+<footer><p><span class="ic ic-ghost" style="width:20px;color:var(--primary)"></span> <svg class="hh" viewBox="0 0 64 64"><use href="#horn-heart"/></svg> &copy; 2026 LernMind Aplicaciones Multimedia | Proyecto Universitario</p></footer>
+<div id="plan-sheet" aria-hidden="true"></div>
+<div id="paint-sheet" aria-hidden="true"></div>
+ 
+<div id="pinOv" class="pin-ov" hidden>
+  <div class="card pin-card" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <h3 id="pinTitle"></h3>
+    <div class="mascot-card"><span class="talk-skull" aria-hidden="true"></span><div class="bubble" id="pinMsg"></div></div>
+    <label class="rv-label" for="pinIn" id="pinLbl"></label>
+    <input id="pinIn" class="rv-input" type="password" inputmode="numeric" autocomplete="off" maxlength="32">
+    <div id="pinErr" class="rv-err" role="alert" hidden></div>
+    <div class="pin-btns"><button type="button" class="btn btn-secondary" id="pinCancel"></button><button type="button" class="btn btn-primary" id="pinOk"></button></div>
+  </div>
+</div>
+<script>
+let currentLang='ES';
+let tRated=0;
+ 
+/* ---------- Mensajes dinámicos ---------- */
+const D={
+  ES:{
+    'fat-low':"Nivel de Fatiga: Bajo 🟢 - Estado adecuado.",
+    'fat-mod':"Nivel de Fatiga: Moderado 🟡 - Aplica la regla 20-20-20.",
+    'fat-high':"Nivel de Fatiga: Alto 🔴 - Riesgo de cansancio ocular. Descansa ya.",
+    'q-ok':"¡Correcto! 🟢 Jamás ingreses tus credenciales desde enlaces sospechosos.",
+    'q-bad':"¡Incorrecto! 🔴 Los correos urgentes que piden claves suelen ser Phishing.",
+    'men-ok':"Estado: Saludable 🟢 - Mantienes un equilibrio digital adecuado.",
+    'men-mod':"Estado: Estrés Moderado 🟡 - Considera reducir el uso de pantallas en la noche.",
+    'men-high':"Estado: Sobrecarga Digital Alta 🔴 - Aplica pausas de desconexión consciente.",
+    'c1':"Pon una alarma cada 20 minutos y mira algo lejano durante 20 segundos. Tus ojos te lo agradecerán.",
+    'c2':"Antes de empezar, silencia las notificaciones y elige una sola tarea para tu próximo bloque de 25 minutos.",
+    'c3':"Esta noche, carga el celular lejos de tu cama y apaga las pantallas 45 minutos antes de dormir.",
+    'c4':"Activa hoy la verificación en dos pasos (2FA) en tu correo universitario. Solo toma un par de minutos.",
+    'c5':"Elige un momento del día para desconectarte de las redes sociales, aunque sean solo 10 minutos.",
+    'plan-count':"",
+    'plan-say':"¡Cada hábito cuenta! Elige los que sientas posibles hoy y empieza poco a poco. 💜",
+    'plan-empty':"Aún no has elegido hábitos. Marca al menos uno para armar tu plan.",
+    'plan-title':"MI PLAN DE HÁBITOS - LernMind",
+    'plan-added':"Agregado a tu plan 💜",
+    'tip-added':"Agregado ✓",
+    'p0':"Aplicar la regla 20-20-20 mientras estudio.",
+    'p1':"Poner una alarma de descanso para no pasar muchas horas seguidas frente a la pantalla.",
+    'p2':"Estudiar en bloques Pomodoro de 25 minutos.",
+    'p3':"Silenciar las notificaciones durante mis bloques de estudio.",
+    'p4':"Apagar las pantallas 45 minutos antes de dormir.",
+    'p5':"Hacer un estiramiento de cuello en mis pausas activas.",
+    'p6':"Activar la verificación en dos pasos (2FA) en mi correo.",
+    'p7':"Verificar el remitente antes de abrir enlaces de correos urgentes.",
+    'p8':"Reservar un momento diario para desconectarme de las redes sociales.",
+    'p9':"Hablar con alguien de confianza si siento sobrecarga digital.",
+    'pomo-done':"¡Tiempo completado! 🟢",
+    'quiz-title':"¡Correcto!",
+    'quiz-text':"¡Excelente! Detectaste el phishing y protegiste tu cuenta. ¡Estoy muy orgulloso de ti!",
+    'rate-title':"¡5 calaveras!",
+    'rate-text':"¡Gracias por la calificación perfecta! Estoy muy orgulloso de ti 💜",
+    'tips-btn':"Pero puedes hacer esto 💜",
+    'tips-intro':"¡Tranquilo, no estás solo! 💜 Elige una opción y te cuento cómo hacerlo:",
+    'tip0-l':"Pausa sin celular",'tip0-s':"Empieza con 10 minutos lejos del celular y ve aumentando poco a poco. Tu mente se acostumbra más rápido de lo que crees. 💜",
+    'tip1-l':"Silencia notificaciones",'tip1-s':"Activa el modo No molestar en clases y mientras estudias, y revisa tus mensajes solo en los descansos.",
+    'tip2-l':"Celular fuera de la cama",'tip2-s':"Carga el celular lejos de tu cama y evita las pantallas 45 minutos antes de dormir. Tu sueño te lo agradecerá.",
+    'tip3-l':"Ordena tus pendientes",'tip3-s':"Reserva dos momentos al día para responder mensajes y correos. Lo demás puede esperar, no tienes que contestar todo ya.",
+    'tip4-l':"Habla con alguien",'tip4-s':"Si la sobrecarga sigue, cuéntaselo a un amigo o busca el servicio de bienestar de tu universidad. No tienes que poder con todo solo. 💜",
+    'toast-msg':"¡Gracias por tu tiempo! 💜 Te llevamos al inicio.",
+    'hab-yes':"¡Genial, tú puedes! 💜",
+    'hab-no':"No te preocupes 💜 Inténtalo siempre que te sientas listo.",
+    'hab-title':"¡Excelente decisión!",
+    'hab-text':"¡Felicidades! Dar este pequeño paso por tu bienestar ya es un logro. ¡Estoy muy orgulloso de ti!",
+    go:"💜 ¡Tú puedes, eres el éxito! Mucha suerte.",
+    pause:"Está bien, ve a tu propio ritmo 💜 Siempre puedes continuar cuando quieras.",
+    title:"¡Lo lograste!",
+    text:"Completaste tu tiempo de enfoque. ¡Estoy muy orgulloso de ti! Toma un descanso activo.",
+    btn:"Continuar"
+  },
+  EN:{
+    'fat-low':"Fatigue Level: Low 🟢 - Healthy state.",
+    'fat-mod':"Fatigue Level: Moderate 🟡 - Apply the 20-20-20 rule.",
+    'fat-high':"Fatigue Level: High 🔴 - Risk of eye strain. Take a break now.",
+    'q-ok':"Correct! 🟢 Never enter your credentials from suspicious links.",
+    'q-bad':"Incorrect! 🔴 Urgent emails asking for passwords are usually Phishing.",
+    'men-ok':"Status: Healthy 🟢 - You keep an adequate digital balance.",
+    'men-mod':"Status: Moderate Stress 🟡 - Consider reducing screen use at night.",
+    'men-high':"Status: High Digital Overload 🔴 - Take mindful disconnection breaks.",
+    'c1':"Set an alarm every 20 minutes and look at something far away for 20 seconds. Your eyes will thank you.",
+    'c2':"Before you start, silence notifications and pick a single task for your next 25-minute block.",
+    'c3':"Tonight, charge your phone away from your bed and turn off screens 45 minutes before sleeping.",
+    'c4':"Turn on two-step verification (2FA) on your university email today. It only takes a couple of minutes.",
+    'c5':"Pick a time of day to disconnect from social media, even if it is just 10 minutes.",
+    'plan-count':"",
+    'plan-say':"Every habit counts! Pick the ones that feel possible today and start small. 💜",
+    'plan-empty':"You haven't chosen any habits yet. Check at least one to build your plan.",
+    'plan-title':"MY HABIT PLAN - LernMind",
+    'plan-added':"Added to your plan 💜",
+    'tip-added':"Added ✓",
+    'p0':"Apply the 20-20-20 rule while I study.",
+    'p1':"Set a break alarm so I do not spend many hours in a row in front of the screen.",
+    'p2':"Study in 25-minute Pomodoro blocks.",
+    'p3':"Silence notifications during my study blocks.",
+    'p4':"Turn off screens 45 minutes before sleeping.",
+    'p5':"Do a neck stretch during my active breaks.",
+    'p6':"Turn on two-step verification (2FA) on my email.",
+    'p7':"Check the sender before opening links in urgent emails.",
+    'p8':"Set aside a daily moment to disconnect from social media.",
+    'p9':"Talk to someone I trust if I feel digitally overloaded.",
+    'pomo-done':"Time completed! 🟢",
+    'quiz-title':"Correct!",
+    'quiz-text':"Excellent! You spotted the phishing and protected your account. So proud of you!",
+    'rate-title':"5 skulls!",
+    'rate-text':"Thanks for the perfect rating! So proud of you 💜",
+    'tips-btn':"But you can do this 💜",
+    'tips-intro':"Take it easy, you're not alone! 💜 Pick an option and I'll tell you how:",
+    'tip0-l':"Phone-free break",'tip0-s':"Start with 10 minutes away from your phone and build up little by little. Your mind adapts faster than you think. 💜",
+    'tip1-l':"Silence notifications",'tip1-s':"Turn on Do Not Disturb during class and study time, and check your messages only during breaks.",
+    'tip2-l':"Phone out of bed",'tip2-s':"Charge your phone away from your bed and avoid screens 45 minutes before sleeping. Your sleep will thank you.",
+    'tip3-l':"Organize your to-dos",'tip3-s':"Set aside two moments a day to answer messages and emails. The rest can wait, you don't have to reply to everything now.",
+    'tip4-l':"Talk to someone",'tip4-s':"If the overload continues, tell a friend or look for your university's wellbeing service. You don't have to handle everything alone. 💜",
+    'toast-msg':"Thank you for your time! 💜 Taking you back home.",
+    'hab-yes':"Great, you can do it! 💜",
+    'hab-no':"Don't worry 💜 Try it whenever you feel ready.",
+    'hab-title':"Great decision!",
+    'hab-text':"Congratulations! Taking this small step for your wellbeing is already an achievement. So proud of you!",
+    go:"💜 You can do it, you're a star! Good luck.",
+    pause:"That's okay, go at your own pace 💜 You can always continue whenever you want.",
+    title:"You did it!",
+    text:"You completed your focus time. So proud of you! Take an active break.",
+    btn:"Continue"
+  }
+};
+ 
+/* ---------- Diccionario de contenido estático ES -> EN ---------- */
+const EN={
+  "¿Qué tal tu experiencia?":"How was your experience?","Califica LernMind de 1 a 5 calaveras":"Rate LernMind from 1 to 5 skulls",
+  "Mi plan":"My plan",
+  "Reseñas":"Reviews","Módulo 7: Reseñas":"Module 7: Reviews",
+  "Deja tu opinión sobre LernMind en una notita con calavera. Puedes adjuntar el dibujo que pintaste de Lerni 💜":"Leave your opinion about LernMind on a little skull note. You can attach the drawing you painted of Lerni 💜",
+  "Deja tu reseña":"Leave your review","Tu nombre":"Your name","Tu reseña":"Your review","Tu dibujo (opcional)":"Your drawing (optional)",
+  "La fecha se agrega automáticamente 📅":"The date is added automatically 📅","Publicar reseña":"Post review","Ir a Pintar":"Go to Paint",
+  "Lo que dice la comunidad":"What the community says","Tu puntuación":"Your rating",
+  "¡Cuéntame qué te pareció! Aquí cuidamos las palabras, así que sé amable 💜":"Tell me what you thought! We watch our words here, so be kind 💜",
+  "Mi Plan de Hábitos":"My Habit Plan",
+  "Elige los hábitos que quieres poner en práctica a partir de hoy. Tu plan se arma solo y puedes descargarlo.":"Choose the habits you want to start practicing today. Your plan builds itself and you can download it.",
+  "Elige tus hábitos":"Choose your habits",
+  "Tu plan personal":"Your personal plan",
+  "Descargar mi plan":"Download my plan",
+  "Imprimir":"Print",
+  "Tu consejo para hoy":"Your tip for today",
+  "Sumar a mi plan":"Add to my plan",
+  "Versión 1.0 - Versión final (Fase 5)":"Version 1.0 - Final version (Phase 5)",
+  "Autora:":"Author:",
+  "Mascota:":"Mascot:",
+  "Lerni, la pequeña calavera lila que te acompaña, te felicita y te da un consejo en cada módulo.":"Lerni, the little lilac skull who accompanies you, cheers you on and gives you a tip in every module.",
+  "Inicio":"Home","1. Bienestar Digital":"1. Digital Wellbeing","2. Gestión Tiempo":"2. Time Mgmt","3. Hábitos":"3. Habits","4. Ciberseguridad":"4. Cybersecurity","5. Bienestar Mental":"5. Mental Wellbeing","Créditos":"Credits","Siguiente módulo":"Next module",
+  "Aplicaciones Multimedia":"Multimedia Applications","Bienvenido a LernMind":"Welcome to LernMind",
+  "Recurso multimedia educativo sobre bienestar digital, ciberseguridad y productividad consciente para estudiantes universitarios.":"Educational multimedia resource on digital wellbeing, cybersecurity and conscious productivity for college students.",
+  "Los 5 Módulos de Aprendizaje":"The 5 Learning Modules",
+  "2. Gestión del Tiempo":"2. Time Management","3. Hábitos Saludables":"3. Healthy Habits","4. Ciberseguridad Práctica":"4. Practical Cybersecurity","Información del Proyecto":"Project Information",
+  "Tiempo de pantalla, prevención de fatiga ocular y simulador visual.":"Screen time, eye fatigue prevention and visual simulator.",
+  "Técnica Pomodoro, control de procrastinación y temporizador interactivo.":"Pomodoro technique, procrastination control and interactive timer.",
+  "Ergonomía, higiene del sueño y tarjetas giratorias de estiramientos.":"Ergonomics, sleep hygiene and flip cards with stretches.",
+  "Contraseñas seguras, 2FA y Quiz de detección de Phishing.":"Strong passwords, 2FA and a Phishing detection quiz.",
+  "Estrés digital, FOMO y test de autoevaluación emocional con barra de progreso.":"Digital stress, FOMO and an emotional self-assessment test with progress bar.",
+  "Créditos académicos y detalles de la asignatura Aplicaciones Multimedia.":"Academic credits and details of the Multimedia Applications course.",
+  "Módulo 1: Bienestar Digital":"Module 1: Digital Wellbeing",
+  "Aprende sobre la salud visual y la administración del tiempo en dispositivos digitales.":"Learn about eye health and time management on digital devices.",
+  "Tiempo de Pantalla y Fatiga Digital":"Screen Time & Digital Fatigue",
+  "El uso prolongado de pantallas causa sequedad ocular y Síndrome de Visión por Computadora (CVS).":"Prolonged screen use causes dry eyes and Computer Vision Syndrome (CVS).",
+  "Regla 20-20-20:":"20-20-20 Rule:",
+  "Cada":"Every","20 minutos":"20 minutes",", mira un punto a":", look at a point","20 pies (6 metros)":"20 feet (6 meters)","durante al menos":"for at least","20 segundos":"20 seconds",
+  "Simulador de Fatiga Visual":"Eye Fatigue Simulator",
+  "Desliza para calcular tu nivel de fatiga según horas de pantalla continuas:":"Slide to calculate your fatigue level based on continuous screen hours:",
+  "Horas continuas":"Continuous hours","Ilustraciones":"Illustrations","Autoría:":"Authorship:","Todas las imágenes de este proyecto son de autoría propia, creadas en Adobe Illustrator.":"All images in this project are original work, created in Adobe Illustrator.","¡Gracias por tomarte el tiempo de recorrer LernMind! Cuidar tu bienestar digital empieza con pasos como este. 💜":"Thank you for taking the time to explore LernMind! Caring for your digital wellbeing starts with steps like this one. 💜","Finalizar y volver al inicio":"Finish and go back home","¿Lo intentarás?":"Will you try it?","¡Claro, lo intentaré!":"Sure, I'll try it!","Mejor no":"Better not",
+  "Módulo 2: Gestión del Tiempo":"Module 2: Time Management",
+  "Supera la procrastinación organizando bloques de estudio enfocados.":"Overcome procrastination by organizing focused study blocks.",
+  "Estrategias Anti-Procrastinación":"Anti-Procrastination Strategies",
+  "Matriz de Eisenhower:":"Eisenhower Matrix:","Diferencia lo urgente de lo importante.":"Tell urgent from important.",
+  "Silencia Notificaciones:":"Silence Notifications:","Elimina disparadores visuales de distracción.":"Remove visual distraction triggers.",
+  "Bloques de Estudio:":"Study Blocks:","Alterna trabajo duro con descansos activos.":"Alternate hard work with active breaks.",
+  "Temporizador Pomodoro":"Pomodoro Timer","Elige el tiempo (minutos)":"Choose the time (minutes)",
+  "Iniciar":"Start","Pausar":"Pause","Reiniciar":"Reset",
+  "Módulo 3: Hábitos Saludables":"Module 3: Healthy Habits",
+  "Haz clic en las tarjetas para descubrir ejercicios ergonómicos y consejos de postura:":"Click the cards to discover ergonomic exercises and posture tips:",
+  "Postura Ergonómica":"Ergonomic Posture","(Haz clic para voltear)":"(Click to flip)","Alineación Corporal":"Body Alignment",
+  "Pies firmes en el suelo, codos a 90° y borde superior del monitor a la altura de los ojos.":"Feet flat on the floor, elbows at 90° and the top edge of the monitor at eye level.",
+  "Estiramiento de Cuello":"Neck Stretch","Pausa Activa":"Active Break",
+  "Inclina suavemente la cabeza hacia cada hombro durante 15 segundos para aliviar la tensión cervical.":"Gently tilt your head toward each shoulder for 15 seconds to relieve neck tension.",
+  "Luz Azul y Sueño":"Blue Light & Sleep","Higiene del Sueño":"Sleep Hygiene",
+  "Evita pantallas 45 minutos antes de dormir para permitir la producción natural de melatonina.":"Avoid screens 45 minutes before bed to allow natural melatonin production.",
+  "Módulo 4: Ciberseguridad Práctica":"Module 4: Practical Cybersecurity",
+  "Protege tus datos personales e institucionales contra ataques cibernéticos.":"Protect your personal and institutional data against cyber attacks.",
+  "Seguridad Digital Básica":"Basic Digital Security",
+  "Contraseñas Robustas:":"Strong Passwords:","Usa más de 12 caracteres mezclando mayúsculas, números y símbolos.":"Use more than 12 characters mixing uppercase letters, numbers and symbols.",
+  "Autenticación 2FA:":"2FA Authentication:","Activa siempre la verificación en dos pasos en tu correo universitario y redes sociales.":"Always enable two-step verification on your university email and social media.",
+  "Quiz: Detecta el Phishing":"Quiz: Spot the Phishing",
+  "Recibes un correo:":"You receive an email:",
+  "\"Tu cuenta institucional será suspendida hoy. Haz clic aquí e inicia sesión para evitarlo.\"":"\"Your institutional account will be suspended today. Click here and log in to avoid it.\"",
+  "¿Qué haces?":"What do you do?",
+  "A) Hago clic de inmediato e ingreso mis claves para no perder mi cuenta.":"A) I click immediately and enter my password so I don't lose my account.",
+  "B) Verifico la dirección del remitente y reporto el correo sospechoso.":"B) I check the sender's address and report the suspicious email.",
+  "C) Se lo reenvío a mis compañeros para ver si a ellos también les llegó.":"C) I forward it to my classmates to see if they got it too.",
+  "Módulo 5: Bienestar Mental":"Module 5: Mental Wellbeing",
+  "Manejo del estrés digital, sobrecarga informativa y ansiedad por desconexión (FOMO).":"Managing digital stress, information overload and fear of missing out (FOMO).",
+  "Test de Autoevaluación de Estrés Digital":"Digital Stress Self-Assessment Test",
+  "Marca los síntomas que has experimentado durante esta semana académica:":"Check the symptoms you have experienced during this academic week:",
+  "Siento ansiedad si me alejo del celular por más de 1 hora.":"I feel anxious if I stay away from my phone for more than 1 hour.",
+  "Reviso notificaciones constantemente durante mis clases o estudio.":"I constantly check notifications during class or study time.",
+  "Experimento insomnio o cansancio al despertar por usar el celular en la cama.":"I experience insomnia or tiredness on waking from using my phone in bed.",
+  "Siento angustia o saturación por la cantidad de mensajes y correos pendientes.":"I feel distress or overwhelm from the number of pending messages and emails.",
+  "Nivel de Sobrecarga Digital:":"Digital Overload Level:",
+  "LernMind - Recurso Multimedia Interactivo":"LernMind - Interactive Multimedia Resource",
+  "Asignatura:":"Course:","Fase:":"Phase:",
+  "Semestre:":"Semester:","Séptimo Semestre":"Seventh Semester","Objetivo:":"Goal:",
+  "Promover hábitos digitales saludables, ergonomía, gestión del tiempo y ciberseguridad en la comunidad universitaria.":"Promote healthy digital habits, ergonomics, time management and cybersecurity in the university community.",
+  "© 2026 LernMind Aplicaciones Multimedia | Proyecto Universitario":"© 2026 LernMind Multimedia Applications | University Project"
+};
+const EN_ATTR={"Escribe el nombre que quieras":"Type any name you like","Cuéntanos qué te pareció LernMind...":"Tell us what you thought of LernMind...","Otro":"Other","Minutos personalizados":"Custom minutes","Horas continuas de pantalla":"Continuous screen hours"};
+const EN_TITLE="LernMind | Digital Wellbeing for College Students";
+const ES_TITLE=document.title;
+ 
+/* ---------- Traducción automática de nodos de texto ---------- */
+const orig=new WeakMap();
+function translateStatic(){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
+    const p=n.parentElement;
+    if(!p||p.closest('script,style,svg,i,[data-k],#celebrate,#tour-dock,#tour-launch,#plan-sheet'))return NodeFilter.FILTER_REJECT;
+    return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+  }});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    if(!orig.has(n))orig.set(n,n.nodeValue);
+    const src=orig.get(n);
+    if(currentLang==='ES'){n.nodeValue=src;return}
+    const key=src.replace(/\s+/g,' ').trim();
+    const t=EN[key];
+    if(t)n.nodeValue=src.match(/^\s*/)[0]+t+src.match(/\s*$/)[0];
+  });
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{
+    ['placeholder','aria-label'].forEach(a=>{
+      if(!el.hasAttribute(a))return;
+      const st='data-es-'+a;
+      if(!el.hasAttribute(st))el.setAttribute(st,el.getAttribute(a));
+      const es=el.getAttribute(st);
+      el.setAttribute(a,currentLang==='EN'?(EN_ATTR[es]||es):es);
+    });
+  });
+  document.title=currentLang==='EN'?EN_TITLE:ES_TITLE;
+  document.documentElement.lang=currentLang==='EN'?'en':'es';
+}
+ 
+function toggleLanguage(){
+  currentLang=currentLang==='ES'?'EN':'ES';
+  document.getElementById('lang-label').innerText=currentLang==='ES'?'EN':'ES';
+  translateStatic();
+  document.querySelectorAll('[data-k]').forEach(el=>{el.innerText=D[currentLang][el.dataset.k]});
+  if(tipsOpen)renderTips();
+  renderPlan();
+  tourLabels();paintRating();
+  if(window.LM_rv)window.LM_rv.relang();
+}
+ 
+/* ---------- Navegación ---------- */
+function switchTab(id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id===id));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  const nv=document.querySelector('header nav'),ab=document.querySelector('.nav-btn.active');
+  if(nv&&ab&&nv.scrollWidth>nv.clientWidth){
+    const nr=nv.getBoundingClientRect(),ar=ab.getBoundingClientRect();
+    nv.scrollTo({left:nv.scrollLeft+(ar.left-nr.left)-(nr.width-ar.width)/2,behavior:'smooth'});
+  }
+  if(id==='resenas'&&window.LM_rv){window.LM_rv.refresh();window.LM_rv.drawRate()}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.go)));
+ 
+/* ---------- Badges ---------- */
+function setBadgeK(el,key,bg,fg){el.dataset.k=key;el.innerText=D[currentLang][key];el.style.background=bg;el.style.color=fg}
+ 
+/* ---------- Fatiga ---------- */
+function actualizarFatiga(v){
+  v=Number(v);
+  document.getElementById('horasVal').innerText=v;
+  const col=v<=3?'#10B981':v<=6?'#F59E0B':'#EF4444';
+  const s=document.getElementById('skullSlider');
+  s.style.setProperty('--p',(v-1)/11);s.style.setProperty('--c',col);
+  const k=document.getElementById('ssSkull');k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop');
+  const r=document.getElementById('fatigaResult');
+  if(v<=3)setBadgeK(r,'fat-low',"#D1FAE5","#065F46");
+  else if(v<=6)setBadgeK(r,'fat-mod',"#FEF3C7","#92400E");
+  else setBadgeK(r,'fat-high',"#FEE2E2","#991B1B");
+}
+ 
+/* ---------- Pomodoro ---------- */
+let timerInterval=null,totalSeg=1500,tiempoRestante=1500;
+function actualizarDisplay(){
+  const m=Math.floor(tiempoRestante/60),s=tiempoRestante%60;
+  document.getElementById('timer-display').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function pomoVisual(){
+  const prog=totalSeg?(totalSeg-tiempoRestante)/totalSeg:0;
+  const w=document.getElementById('pomoWrap');
+  w.style.setProperty('--p',prog);
+  w.style.setProperty('--c',prog<0.4?'#EF4444':prog<0.8?'#F59E0B':'#10B981');
+}
+function fijarMinutos(m){
+  m=Math.max(1,Math.min(180,Math.round(Number(m))));
+  if(!m)return;
+  pausarTimer();totalSeg=tiempoRestante=m*60;
+  document.querySelectorAll('.chip[data-m]').forEach(c=>c.classList.toggle('active',Number(c.dataset.m)===m));
+  reiniciarVisual();actualizarDisplay();
+}
+function reiniciarVisual(){
+  const w=document.getElementById('pomoWrap');w.classList.remove('on','done');
+  w.style.setProperty('--p',0);w.style.setProperty('--c','#EF4444');
+  const msg=document.getElementById('pomoMsg');msg.style.display='none';
+}
+document.querySelectorAll('.chip[data-m]').forEach(c=>c.addEventListener('click',()=>{document.getElementById('customMin').value='';fijarMinutos(c.dataset.m)}));
+document.getElementById('customMin').addEventListener('change',e=>{if(e.target.value){document.querySelectorAll('.chip[data-m]').forEach(c=>c.classList.remove('active'));fijarMinutos(e.target.value)}});
+ 
+let celTimeout=null;
+function pomoNota(key,bg,fg){const m=document.getElementById('pomoMsg');setBadgeK(m,key,bg,fg);m.style.display='inline-block'}
+function celebrar(kind){
+  const L=D[currentLang],h=kind==='hab'||kind==='rate';
+  document.getElementById('celebrate').classList.toggle('hab',h);
+  document.getElementById('celTitle').innerText=kind?L[kind+'-title']:L.title;
+  document.getElementById('celText').innerText=kind?L[kind+'-text']:L.text;
+  document.getElementById('celBtn').innerText=L.btn;
+  const box=document.getElementById('celSkulls');box.innerHTML='';
+  const cols=h?['#7C3AED','#A78BFA','#F19CBF','#C4B5FD']:['#10B981','#34D399','#059669','#6EE7B7'];
+  for(let i=0;i<48;i++){
+    const s=document.createElement('span');s.className='cel-skull';
+    const sz=28+Math.random()*44;
+    s.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;--c:'+cols[i%4]+';--r:'+(Math.random()*720-360)+'deg;animation-duration:'+(2.8+Math.random()*3)+'s;animation-delay:'+(Math.random()*2.5)+'s';
+    box.appendChild(s);
+  }
+  document.getElementById('celebrate').classList.add('show');
+  clearTimeout(celTimeout);celTimeout=setTimeout(cerrarCelebracion,9000);
+}
+function cerrarCelebracion(){document.getElementById('celebrate').classList.remove('show');clearTimeout(celTimeout)}
+function iniciarTimer(){
+  if(timerInterval||tiempoRestante<=0)return;
+  const w=document.getElementById('pomoWrap');
+  w.classList.add('on');w.classList.remove('done');
+  pomoNota('go',"#F3EEFF","#6D28D9");
+  pomoVisual();
+  timerInterval=setInterval(()=>{
+    if(tiempoRestante>0){tiempoRestante--;actualizarDisplay();pomoVisual()}
+    if(tiempoRestante<=0){
+      clearInterval(timerInterval);timerInterval=null;
+      w.classList.add('done');
+      pomoNota('pomo-done',"#D1FAE5","#065F46");
+      celebrar();
+    }
+  },1000);
+}
+function pausarManual(){
+  if(!timerInterval)return;
+  pausarTimer();
+  pomoNota('pause',"#FEF3C7","#92400E");
+}
+function pausarTimer(){clearInterval(timerInterval);timerInterval=null}
+function reiniciarTimer(){pausarTimer();tiempoRestante=totalSeg;reiniciarVisual();actualizarDisplay()}
+ 
+/* ---------- Hábitos: ¿Lo intentarás? ---------- */
+function habito(e,ok){
+  e.stopPropagation();
+  const box=e.target.closest('.hab-ask'),r=box.querySelector('.hab-reply');
+  r.dataset.k=ok?'hab-yes':'hab-no';r.innerText=D[currentLang][r.dataset.k];
+  box.classList.add('answered');
+  if(ok)celebrar('hab');
+}
+document.querySelectorAll('.flip-card').forEach(c=>c.addEventListener('click',()=>{
+  if(c.classList.contains('flipped'))return;
+  setTimeout(()=>{const b=c.querySelector('.hab-ask'),r=b.querySelector('.hab-reply');b.classList.remove('answered');r.removeAttribute('data-k');r.innerText=''},650);
+}));
+ 
+/* ---------- Bienestar mental: "Pero puedes hacer esto" ---------- */
+let tipsOpen=false,currentTip=-1;
+function activeTips(){
+  const a=[];document.querySelectorAll('#mental input[type=checkbox]').forEach((c,i)=>{if(c.checked)a.push(i)});
+  if(a.length>=3)a.push(4);
+  return a;
+}
+function popSkull(){const k=document.getElementById('talkSkull');k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop')}
+function renderTips(){
+  const L=D[currentLang],a=activeTips();
+  if(!a.includes(currentTip))currentTip=-1;
+  const box=document.getElementById('tipsChips');box.innerHTML='';
+  a.forEach(i=>{
+    const b=document.createElement('button');
+    b.className='chip'+(i===currentTip?' active':'');b.textContent=L['tip'+i+'-l'];
+    b.onclick=()=>{currentTip=i;renderTips();popSkull()};
+    box.appendChild(b);
+  });
+  document.getElementById('tipsSay').textContent=currentTip<0?L['tips-intro']:L['tip'+currentTip+'-s'];
+}
+function toggleTips(){
+  tipsOpen=!tipsOpen;
+  document.getElementById('tips-panel').hidden=!tipsOpen;
+  if(tipsOpen){renderTips();popSkull()}
+}
+ 
+/* ---------- Créditos: agradecimiento ---------- */
+function agradecer(){
+  const t=document.getElementById('toast');t.classList.add('show');
+  setTimeout(()=>switchTab('inicio'),1300);
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+ 
+/* ---------- Quiz y test ---------- */
+function responderQuiz(ok){
+  const fb=document.getElementById('quiz-feedback');fb.style.display='block';
+  if(ok){setBadgeK(fb,'q-ok',"#D1FAE5","#065F46");celebrar('quiz')}
+  else setBadgeK(fb,'q-bad',"#FEE2E2","#991B1B");
+}
+function evaluarEstres(){
+  const cbs=document.querySelectorAll('#mental input[type=checkbox]');
+  let n=0;cbs.forEach(c=>{if(c.checked)n++});
+  document.getElementById('progress-bar').style.width=(n/cbs.length*100)+'%';
+  const d=document.getElementById('mental-diagnosis');
+  if(n===0)setBadgeK(d,'men-ok',"#D1FAE5","#065F46");
+  else if(n<=2)setBadgeK(d,'men-mod',"#FEF3C7","#92400E");
+  else setBadgeK(d,'men-high',"#FEE2E2","#991B1B");
+  document.getElementById('tips-wrap').hidden=n===0;
+  if(n===0){tipsOpen=false;currentTip=-1;document.getElementById('tips-panel').hidden=true}
+  else if(tipsOpen)renderTips();
+}
+
+/* ---------- v1.0: Mi plan de hábitos ---------- */
+const PE=['👀','⏰','🍅','🔕','🌙','🧘','🔐','📧','📵','💬'];
+const NC=['#FFF3B0','#FFD6E8','#E4DBFF','#CFF3E4','#FFE3C7','#D6E9FF'];
+function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function buildSheet(sel){
+  const es=currentLang==='ES',L=D[currentLang],sh=document.getElementById('plan-sheet');
+  sh.innerHTML='';
+  const head=mk('div','ps-head');
+  head.appendChild(mk('div','ps-title',es?'💜 Mi plan de hábitos 💜':'💜 My habit plan 💜'));
+  head.appendChild(mk('div','ps-sub',es?'LernMind · Bienestar digital universitario 🌿':'LernMind · College digital wellbeing 🌿'));
+  head.appendChild(mk('div','ps-meta','📅 '+new Date().toLocaleDateString(es?'es-CO':'en-US',{day:'numeric',month:'long',year:'numeric'})+'   ·   ✍️ '+(es?'Nombre: ____________________':'Name: ____________________')));
+  sh.appendChild(head);
+  const g=mk('div','ps-grid');
+  sel.forEach((c,i)=>{
+    const n=Number(c.dataset.plan),note=mk('div','ps-note');
+    note.style.background=NC[i%NC.length];
+    note.appendChild(mk('div','ps-emoji',PE[n]));
+    const b=mk('div');
+    b.appendChild(mk('div','ps-text',L['p'+n]));
+    b.appendChild(mk('div','ps-check','⬜ '+(es?'¡Lo logré hoy!':'Done today!')));
+    note.appendChild(b);g.appendChild(note);
+  });
+  sh.appendChild(g);
+  sh.appendChild(mk('div','ps-foot',es?'🌟 ¡Cada pequeño hábito cuenta! Lerni cree en ti 💜':'🌟 Every small habit counts! Lerni believes in you 💜'));
+}
+function planBoxes(){return [...document.querySelectorAll('#plan input[type=checkbox]')]}
+function renderPlan(){
+  const L=D[currentLang],bx=planBoxes(),sel=bx.filter(c=>c.checked);
+  const out=document.getElementById('plan-out');
+  document.getElementById('plan-bar').style.width=(sel.length/bx.length*100)+'%';
+  const cnt=document.getElementById('plan-count');
+  cnt.innerText=currentLang==='ES'?sel.length+' de '+bx.length+' hábitos elegidos':sel.length+' of '+bx.length+' habits chosen';
+  if(!sel.length){out.innerHTML='';const p=document.createElement('p');p.textContent=L['plan-empty'];p.style.color='var(--text-muted)';out.appendChild(p)}
+  else{out.innerHTML='';const ol=document.createElement('ol');sel.forEach(c=>{const li=document.createElement('li');li.textContent=L['p'+c.dataset.plan];ol.appendChild(li)});out.appendChild(ol)}
+  document.getElementById('plan-dl').disabled=!sel.length;
+  document.getElementById('plan-pr').disabled=!sel.length;
+  document.querySelectorAll('.tip-add').forEach(b=>{
+    const on=bx.find(c=>c.dataset.plan===b.dataset.plan).checked;
+    b.classList.toggle('done',on);
+    b.innerText=on?L['tip-added']:(currentLang==='ES'?'Sumar a mi plan':'Add to my plan');
+  });
+  buildSheet(sel);
+}
+function sumarPlan(btn){
+  const c=planBoxes().find(x=>x.dataset.plan===btn.dataset.plan);
+  if(c.checked)return;
+  c.checked=true;renderPlan();
+  const t=document.getElementById('toast');
+  t.querySelector('span:last-child').innerText=D[currentLang]['plan-added'];
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);
+  setTimeout(()=>{t.querySelector('span:last-child').innerText=D[currentLang]['toast-msg']},3200);
+}
+function descargarPlan(){
+  const L=D[currentLang],es=currentLang==='ES',sel=planBoxes().filter(c=>c.checked);
+  if(!sel.length)return;
+  const txt='💜 '+L['plan-title']+' 💜\n━━━━━━━━━━━━━━━━━━━━\n\n'+
+    sel.map(c=>PE[c.dataset.plan]+' '+L['p'+c.dataset.plan]+'\n   ⬜ '+(es?'¡Lo logré hoy!':'Done today!')).join('\n\n')+
+    '\n\n🌟 '+(es?'¡Cada pequeño hábito cuenta! Lerni cree en ti 💜':'Every small habit counts! Lerni believes in you 💜')+'\n';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+  a.download='mi-plan-lernmind.txt';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+document.querySelectorAll('.flip-card').forEach(c=>{
+  c.tabIndex=0;c.setAttribute('role','button');
+  c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
+});
+document.querySelectorAll('[data-k]').forEach(el=>{if(!el.innerText.trim()&&D[currentLang][el.dataset.k])el.innerText=D[currentLang][el.dataset.k]});
+renderPlan();
+
+/* ---------- Pintar a Lerni ---------- */
+(()=>{
+const ART='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDEyLjA4cHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMSwgLmNscy0yIHsKICAgICAgICBmaWxsOiBub25lOwogICAgICAgIHN0cm9rZTogI2YxOWNiZjsKICAgICAgICBzdHJva2UtbGluZWNhcDogcm91bmQ7CiAgICAgICAgc3Ryb2tlLWxpbmVqb2luOiByb3VuZDsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDYuM3B4OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg5LjQzLDIwNS45M2wzLjYtMTUuMjFjNC4xNC0xNy40OC03LjY4LTMzLjk0LTI1LjAzLTM3Ljk4LTE4LjM5LTQuMjgtMzYuNzEsNi41Mi00MS4wMSwyMy44LTQuMzIsMTcuMzgsNywzNC44NSwyNi4wNCwzOC45bDEyLjQzLDIuNjUsMS45NC40MiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iODkuNDIiIHkxPSIyMDUuOTMiIHgyPSI2Ny40MSIgeTI9IjIxOC41MSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI4OS40MiAyMDUuOTMgOTAuNzUgMjA2Ljc5IDMxMi44NCAzNTAuODEgMzExLjAxIDM5Ni41NSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIxMjguOTcgNTE2LjUxIDc2LjI0IDQ4OS41OCA2Ny43OSAyMTguNTQiLz4KICA8L2c+CiAgPGc+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bDEuODYuMDUsMTYuMi4zOWMxOC45NS40NiwzMy44Ni0xMy41LDM0Ljc5LTMwLjU0Ljk4LTE4LjA1LTEzLjc1LTMzLjE4LTMyLjUyLTMzLjg3LTE4Ljg4LS42OS0zNS42MywxMy4zNS0zNS4yNCwzMS45N2wuMjUsMTEuOTQuMDUsMS44NiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iOTIyLjA2IiB5MT0iMzA4Ljk3IiB4Mj0iOTM2LjY4IiB5Mj0iMzI3LjE3Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bC0uNCwxLjcxLTIuOTIsMTIuMjctODAuMTEsMjM4LjY1Yy0xLjg1LDUuNS02Ljk4LDcuMzktMTIuMDksOC4zMmwtNDguNiw4LjgyIi8+CiAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjkyMi4wNiAzMDguOTcgOTIwLjUzIDMwOS40NSA2NjQuMDUgMzg5LjQ0IDY1Mi44NCA0MzIuNDUiLz4KICA8L2c+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjYwLjU1LDg2MC42N2MtMTcuODMtMy4yOS00OS42NS0xMS40Ny04Mi4wMi0zMy45NC0xMS40OC03Ljk3LTM4LjItMjguMjctNTguMjUtNjIuNzEtNDkuNDctODQuOTktMTUuMTEtMTc5LjcxLTUuMTUtMjAxLjAyLDIuNzUtNS44OCwzLjM0LTExLjcyLDYuOTktMTYuNTlsMTAuMjgtMTMuNzFjMzkuMzktNTkuNjcsOTAuNDctOTMuNDcsMTU2LjI4LTEyMS42OC43NS0uMzIsMS41Mi0uOTcsMS45NS4wNCwxMDIuMTEtMzYuNjQsMjE2LjIyLTMxLjQ5LDMxNS45NywxMC40bDMzLjQyLDE4LjQ0YzU0Ljc5LDMwLjIzLDk1LjAyLDc1LjkzLDEyMi4xNSwxMjguMWw2LjEzLDE1LjMyYzI4LjYzLDcxLjYsMjAuNDksMTU3LjktMzIuNDMsMjE4LjctMTYuODIsMTkuMzMtMzcuNDYsMzQuODUtNTkuNiw0Ny45MmwtMzMuNTMsMTMuNjljLTMuNzEsMS43Mi03LjQxLDMuNDQtMTEuMTIsNS4xNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4OS41OSw4MTEuMThjLTI0Ljg1LTI3LjY0LTI2Ljc2LTU3LjA5LTI3LjIyLTY2LjUzLTIuMjktNDcuMSwyOC4xNS04NC44NCw1NC45Mi0xMDMuMTksMjUuNTctMTcuNTIsNTMuOS0yOS40OSw4NS43OC0zNi4yNiw4LjE3LTEuNDEsMTYuMjEtLjksMjMuOTgsMS45OWwxMTkuNzMsNDQuNTksMTI1Ljg1LTM3LjMyYzEwLjMxLTMuMDYsMTkuMzguNTcsMjkuNTMsMy4yMSw0MS4yMiwxMy4wOSw3Ny4xNSwzNS44NCwxMDAuNTcsNjcuMzYsMzEuMzgsNDIuMjQsMjcuNjQsOTMuMjktNC4xOSwxMzMuMzMtNy44Myw5Ljg1LTE0LjE5LDE4LjktMjUuOTksMjYuMTQtNy41Nyw0LjY1LTE0LjIsMTAuOTktMjMuMzEsMTMuMzgtNTYsMTQuNzItMTEyLjA1LDIxLjMyLTE3MC43OCwyMS42NGwtNzcuMTUtMi41M2MtMjcuNzEtMi43Mi01Mi43Ny01Ljc2LTc0LjgxLTguNzctMzIuOTEtNC41LTUwLjQ0LTguMzctNzIuNzItMTcuMTMtMTguMDUtNy4wOS00My43NS0xNy4xOC02NC4xOS0zOS45MloiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIzMTIuNzkiIGN5PSI3MjguOTMiIHJ4PSIzNS4xMiIgcnk9IjQ4LjIxIi8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNTY5LjkzIiBjeT0iNzM0Ljg4IiByeD0iMzUuMTIiIHJ5PSI0OC4yMSIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMiIgY3g9IjQ0My4zNSIgY3k9Ijc3MC4xNCIgcng9IjE2LjUiIHJ5PSIyNy45MyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM0NS42Mjc0IDExNzkuMDM4OSkgcm90YXRlKC04Ny40Njg0KSIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQxMi4yNCw2MTAuODFjLTcuMjItNS4yNi0yLjM2LTE0LjczLTUuNjUtMTcuOTYtMS4yMy0xLjE4LTIuODktMS42OC00LjY2LTIuNDQtNC40NS0xLjgxLTEwLjk0LTQuNDQtMTUuMjgtNi4yMS00LjMxLTEuNjUtNy44NS0zLjQxLTExLjUyLTYuMTUtMTguOTQtMTMuNDgtMjkuMTgtMzUuNTYtMjkuMDQtNTguNTguMDMtNDQuNjgsMzguMDMtODAuOTIsODAuNC04Ny41Myw0My4wOC04Ljc5LDkyLjA3LDcuNDEsMTE0LjY4LDQ1LjkzLDEwLjk1LDE3LjgyLDE1LjI2LDQwLjc2LDkuNzcsNjAuOS02LjMsMjQuNzQtMjQuOTIsNDMuMDQtNDkuMDUsNTEuMi0yLjIyLDEuMDEtNC40MSwyLjM4LTUuODIsNC4zLTQuMjYsNS44OC0xLjE3LDE1LjYtOC45LDE4LjEtMy4zMywxLjI1LTcuMTMuOTUtMTAuNjQuODUtMi4xMi0uMTQtMy43Ny0uMTQtNS4wOS0uOTYtLjk4LS42NS0xLjI4LTEuODQtMS4zOC0zLjY5LS4xMi0yLjctLjE1LTYuNjctLjIyLTkuNTgsMC0zLjQ1LS4xNS03Ljk3LTIuOTgtMTAuMDMtNS42Ni00LjM2LTguMiw0LjgxLTkuMDksMTAuMS0uNTMsMy0uNjcsNi4zMy0uNzgsOS4xMy4wNCwzLjgxLTMuNzEsNC42NS02Ljk5LDQuNjYtMi42My0uMDEtMy43NS0uOTMtNC4wMi00LjAzLS42My01LjEzLS45Ny0xMS44My0xLjc4LTE2LjgyLS43OC0zLjc1LTUuODMtMy4wNC04LjQxLTEuNi0zLjgyLDIuMTktMy42NSw4LjA1LTMuODMsMTIuMDItLjA5LDMuMDIuMjQsNS45Mi0xLjYyLDguMTktMS4zNiwxLjU2LTMuNjIsMi4wMy01LjY0LDIuMjMtNC40LjM5LTguOTguMzUtMTIuNDItMmwtLjA0LS4wM1pNNDAwLjU1LDU1Ny4yOGMxMy4wNS0xMC4zNywxOS45NS0zMy4wNiw3Ljc5LTQ2LjUzLTIuODMtMy4xNS02LjMtNS4yNy0xMC41LTQuOS0yLjk0LjIxLTUuOTcsMS4xNy04LjU0LDIuNDQtMTMsNi41NS0xOS43NiwyNC4xNC0xNi4xNSwzOC41MSwxLjExLDQuMTEsMy40NSw4LjE5LDYuNzgsMTAuNjksNS44Myw0LjI1LDE0Ljc4LDQuMjEsMjAuNTgtLjE4bC4wNS0uMDNaTTUyNS41MSw1NTAuNTNjMy41NS0xMi4zNy42MS0yNi40My04LjEtMzUuNzYtNC45MS01LjI4LTExLjg5LTkuMzctMTkuMTEtNy4yNy0zLjM3Ljg4LTYuNjcsMi40MS04Ljk5LDUuMDktMy4yMiwzLjkzLTQuNDUsMTAuNDEtNC42NywxNS4zNy0uMjIsNi41NCwyLjU2LDEyLjU1LDQuNiwxOC42MiwyLjQyLDcuOSw4LjUxLDE0LjI4LDE2LjcyLDE1LjY3LDQuOTEuOTYsOS43OS0uMSwxMy43LTMuNDYsMi42NC0yLjE0LDQuODItNS4wMSw1Ljg1LTguMmwuMDItLjA1WiIvPgo8L3N2Zz4=';
+const T={
+ es:{nav:'Pintar',title:'Módulo 6: Pinta a Lerni',sub:'Colorea el dibujo como quieras con tu pincel y luego guárdalo o imprímelo.',
+  tools:'Herramientas',brush:'Pincel',eraser:'Borrador',color:'Color',size:'Grosor del pincel',undo:'Deshacer',clear:'Borrar todo',
+  save:'Guardar PNG',print:'Imprimir',home:'Inicio',next:'Siguiente módulo',say:'¡Hazme del color que quieras! Mi favorito es el lila 💜',confirm:'¿Borrar todo tu dibujo?',confirm2:'¿Seguro? Toca otra vez'},
+ en:{nav:'Paint',title:'Module 6: Paint Lerni',sub:'Color the drawing any way you like with your brush, then save or print it.',
+  tools:'Tools',brush:'Brush',eraser:'Eraser',color:'Color',size:'Brush size',undo:'Undo',clear:'Clear all',
+  save:'Save PNG',print:'Print',home:'Home',next:'Next module',say:'Paint me any color you want! My favorite is lilac 💜',confirm:'Clear your whole drawing?',confirm2:'Sure? Tap again'}
+};
+const lang=()=>T[(typeof currentLang!=='undefined'&&currentLang==='EN')?'en':'es'];
+const COLORS=['#7C3AED','#A78BFA','#C4B5FD','#F19CBF','#EF4444','#F59E0B','#FDE047','#10B981','#3B82F6','#2A1B4D','#8B5A2B','#FFFFFF'];
+
+/* idioma */
+function paintLang(){const L=lang();document.querySelectorAll('[data-pt]').forEach(e=>e.textContent=L[e.dataset.pt])}
+const _tl=window.toggleLanguage;window.toggleLanguage=function(){_tl();paintLang()};
+paintLang();
+
+/* lienzo */
+const sheet=document.getElementById('paint-sheet');
+document.getElementById('pArt').src=ART;
+const cv=document.getElementById('pCanvas'),ctx=cv.getContext('2d');
+let color='#7C3AED',tool='brush',size=22,drawing=false,last=null;const undo=[];
+const enc=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
+const BRUSH_CUR='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDEwMDAgMTAwMCI+PGRlZnM+PHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmMTljYmY7CiAgICAgIH0KICAgIDwvc3R5bGU+PC9kZWZzPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjQ5Ni45OSIgY3k9IjY0OC4xMiIgcng9Ijc4LjU0IiByeT0iMzcuMTgiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02NzYuMDEsOTA3LjcxbC0xMC44NC03My44Ni0xMS41Ny01NC4yNWMtLjIzLTIuMDgtLjUyLTQuMTctLjktNi4yNS0uNzQtNC4xLTEuNzQtOC4xLTIuOTktMTEuOTdsLS4xMS0uNTRjLS4zOC0xLjc5LTEuMDEtMy40My0xLjg0LTQuOTEtMTYuMjgtNDEuNDYtNjEuMTktNjYuOTItMTA4LjEtNTguNDktNS4xNi45My0xMC4xNiwyLjI0LTE0Ljk3LDMuODktNTIuOTIsMS4yMy05NS40Myw0My4xNS05NS40Myw5NC42OCwwLDI5LjA5LDEzLjU1LDU1LjEyLDM0Ljg3LDcyLjQ5LDEuMjUsMS42MywyLjgyLDMuMDksNC43Miw0LjI3bDYzLjQxLDM5LjM4LDY1LjgxLDM1LjIzYzExLjU0LDYuMTgsMjUuNTYtMS45MSwyNS45OC0xNWwuNDctMTQuNTYsMjguNTUsOS4yNmMxMi40Niw0LjA0LDI0LjgyLTYuNDEsMjIuOTItMTkuMzZaIi8+PGc+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDQ0LjM0LDM0OC41Yy0yLjUzLjE4LTUuMTQsMS03LjM2LDIuMS0xMS4xOSw1LjY0LTE3LjAxLDIwLjc4LTEzLjksMzMuMTYuOTYsMy41NCwyLjk3LDcuMDUsNS44NCw5LjIxLDUuMDIsMy42NiwxMi43MiwzLjYyLDE3LjcyLS4xNmwuMDQtLjAzYzExLjIzLTguOTMsMTcuMTctMjguNDYsNi43MS00MC4wNi0yLjQ0LTIuNzEtNS40Mi00LjU0LTkuMDQtNC4yMloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01MzAuODIsMzQ5LjkzYy0yLjkuNzYtNS43NCwyLjA4LTcuNzQsNC4zOC0yLjc3LDMuMzgtMy44Myw4Ljk3LTQuMDIsMTMuMjMtLjE5LDUuNjMsMi4yMSwxMC44LDMuOTYsMTYuMDMsMi4wOSw2LjgsNy4zMywxMi4yOSwxNC4zOSwxMy40OSw0LjIzLjgzLDguNDMtLjA5LDExLjc5LTIuOTgsMi4yOC0xLjg1LDQuMTUtNC4zMSw1LjAzLTcuMDZsLjAyLS4wNWMzLjA2LTEwLjY1LjUzLTIyLjc1LTYuOTgtMzAuNzgtNC4yMy00LjU0LTEwLjI0LTguMDYtMTYuNDUtNi4yNloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00ODkuOCw4Mi4xOGMtNjUuMzYsMC0xMTguMzQsMTE0LjQtMTE4LjM0LDI1NS41M3M1Mi45OCwyNTUuNTMsMTE4LjM0LDI1NS41MywxMTguMzQtMTE0LjQsMTE4LjM0LTI1NS41My01Mi45OC0yNTUuNTMtMTE4LjM0LTI1NS41M1pNNTMzLjkyLDQyMC45MmMtMS45MS44Ny0zLjgsMi4wNC01LjAxLDMuNy0zLjY3LDUuMDYtMS4wMSwxMy40My03LjY2LDE1LjU4LTIuODYsMS4wNy02LjE0LjgyLTkuMTYuNzMtMS44Mi0uMTItMy4yNS0uMTItNC4zOC0uODItLjg1LS41Ni0xLjEtMS41OC0xLjE5LTMuMTctLjEtMi4zMy0uMTMtNS43NC0uMTktOC4yNCwwLTIuOTctLjEzLTYuODYtMi41Ni04LjY0LTQuODctMy43NS03LjA2LDQuMTQtNy44Miw4LjY5LS40NiwyLjU4LS41OCw1LjQ1LS42Nyw3Ljg2LjAzLDMuMjgtMy4yLDQuMDEtNi4wMiw0LjAyLTIuMjYtLjAxLTMuMjMtLjgtMy40Ni0zLjQ3LS41NC00LjQyLS44My0xMC4xOS0xLjU0LTE0LjQ4LS42Ny0zLjIzLTUuMDItMi42Mi03LjI0LTEuMzgtMy4yOSwxLjg5LTMuMTQsNi45My0zLjMsMTAuMzQtLjA4LDIuNi4yMSw1LjEtMS40LDcuMDUtMS4xNywxLjM1LTMuMTIsMS43NS00Ljg1LDEuOTItMy43OS4zMy03LjczLjMtMTAuNjktMS43MmwtLjA0LS4wM2MtNi4yMi00LjUzLTIuMDMtMTIuNjgtNC44Ni0xNS40Ni0xLjA2LTEuMDItMi40OC0xLjQ0LTQuMDEtMi4xLTMuODMtMS41Ni05LjQyLTMuODItMTMuMTUtNS4zNC0zLjcxLTEuNDItNi43Ni0yLjk0LTkuOTItNS4yOS0xNi4zMS0xMS42LTI1LjEyLTMwLjYxLTI1LTUwLjQzLjAyLTM4LjQ2LDMyLjc0LTY5LjY3LDY5LjIxLTc1LjM2LDM3LjA4LTcuNTcsNzkuMjYsNi4zOCw5OC43MywzOS41NCw5LjQzLDE1LjM0LDEzLjE0LDM1LjA5LDguNDEsNTIuNDMtNS40MiwyMS4zLTIxLjQ2LDM3LjA1LTQyLjIyLDQ0LjA4WiIvPjwvZz48L3N2Zz4=';
+const ERASER_CUR=enc('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 32 32"><rect x="4" y="12" width="22" height="13" rx="3" transform="rotate(-30 15 18)" fill="#F19CBF"/></svg>');
+const BRUSH_SVG=atob(BRUSH_CUR.split(',')[1]);
+const ERASER_SVG='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgODgwLjgyIDQ2OS40Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjN2MzYWVkOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iQ2FwYV84IiBkYXRhLW5hbWU9IkNhcGEgOCI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNOTMuODYsNDY4LjRjLTUxLjIsMC05Mi44Ni00MS42Ni05Mi44Ni05Mi44N1Y5My44NmMwLTUxLjIsNDEuNjYtOTIuODYsOTIuODYtOTIuODZoNjkzLjFjNTEuMjEsMCw5Mi44Niw0MS42Niw5Mi44Niw5Mi44NnYyODEuNjdjMCw1MS4yMS00MS42NSw5Mi44Ny05Mi44Niw5Mi44N0g5My44NlpNNDcwLjQ4LDM3NC4xNGMxLjcyLDAsMy41OC43Nyw1LjU1LDIuMjgsNS41Nyw0LjA4LDYuMDQsMTIuNzgsNi4wNCwyMC42MS4wNiwyLjI2LjEsNC44MS4xNCw3LjQxLjA4LDQuNDcuMTcsOS4wOS4zMiwxMi42Ny4yMSwzLjc4LjgxLDYuNiwzLjExLDguMTIsMi41NiwxLjU4LDUuNTcsMS43Niw5LjQsMS45OWwxLjUuMDljLjgyLjAyLDEuNjIuMDUsMi40My4wOCwyLC4wNyw0LjA3LjE0LDYuMTMuMTQsMy45NiwwLDkuMTItLjIzLDEzLjkyLTIuMDMsOS45OS0zLjIzLDExLjU1LTExLjk1LDEzLjIxLTIxLjE3LDEuMDYtNS45NCwyLjE2LTEyLjA4LDUuNjYtMTYuOSwyLjQ5LTMuNCw2LjQyLTYuMywxMi04Ljg1LDUyLjU1LTE3Ljc5LDkwLjA5LTU2Ljk5LDEwMi45Ni0xMDcuNTMsMTEuMTgtNDAuOTgsMy41MS04OC43OS0yMC41MS0xMjcuODktMzYuNjctNjIuNDgtMTEwLjEzLTEwMS4yOS0xOTEuNy0xMDEuMjktMTYuNTUsMC0zMy4wMiwxLjY1LTQ4Ljk0LDQuOS04Mi44OCwxMi45Mi0xNjguNjcsODUuMi0xNjguNzMsMTgzLjc2LS4zMSw0OS42NSwyMi41LDk1LjY1LDYxLjAyLDEyMy4wNiw3LjA3LDUuMjYsMTQuMzIsOS4xMywyNC4yMywxMi45M2wzMS45NywxMi45OGMuNzUuMzIsMS40OS42MywyLjIyLjkyLDIuNzcsMS4xMiw1LjM5LDIuMTgsNy4zOCw0LjA5LDIuNjIsMi41OCwyLjYzLDcuMjksMi42MywxMi43NSwwLDguMS4wMSwxOC4xOCw5LjI1LDI0LjlsLjEuMDdjNC42NSwzLjE4LDEwLjUyLDQuNjcsMTguNDksNC42NywyLjMxLDAsNC44Ny0uMTMsNy44NC0uMzksNC4wNS0uNCw5LjA4LTEuMzEsMTIuMTMtNC44MywzLjQtNC4xNCwzLjQzLTkuMTQsMy40Ny0xNC40NC4wMS0xLC4wMi0yLjAxLjA1LTMuMDIuMDQtLjc4LjA3LTEuNjEuMS0yLjQ2LjMtOC4xNC42OC0xOC4yNiw3LjY4LTIyLjI4LDIuNjEtMS40Niw2LjA3LTIuMzcsOS4wMi0yLjM3czYuOTIuOTMsNy44NCw1LjM4YzEuMDEsNi4xOCwxLjY4LDEzLjcsMi4zMiwyMC45Ni40NSw1LjA4Ljg4LDkuODcsMS40MSwxNC4yMy41Niw2LjUxLDIuODksOC44NCw4LjksOC44OCw1Ljk4LS4wMiwxMC4yNi0xLjMsMTIuNzMtMy44MSwxLjYzLTEuNjUsMi40NS0zLjgzLDIuNDItNi40Ny4yMS01LjMuNDktMTIuNiwxLjYzLTE5LjAyQzQ1OC45NiwzOTAuMyw0NjIuNTMsMzc0LjE0LDQ3MC40OCwzNzQuMTRaIi8+CiAgICAgIDxwYXRoIGQ9Ik03ODYuOTYsMS41YzUwLjkzLDAsOTIuMzYsNDEuNDMsOTIuMzYsOTIuMzZ2MjgxLjY3YzAsNTAuOTMtNDEuNDMsOTIuMzctOTIuMzYsOTIuMzdIOTMuODZjLTUwLjkzLDAtOTIuMzYtNDEuNDQtOTIuMzYtOTIuMzdWOTMuODZjMC01MC45Myw0MS40My05Mi4zNiw5Mi4zNi05Mi4zNkg3ODYuOTZaTTM4MC4yNiw0MjcuNGMyLjMyLDAsNC45LS4xMyw3LjktLjM5LDQuMTMtLjQxLDkuMjgtMS4zNSwxMi40Ny01LjAzLDMuNS00LjI2LDMuNTMtOS4zNSwzLjU3LTE0Ljc0LjAxLS45OC4wMi0yLC4wNS0yLjk5LjA0LS43OS4wNy0xLjYyLjEtMi40Ny4zLTguMDEuNjctMTcuOTksNy40Mi0yMS44NiwyLjU0LTEuNDMsNS45MS0yLjMxLDguNzgtMi4zMSwyLjg4LDAsNi40OS44Niw3LjM1LDQuOTQsMS4wMSw2LjE5LDEuNjcsMTMuNjksMi4zMSwyMC45NS40NSw1LjA4Ljg4LDkuODgsMS40MSwxNC4yLjU4LDYuNzksMy4xMyw5LjMyLDkuNDEsOS4zNiw2LjExLS4wMiwxMC41MS0xLjM1LDEzLjA4LTMuOTYsMS43My0xLjc1LDIuNTktNC4wNCwyLjU2LTYuNzcuMjEtNS4zMi40OS0xMi42LDEuNjItMTksLjktNS4zMiw0LjQxLTIyLjY5LDEyLjE5LTIyLjY5LDEuNiwwLDMuMzcuNzMsNS4yNiwyLjE5LDUuMzgsMy45Myw1LjgzLDEyLjQ5LDUuODMsMjAuMjMuMDYsMi4yNC4xLDQuNzguMTUsNy4zOC4wNyw0LjQ4LjE2LDkuMS4zMSwxMi43LjIxLDMuOTMuODYsNi44OCwzLjM2LDguNTIsMi42NSwxLjY0LDUuODgsMS44Myw5LjYxLDIuMDUuNDkuMDMuOTkuMDYsMS41NS4xLjc5LjAyLDEuNi4wNSwyLjQxLjA4LDIsLjA3LDQuMDguMTQsNi4xNC4xNCw0LjAxLDAsOS4yMy0uMjQsMTQuMDUtMi4wNSwxMC4zLTMuMzMsMTEuOTYtMTIuNiwxMy41Ny0yMS41NiwxLjA1LTUuODksMi4xNC0xMS45Nyw1LjU3LTE2LjY5LDIuNDQtMy4zMyw2LjI4LTYuMTcsMTEuNzYtOC42Nyw1Mi43My0xNy44Nyw5MC4zOC01Ny4xOSwxMDMuMjgtMTA3Ljg3LDExLjIyLTQxLjEyLDMuNTMtODkuMDgtMjAuNTUtMTI4LjI4LTM2Ljc3LTYyLjYzLTExMC4zOS0xMDEuNTQtMTkyLjE0LTEwMS41NC0xNi41OSwwLTMzLjA5LDEuNjUtNDksNC45LTgzLjExLDEyLjk2LTE2OS4xMSw4NS40My0xNjkuMTcsMTg0LjI1LS4zMSw0OS44MSwyMi41OCw5NS45Nyw2MS4yMSwxMjMuNDYsNy4xMiw1LjMsMTQuNDEsOS4xOSwyNC4zNCwxM2wzLjQ2LDEuNCwyOC41MSwxMS41OGMuNzUuMzMsMS41LjYzLDIuMjMuOTIsMi44NSwxLjE2LDUuMywyLjE1LDcuMjIsMy45OCwyLjQ3LDIuNDQsMi40OCw3LjA1LDIuNDgsMTIuNCwwLDguMjEuMDEsMTguNDMsOS40NywyNS4zMmwuMS4wNkMzNjYuMjIsNDI1Ljg5LDM3Mi4xOSw0MjcuNCwzODAuMjYsNDI3LjRIMzgwLjI2Wk03ODYuOTYuNUg5My44NkM0Mi4zLjUuNSw0Mi4zLjUsOTMuODZ2MjgxLjY3YzAsNTEuNTcsNDEuOCw5My4zNyw5My4zNiw5My4zN2g2OTMuMWM1MS41NiwwLDkzLjM2LTQxLjgsOTMuMzYtOTMuMzdWOTMuODZDODgwLjMyLDQyLjMsODM4LjUyLjUsNzg2Ljk2LjVINzg2Ljk2Wk0zODAuMjYsNDI2LjRjLTYuNjIsMC0xMy4wMy0xLjA0LTE4LjIxLTQuNThsLS4wOC0uMDZjLTE1LjEzLTExLjAxLTQuOTUtMzAuODQtMTEuODMtMzcuNjEtMi41OS0yLjQ3LTYuMDQtMy41MS05Ljc2LTUuMTEtOS4zMi0zLjc4LTIyLjktOS4zLTMxLjk4LTEyLjk5LTkuMDMtMy40Ni0xNi40My03LjE1LTI0LjEyLTEyLjg3LTM5LjY2LTI4LjIyLTYxLjExLTc0LjQ2LTYwLjgxLTEyMi42NS4wNi05My41NSw3OS42My0xNjkuNDQsMTY4LjMzLTE4My4yOCwxNi4wMS0zLjI2LDMyLjQyLTQuODgsNDguODQtNC44OCw3Ni4wNCwwLDE1Mi4zNCwzNC43MiwxOTEuMjcsMTAxLjA1LDIyLjkzLDM3LjMxLDMxLjk2LDg1LjM0LDIwLjQ2LDEyNy41LTEzLjE5LDUxLjgtNTIuMTksOTAuMTEtMTAyLjY5LDEwNy4yMS00LjY0LDIuMTItOS4yNCw0Ljk3LTEyLjIsOS4wMS04LjkyLDEyLjMxLTIuNDYsMzIuNjUtMTguNjQsMzcuODktNC4zMiwxLjYyLTkuMDMsMi0xMy43NCwyLTIuODcsMC01Ljc0LS4xNC04LjUyLS4yMi00LjQzLS4yOS03LjktLjI5LTEwLjY2LTItMi4wNi0xLjM2LTIuNjgtMy44NS0yLjg5LTcuNzItLjI1LTUuNjYtLjMxLTEzLjk3LS40Ni0yMC4wNiwwLTcuMjMtLjMxLTE2LjY3LTYuMjQtMjEtMi4xNi0xLjY3LTQuMS0yLjM5LTUuODUtMi4zOS03LjgzLDAtMTEuNjYsMTQuNDktMTMuMTcsMjMuNTMtMS4xMiw2LjI3LTEuNDEsMTMuMjUtMS42NCwxOS4xMi4wOCw3Ljk3LTcuNzcsOS43NC0xNC42NCw5Ljc3LTUuNTEtLjA0LTcuODYtMS45NS04LjQxLTguNDQtMS4zMi0xMC43NC0yLjAzLTI0Ljc4LTMuNzQtMzUuMjMtLjg5LTQuMjctNC40Mi01Ljc4LTguMzMtNS43OC0zLjI4LDAtNi44MSwxLjA2LTkuMjcsMi40My04LDQuNi03LjY0LDE2Ljg2LTguMDMsMjUuMTYtLjE5LDYuMzMuNTEsMTIuNC0zLjM5LDE3LjE1LTIuODQsMy4yNy03LjU4LDQuMjQtMTEuOCw0LjY2QzM4NS40Nyw0MjYuMjQsMzgyLjg1LDQyNi40LDM4MC4yNiw0MjYuNEgzODAuMjZaIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=';
+const ER_AR=469.4/880.82;
+const FELIZ_SVG='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEwMDAgMTAwMCI+PGRlZnM+PHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmMTljYmY7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2VmYjRjZjsKICAgICAgfQogICAgPC9zdHlsZT48L2RlZnM+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzY2LjI0LDgyOC40NmMtMjUuNzktMTguNzctOC40My01Mi41Ny0yMC4xNi02NC4xMS00LjQxLTQuMjItMTAuMy01Ljk5LTE2LjYzLTguNzEtMTUuODktNi40NS0zOS4wNC0xNS44Ni01NC41My0yMi4xNS0xNS4zOC01Ljg5LTI4LjAxLTEyLjE4LTQxLjEyLTIxLjk0LTY3LjYxLTQ4LjExLTEwNC4xNy0xMjYuOTMtMTAzLjY3LTIwOS4xLjEtMTU5LjQ4LDEzNS43Ni0yODguODYsMjg2Ljk3LTMxMi40NSwxNTMuNzYtMzEuMzgsMzI4LjY1LDI2LjQ0LDQwOS4zNiwxNjMuOTQsMzkuMDgsNjMuNjEsNTQuNDgsMTQ1LjQ5LDM0Ljg3LDIxNy4zOC0yMi40OCw4OC4zLTg4Ljk3LDE1My42Mi0xNzUuMDcsMTgyLjc2LTcuOTEsMy42MS0xNS43NSw4LjQ4LTIwLjc5LDE1LjM2LTE1LjIyLDIwLjk5LTQuMTksNTUuNjctMzEuNzgsNjQuNjEtMTEuODgsNC40NS0yNS40NSwzLjM5LTM3Ljk2LDMuMDMtNy41NS0uNDktMTMuNDctLjQ5LTE4LjE3LTMuNDEtMy41MS0yLjMxLTQuNTctNi41Ny00LjkyLTEzLjE2LS40My05LjY0LS41My0yMy44MS0uNzktMzQuMTksMC0xMi4zMy0uNTMtMjguNDMtMTAuNjItMzUuODItMjAuMjEtMTUuNTYtMjkuMjgsMTcuMTktMzIuNDQsMzYuMDQtMS45LDEwLjY5LTIuNCwyMi41OS0yLjc5LDMyLjYuMTMsMTMuNTktMTMuMjYsMTYuNjEtMjQuOTcsMTYuNjUtOS4zOS0uMDUtMTMuMzktMy4zMi0xNC4zNC0xNC4zOC0yLjI0LTE4LjMxLTMuNDUtNDIuMjQtNi4zNi02MC4wNi0yLjc5LTEzLjQtMjAuOC0xMC44Ni0zMC4wMS01LjcxLTEzLjYzLDcuODMtMTMuMDEsMjguNzQtMTMuNjksNDIuODktLjMyLDEwLjc4Ljg2LDIxLjEzLTUuNzksMjkuMjMtNC44NCw1LjU4LTEyLjkyLDcuMjQtMjAuMTIsNy45NS0xNS43MSwxLjM4LTMyLjA2LDEuMjYtNDQuMzMtNy4xNWwtLjE1LS4xWk0zMjQuNTIsNjM3LjRjNDYuNTgtMzcuMDEsNzEuMjEtMTE4LDI3LjgtMTY2LjA5LTEwLjExLTExLjIzLTIyLjQ4LTE4LjgyLTM3LjQ5LTE3LjQ5LTEwLjQ5Ljc1LTIxLjMyLDQuMTctMzAuNSw4LjctNDYuNDIsMjMuMzktNzAuNTQsODYuMTctNTcuNjQsMTM3LjQ4LDMuOTcsMTQuNjksMTIuMzIsMjkuMjMsMjQuMiwzOC4xNywyMC43OSwxNS4xOCw1Mi43NSwxNS4wMyw3My40Ni0uNjVsLjE2LS4xMlpNNzcwLjU2LDYxMy4zYzEyLjY3LTQ0LjE2LDIuMTgtOTQuMzQtMjguOTMtMTI3LjY0LTE3LjU0LTE4Ljg0LTQyLjQ1LTMzLjQzLTY4LjIxLTI1Ljk0LTEyLjAyLDMuMTMtMjMuOCw4LjYxLTMyLjA5LDE4LjE3LTExLjQ4LDE0LjAxLTE1Ljg5LDM3LjE4LTE2LjY2LDU0Ljg1LS43OSwyMy4zNCw5LjE1LDQ0Ljc5LDE2LjQxLDY2LjQ1LDguNjUsMjguMTgsMzAuMzksNTAuOTgsNTkuNjcsNTUuOTQsMTcuNTMsMy40MywzNC45Ni0uMzcsNDguODktMTIuMzYsOS40NC03LjY1LDE3LjIxLTE3Ljg4LDIwLjg3LTI5LjI4bC4wNi0uMTlaIi8+PGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNzAzLjg2IiBjeT0iNDk1IiByeD0iMTQuMjkiIHJ5PSIxOS4wNSIvPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjY4MS4yNCIgY3k9IjU5Ni4xOSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIyNzIuOSIgY3k9IjQ5My44MSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIzMTMuMzgiIGN5PSI1OTguNTciIHJ4PSIxNC4yOSIgcnk9IjE5LjA1Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjI3My4wOCA1NDUuMjMgMjg0Ljg5IDUwOC4xNSAzMDAuMDYgNTQzLjk4IDMzNy4xNCA1NTUuOCAzMDEuMyA1NzAuOTcgMjg5LjQ5IDYwOC4wNCAyNzQuMzIgNTcyLjIxIDIzNy4yNCA1NjAuMzkgMjczLjA4IDU0NS4yMyIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1MC45MiwxMjAuMTVsOS4wNi0yOC40NSwxMS42NCwyNy40OWMxMS44MywyNy45NiwzNS4yOSw0OS4zNiw2NC4yMiw1OC41OGwyOC40NSw5LjA2LTI3LjQ5LDExLjY0Yy0yNy45NiwxMS44My00OS4zNiwzNS4yOS01OC41OCw2NC4yMmwtOS4wNiwyOC40NS0xMS42NC0yNy40OWMtMTEuODMtMjcuOTYtMzUuMjktNDkuMzYtNjQuMjItNTguNThsLTI4LjQ1LTkuMDYsMjcuNDktMTEuNjRjMjcuOTYtMTEuODMsNDkuMzYtMzUuMjksNTguNTgtNjQuMjJaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTMyLjA4LDI2MC43MmgwczAsMCwwLDBjMi4zOCwzMi4zMiwyOS42LDU3LjE1LDYyLDU2LjU1aDBzMCwwLDAsMGMtMzIuMzIsMi4zOC01Ny4xNSwyOS42LTU2LjU1LDYyaDBzMCwwLDAsMGMtMi4zOC0zMi4zMi0yOS42LTU3LjE1LTYyLTU2LjU1aDBzMCwwLDAsMGMzMi4zMi0yLjM4LDU3LjE1LTI5LjYsNTYuNTUtNjJaIi8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjY5Ni44OSA1NDYuNDIgNzA4LjcgNTA5LjM0IDcyMy44NyA1NDUuMTggNzYwLjk1IDU1Ni45OSA3MjUuMTEgNTcyLjE2IDcxMy4zIDYwOS4yMyA2OTguMTMgNTczLjQgNjYxLjA1IDU2MS41OCA2OTYuODkgNTQ2LjQyIi8+PGVsbGlwc2UgY2xhc3M9ImNscy0yIiBjeD0iMzQ3LjkiIGN5PSI2ODkuNjQiIHJ4PSI1Ny4xNCIgcnk9IjI2Ljc5Ii8+PGVsbGlwc2UgY2xhc3M9ImNscy0yIiBjeD0iNjYyLjE5IiBjeT0iNjg5LjY0IiByeD0iNTcuMTQiIHJ5PSIyNi43OSIvPjwvc3ZnPg==';
+const cur=document.createElement('img');cur.id='pCur';cur.alt='';cur.setAttribute('aria-hidden','true');document.body.appendChild(cur);
+const ring=document.createElement('div');ring.id='pRing';ring.setAttribute('aria-hidden','true');document.body.appendChild(ring);
+let off={x:44,y:68};
+const curSize=()=>Math.round(48+(size-4)/66*72);
+function setCursor(){
+  const cs=curSize();
+  if(tool==='brush'){
+    cur.style.width=cur.style.height=cs+'px';
+    cur.src='data:image/svg+xml,'+encodeURIComponent(BRUSH_SVG.replace(/#f19cbf/gi,color));
+    off={x:cs*.61,y:cs*.945};
+  }else{
+    const W=cs,H=W*ER_AR;
+    cur.style.width=W+'px';cur.style.height=H+'px';
+    cur.src=ERASER_SVG;off={x:W/2,y:H/2};
+  }
+}
+function hideCur(){cur.style.display='none';ring.style.display='none'}
+function moveCur(e){
+  if(e.pointerType==='touch'){hideCur();return}
+  const d=Math.max(6,size*cv.getBoundingClientRect().width/cv.width);
+  ring.style.width=ring.style.height=d+'px';
+  cur.style.display='block';ring.style.display=tool==='eraser'?'none':'block';
+  cur.style.transform='translate3d('+(e.clientX-off.x)+'px,'+(e.clientY-off.y)+'px,0)';
+  ring.style.transform='translate3d('+(e.clientX-d/2)+'px,'+(e.clientY-d/2)+'px,0)';
+}
+function setColor(c){color=c;tool='brush';document.getElementById('pPick').value=c;mark();setCursor()}
+function mark(){
+  document.getElementById('pBrush').classList.toggle('on',tool==='brush');
+  document.getElementById('pEraser').classList.toggle('on',tool==='eraser');
+  document.querySelectorAll('#pSw .sw').forEach(b=>b.classList.toggle('on',tool==='brush'&&b.dataset.c.toLowerCase()===color.toLowerCase()));
+}
+const sw=document.getElementById('pSw');
+COLORS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',c);b.onclick=()=>setColor(c);sw.appendChild(b)});
+document.getElementById('pPick').oninput=e=>setColor(e.target.value);
+document.getElementById('pBrush').onclick=()=>{tool='brush';mark();setCursor()};
+document.getElementById('pEraser').onclick=()=>{tool='eraser';mark();setCursor()};
+document.getElementById('pSize').oninput=e=>{size=Number(e.target.value);setCursor()};
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+function snap(){undo.push(ctx.getImageData(0,0,cv.width,cv.height));if(undo.length>12)undo.shift()}
+function eraseDims(){const r=cv.getBoundingClientRect(),k=r.width?cv.width/r.width:1,W=curSize()*k;return{W:W,H:W*ER_AR}}
+function stroke(a,b){
+  ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';
+  if(tool==='eraser'){
+    /* el borrador es la imagen completa: borra todo el rectángulo del cursor */
+    const d=eraseDims(),n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(d.H/8)));
+    ctx.fillStyle='#000';
+    for(let i=0;i<=n;i++){
+      const x=a.x+(b.x-a.x)*i/n-d.W/2,y=a.y+(b.y-a.y)*i/n-d.H/2;
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(x,y,d.W,d.H,d.H*.1);else ctx.rect(x,y,d.W,d.H);
+      ctx.fill();
+    }
+    return;
+  }
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+  if(a.x===b.x&&a.y===b.y){ctx.beginPath();ctx.arc(a.x,a.y,size/2,0,7);ctx.fill()}
+}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);snap();drawing=true;last=pt(e);stroke(last,last)});
+cv.addEventListener('pointerenter',moveCur);
+cv.addEventListener('pointerleave',()=>{if(!drawing)hideCur()});
+cv.addEventListener('pointermove',e=>{moveCur(e);if(!drawing)return;const p=pt(e);stroke(last,p);last=p});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>{drawing=false;if(e.type==='pointercancel'||!cv.matches(':hover'))hideCur()}));
+document.getElementById('pUndo').onclick=()=>{const s=undo.pop();if(s)ctx.putImageData(s,0,0)};
+const pClr=document.getElementById('pClear');let clrT=null;
+function clrReset(){clearTimeout(clrT);clrT=null;const sp=pClr.querySelector('span');if(sp)sp.textContent=lang().clear;pClr.style.background='';pClr.style.color=''}
+pClr.onclick=()=>{
+  if(!clrT){
+    const sp=pClr.querySelector('span');if(sp)sp.textContent=lang().confirm2;
+    pClr.style.background='#FEE2E2';pClr.style.color='#991B1B';
+    clrT=setTimeout(clrReset,3500);return;
+  }
+  clrReset();snap();ctx.clearRect(0,0,cv.width,cv.height);
+};
+
+/* exportar e imprimir */
+const lines=new Image();lines.src=ART;
+function compose(){
+  const o=document.createElement('canvas');o.width=o.height=1000;const c=o.getContext('2d');
+  c.fillStyle='#fff';c.fillRect(0,0,1000,1000);c.drawImage(cv,0,0);c.drawImage(lines,0,0,1000,1000);
+  return o.toDataURL('image/png');
+}
+document.getElementById('pSave').onclick=()=>{
+  const a=document.createElement('a');a.href=compose();a.download='mi-lerni-pintado.png';document.body.appendChild(a);a.click();a.remove();
+};
+document.getElementById('pPrint').onclick=()=>{
+  sheet.innerHTML='';const im=new Image();
+  im.onload=()=>{document.body.classList.add('printing-paint');window.print();setTimeout(()=>document.body.classList.remove('printing-paint'),500)};
+  im.src=compose();sheet.appendChild(im);
+};
+window.LM_paint={
+  hasDrawing(){const d=new Uint32Array(ctx.getImageData(0,0,cv.width,cv.height).data.buffer);for(let i=0;i<d.length;i++)if(d[i])return true;return false},
+  thumb(){const o=document.createElement('canvas');o.width=o.height=400;const c=o.getContext('2d');
+    c.fillStyle='#fff';c.fillRect(0,0,400,400);c.drawImage(cv,0,0,400,400);if(lines.complete)c.drawImage(lines,0,0,400,400);
+    return o.toDataURL('image/jpeg',.82)}
+};
+window.LM_art={art:ART,brush:BRUSH_CUR,feliz:FELIZ_SVG,eraser:ERASER_SVG};
+mark();setCursor();
+})();
+
+(()=>{
+  const A=window.LM_art,g=id=>document.getElementById(id);
+  const m=getComputedStyle(document.documentElement).getPropertyValue('--cur-emocionada').match(/url\("?([^")]+)"?\)/);
+  g('aEmo').src=m?m[1]:'';g('aPincel').src=A.brush;g('aBorrador').src=A.eraser;g('aDibujo').src=A.art;
+})();
+
+/* ---------- Reseñas: notas con calavera ---------- */
+(()=>{
+/* ---------- Moderación de reseñas (filtro local) ---------- */
+const LEET={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','8':'b','@':'a','$':'s'};
+function modToks(s){
+  s=String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,m=>m==='̃'?m:'');
+  return s.split(/[^a-z0-9@$̃]+/).filter(Boolean).map(t=>{
+    if(/[a-z]/.test(t))t=t.replace(/[0134578@$]/g,c=>LEET[c]);
+    return t.replace(/(.)\1+/g,'$1');
+  });
+}
+const modN=w=>modToks(w)[0];
+const MOD_EXACT=new Set(('puta puto putita putito mierda joder jodete jodido carajo cabron cabrona pendejo pendeja culo culero culera verga vergon chingar chingada chingado chingue coño marica maricon marico malparido malparida gonorrea hijueputa hijoeputa hdp hpta hptas pta ptm ctm csm zorra cagar cagada idiota imbecil estupido estupida tarado tarada joto sudaca '+
+ 'porno porn pornografia pornografico nudes tetas pene vagina pija masturbacion masturbar orgasmo follar follame culiar culiado culiao '+
+ 'fuck fucking fucker motherfucker shit shitty bullshit bitch bastard asshole dick cock pussy cunt whore slut nigger nigga faggot fag tranny retard retarded dumbass jackass douche wtf stfu kys').split(' ').map(modN));
+const MOD_SUB=['hijueput','hijodeput','hijoeput','malparid','gonorrea','mierd','pendej','cabron','fuck','bitch','nigger','pussy','whore','bastard','pornogra','motherf'].map(modN);
+const MOD_PHR=['te voy a matar','te mato','matate','suicidate','muerete','ojala te mueras','kill yourself','i will kill you'].map(p=>modToks(p).join(' '));
+function modBadWords(text){
+  const t=modToks(text),cand=t.slice();
+  let run='';
+  t.forEach(x=>{
+    if(x.length===1&&/[a-z]/.test(x))run+=x;
+    else{if(run.length>=3)cand.push(run.replace(/(.)\1+/g,'$1'));run=''}
+  });
+  if(run.length>=3)cand.push(run.replace(/(.)\1+/g,'$1'));
+  for(const c of cand){
+    if(MOD_EXACT.has(c)||MOD_EXACT.has(c.replace(/s$/,'')))return true;
+    if(MOD_SUB.some(w=>c.includes(w)))return true;
+  }
+  const j=t.join(' ');
+  return MOD_PHR.some(p=>j.includes(p));
+}
+function modContact(text){
+  return /https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|co|io|me|xyz|ly|edu|info|ru)\b|@[a-z0-9_.]{3,}|\+?\d[\d\s().-]{7,}\d/i.test(text);
+}
+
+/* ---- Anti-suplantación: nadie puede presentarse como creador, admin o equipo de LernMind ---- */
+const IMPcol=w=>modToks(w).join(' ');
+const IMP_NAME_SUB=['creador','creator','autor','author','owner','admin','moderador','moderator','oficial','official','fundador','founder','desarrollador','developer','programador','lernmind','staff','dueno','dueño','verificad','verified'].map(w=>modToks(w).join(''));
+const IMP_NAME_TOK=new Set(['mod','dev','lerni','lernis','equipo','team','ceo'].map(modN));
+const IMP_R=['creador','creadora','autor','autora','dueno','dueño','duena','dueña','administrador','administradora','admin','moderador','moderadora','desarrollador','desarrolladora','programador','programadora','fundador','fundadora','creator','author','owner','administrator','moderator','developer','founder'].map(IMPcol).join('|');
+const IMP_P=['creadores','creadoras','autores','autoras','desarrolladores','desarrolladoras','fundadores','fundadoras','programadores','programadoras','creators','authors','developers','founders','owners'].map(IMPcol).join('|');
+const IMP_V=['hice','cree','programe','disene','diseñe','construi','desarrolle'].map(IMPcol).join('|');
+const IMP_O=['esta','este','lernmind','la pagina','el sitio','el proyecto'].map(IMPcol).join('|');
+const IMP_MSG=[
+  new RegExp('\\b(soy|yo soy|fui|sere) (el |la |un |una )?('+IMP_R+')\\b'),
+  new RegExp('\\b(somos|fuimos) (los |las )?('+IMP_P+')\\b'),
+  new RegExp('\\b(i am|i m|im|i ve|i was) (the |a |an )?('+IMP_R+')\\b'),
+  new RegExp('\\b(we are|we re) (the )?('+IMP_P+')\\b'),
+  new RegExp('\\b(yo|yo mismo|yo misma) ('+IMP_V+') ('+IMP_O+')'),
+  new RegExp('\\b(mensaje|aviso|comunicado|respuesta|cuenta|resena) (oficial|official)\\b')
+];
+function modImpersona(text,isName){
+  const t=modToks(text);
+  if(isName){
+    if(/[\u2713\u2714\u2705\u2611]/.test(String(text)))return true;
+    const j=t.join('');
+    if(IMP_NAME_SUB.some(w=>j.includes(w)))return true;
+    if(t.some(x=>IMP_NAME_TOK.has(x)))return true;
+    if(t.includes(modN('daniela'))&&(t.includes(modN('nino'))||t.includes(modN('niño'))||t.includes(modN('sierra'))))return true;
+    return false;
+  }
+  const s=t.join(' ');
+  return IMP_MSG.some(re=>re.test(s));
+}
+
+function isOwnerName(text){
+  const t=modToks(text);
+  return t.includes(modN('daniela'))&&(t.includes(modN('nino'))||t.includes(modN('niño'))||t.includes(modN('sierra'))||t.includes('n')||t.includes('s')||t.some(x=>x.length>2&&x.startsWith('nin')));
+}
+
+/* ====== RESEÑAS COMPARTIDAS ======
+   Pega aquí la URL de tu Cloudflare Worker (la que termina en .workers.dev), sin barra final. */
+const API_URL='https://lernmind-resenas.danywex20014.workers.dev';
+const API_ON=/^https:\/\//.test(API_URL);
+const KEY='lernmind_resenas',MINE_KEY='lernmind_mias',MAX=40;
+const COL=[['#FFF3B0','#F59E0B'],['#FFD6E8','#F19CBF'],['#E4DBFF','#7C3AED'],['#CFF3E4','#10B981'],['#FFE3C7','#F97316'],['#D6E9FF','#3B82F6']];
+const TT={
+  ES:{loc:'es-CO',anon:'Anónimo',total:n=>n+(n===1?' reseña':' reseñas'),
+    empty:'Aún no hay reseñas. ¡Sé la primera en dejar una notita! 💜',
+    pickNone:'Todavía no has pintado a Lerni. Ve a Pintar, colorea tu dibujo y vuelve aquí 🎨',
+    pickHas:'Toca tu dibujo para adjuntarlo a tu reseña.',pickOn:'¡Dibujo adjunto! Toca otra vez para quitarlo.',
+    short:'Escribe al menos 5 letras en tu reseña.',
+    badMsg:'Tu reseña tiene palabras inapropiadas. Por favor reescríbela con respeto 💜',
+    badName:'Ese nombre no es apropiado. Elige otro, por favor 💜',
+    contact:'Por seguridad no se permiten enlaces, correos ni teléfonos.',
+    delTitle:'Eliminar reseña',delMsg:'Para eliminar una reseña necesito la contraseña. Así evitamos suplantaciones y que se borren reseñas ajenas 💜',delOk:'Verificar y eliminar',delNo:'No autorizado. Para evitar suplantaciones, solo se puede eliminar una reseña con la contraseña correcta.',
+    pinTitle:'Nombre verificado',pinMsg:'¡Hola! Para publicar como creadora o con este nombre necesito tu contraseña. Así evitamos suplantaciones 💜',pinLbl:'Contraseña',pinOkB:'Verificar y publicar',pinCancel:'Cancelar',
+    pinBad:'Contraseña incorrecta. Inténtalo de nuevo.',pinLock:'Demasiados intentos. Espera unos minutos e inténtalo otra vez.',pinEmpty:'Escribe la contraseña.',pinOff:'La verificación todavía no está activada en el servidor.',verified:'Cuenta verificada',
+    impersona:'No se permite presentarse como creador, administrador o parte del equipo de LernMind. Usa tu propio nombre 💜',
+    net:'No pudimos publicar tu reseña. Revisa tu conexión e inténtalo de nuevo.',wait:'Espera unos segundos antes de publicar otra reseña.',
+    ok:'¡Gracias! Tu reseña ya está en el tablero 💜',del:'Eliminar reseña',delq:'¿Eliminar esta reseña?',
+    alt:'Mi dibujo de Lerni',drawAlt:'Dibujo de Lerni',miniCap:'Mi Lerni 🎨',
+    rate:'Elige una puntuación de 1 a 5 calaveras.',star:n=>n+(n===1?' calavera':' calaveras'),score:n=>'Puntuación: '+n+' de 5',
+    delb:'Eliminar',hi:'¡Cuéntame qué te pareció! Aquí cuidamos las palabras, así que sé amable 💜',
+    win:t=>'¡Ojo! Puedes eliminar tu reseña solo durante 2 minutos. Te quedan '+t+' ⏳',
+    warn:t=>'⚠️ ¡Date prisa! Solo te quedan '+t+' para eliminar tu reseña. Después quedará fija.',
+    gone:'Ya pasaron los 2 minutos: tu reseña quedó fija en el tablero 📌',
+    deleted:'Listo, la reseña fue eliminada 💜',late:'Ya pasaron los 2 minutos, esta reseña ya no se puede eliminar.'},
+  EN:{loc:'en-US',anon:'Anonymous',total:n=>n+(n===1?' review':' reviews'),
+    empty:'No reviews yet. Be the first to leave a little note! 💜',
+    pickNone:"You haven't painted Lerni yet. Go to Paint, color your drawing and come back here 🎨",
+    pickHas:'Tap your drawing to attach it to your review.',pickOn:'Drawing attached! Tap again to remove it.',
+    short:'Write at least 5 letters in your review.',
+    badMsg:'Your review has inappropriate words. Please rewrite it respectfully 💜',
+    badName:'That name is not appropriate. Please pick another one 💜',
+    contact:'For safety, links, emails and phone numbers are not allowed.',
+    delTitle:'Delete review',delMsg:'I need the password to delete a review. This prevents impersonation and stops other people from deleting reviews that are not theirs 💜',delOk:'Verify and delete',delNo:'Not authorized. To prevent impersonation, a review can only be deleted with the correct password.',
+    pinTitle:'Verified name',pinMsg:'Hi! To post as the creator or with this name I need your password. This prevents impersonation 💜',pinLbl:'Password',pinOkB:'Verify and post',pinCancel:'Cancel',
+    pinBad:'Wrong password. Please try again.',pinLock:'Too many attempts. Wait a few minutes and try again.',pinEmpty:'Type the password.',pinOff:'Verification is not enabled on the server yet.',verified:'Verified account',
+    impersona:'You cannot present yourself as a creator, admin or member of the LernMind team. Please use your own name 💜',
+    net:'We could not publish your review. Check your connection and try again.',wait:'Please wait a few seconds before posting another review.',
+    ok:'Thank you! Your review is now on the board 💜',del:'Delete review',delq:'Delete this review?',
+    alt:'My Lerni drawing',drawAlt:'Lerni drawing',miniCap:'My Lerni 🎨',
+    rate:'Pick a rating from 1 to 5 skulls.',star:n=>n+(n===1?' skull':' skulls'),score:n=>'Rating: '+n+' out of 5',
+    delb:'Delete',hi:'Tell me what you thought! We watch our words here, so be kind 💜',
+    win:t=>'Heads up! You can delete your review only for 2 minutes. You have '+t+' left ⏳',
+    warn:t=>'⚠️ Hurry! Only '+t+' left to delete your review. After that it stays pinned.',
+    gone:'The 2 minutes are over: your review is now pinned to the board 📌',
+    deleted:"Done, the review was deleted 💜",late:'The 2 minutes are over, this review can no longer be deleted.'}
+};
+const T=()=>TT[currentLang];
+const $=i=>document.getElementById(i);
+let sel=false,thumb='';
+function clean(a){
+  if(!Array.isArray(a))return[];
+  return a.filter(r=>r&&typeof r.m==='string'&&typeof r.t==='number').map(r=>({
+    nd:r.nd?1:0,v:r.v?1:0,id:String(r.id||r.t),n:String(r.n||'').slice(0,20),t:r.t,s:Math.min(5,Math.max(0,r.s|0)),m:r.m.slice(0,180),c:Math.abs(r.c|0)%COL.length,
+    d:(typeof r.d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.d))?r.d:''}));
+}
+function load(){
+  try{return clean(JSON.parse(localStorage.getItem(KEY)||'[]')).slice(0,MAX)}catch(e){return[]}
+}
+let items=load();
+/* Caché local: solo para mostrar algo sin internet. La lista real vive en GitHub. */
+function save(){
+  let a=items.slice();
+  for(let k=0;k<5;k++){
+    try{localStorage.setItem(KEY,JSON.stringify(a));return}
+    catch(e){a=a.slice(0,Math.max(0,a.length-3))}
+  }
+}
+/* Reseñas de ESTE dispositivo: id -> clave secreta. Con esa clave se prueba que es tuya para eliminarla. */
+let mine={};
+try{const m=JSON.parse(localStorage.getItem(MINE_KEY)||'{}');if(m&&typeof m==='object'&&!Array.isArray(m))mine=m}catch(e){}
+function saveMine(){try{const o={};Object.keys(mine).slice(-200).forEach(k=>o[k]=mine[k]);localStorage.setItem(MINE_KEY,JSON.stringify(o))}catch(e){}}
+const isMine=r=>!!mine[r.id];
+const newKey=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};
+function api(method,body){
+  if(!API_ON)return Promise.reject(new Error('API_URL sin configurar'));
+  const o={method};
+  if(body){o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(body)}
+  return fetch(API_URL,o).then(async r=>{
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error(j.error||('HTTP '+r.status));e.code=j.error||'';throw e}
+    return j;
+  });
+}
+/* Reduce el dibujo (260 px) para que la lista pese poco */
+function shrink(u){
+  return new Promise(res=>{
+    if(!u)return res('');
+    const im=new Image();
+    im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=260;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,260,260);x.drawImage(im,0,0,260,260);res(c.toDataURL('image/jpeg',.7))};
+    im.onerror=()=>res('');im.src=u;
+  });
+}
+let syncing=false;
+function sync(){
+  if(!API_ON||syncing)return Promise.resolve();
+  syncing=true;
+  return api('GET').then(arr=>{
+    const srv=clean(arr);
+    /* Servidor vacio pero este dispositivo tiene reseñas guardadas: NO borrarlas, ofrecer conservarlas */
+    if(!srv.length&&items.length){offerKeep();return}
+    items=srv.sort((a,b)=>b.t-a.t).slice(0,MAX);
+    save();render();
+  }).catch(e=>console.warn('No se pudo sincronizar reseñas:',e))
+    .finally(()=>{syncing=false});
+}
+/* Conservar reseñas ya publicadas cuando el servidor nuevo aun esta vacio (se pasan con la contraseña) */
+let keepAsked=false;
+function offerKeep(){
+  if(keepAsked)return;keepAsked=true;
+  try{if(localStorage.getItem('lernmind_keep_skip'))return}catch(e){}
+  fetch(API_URL+'?status').then(r=>r.json()).then(j=>{
+    if(!j||j.init)return;
+    const en=T().loc==='en-US',ov=$('pinOv'),cancel=$('pinCancel');
+    openPin(pin=>api('POST',{import:true,items:items,pin}).then(()=>{syncing=false;return sync()}),'keep');
+    $('pinTitle').textContent=en?'Keep existing reviews':'Conservar reseñas existentes';
+    $('pinMsg').textContent=en?'I found reviews already published. Enter your password to keep them on the board. Nothing will be deleted 💜':'Encontré reseñas ya publicadas. Escribe tu contraseña para conservarlas en el tablero. No se borrará ninguna 💜';
+    $('pinOk').textContent=en?'Verify and keep':'Verificar y conservar';
+    cancel.onclick=()=>{ov.hidden=true;$('pinIn').value='';try{localStorage.setItem('lernmind_keep_skip','1')}catch(e){}};
+  }).catch(()=>{});
+}
+const patching=new Set();
+const WIN=120000;
+const left=r=>WIN-(Date.now()-r.t);
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+let notice='',noticeUntil=0,active=new Set();
+function tick(){
+  const L=T(),txt=Date.now()<noticeUntil?notice:L.hi;
+  const bb=$('rvBubble');if(bb&&bb.textContent!==txt)bb.textContent=txt;
+}
+setInterval(tick,1000);
+function drawRate(){
+  const L=T(),g=$('rvRate');g.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const b=mk('button','rate-skull'+(i<=tRated?' on':''));b.type='button';b.dataset.n=i;b.setAttribute('role','radio');
+    b.setAttribute('aria-checked',String(i===tRated));b.setAttribute('aria-label',L.star(i));b.title=L.star(i);
+    b.innerHTML='<span></span>';
+    b.onclick=()=>{window.rate(i);say('')};g.appendChild(b);
+  }
+}
+function render(){
+  const L=T(),list=$('rvList');
+  list.innerHTML='';
+  $('rvTotal').textContent=L.total(items.length);
+  if(!items.length){
+    const w=mk('div','skull-talk rv-empty');
+    w.appendChild(mk('span','talk-skull'));w.appendChild(mk('div','bubble',L.empty));
+    list.appendChild(w);return;
+  }
+  items.forEach(r=>{
+    const c=COL[r.c],n=mk('article','rv-note');
+    n.style.background=c[0];n.style.setProperty('--c',c[1]);
+    const top=mk('div','rv-top');top.appendChild(mk('span','rv-skull'));
+    const who=mk('div','rv-who');
+    const nm=mk('div','rv-name',r.n||L.anon);
+    if(r.v)nm.insertAdjacentHTML('beforeend','<svg class="rv-ver" viewBox="0 0 24 24" role="img" aria-label="'+L.verified+'"><title>'+L.verified+'</title><path fill="#7C3AED" d="M12 1.5l2.6 1.9 3.2-.1 1 3.1 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3.1 3.2.1z"/><path d="M7.8 12.3l3 3 5.6-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    who.appendChild(nm);
+    who.appendChild(mk('div','rv-date',new Date(r.t).toLocaleDateString(L.loc,{day:'numeric',month:'short',year:'numeric'})));
+    top.appendChild(who);n.appendChild(top);
+    if(r.s){const st=mk('div','rv-stars');st.setAttribute('role','img');st.setAttribute('aria-label',L.score(r.s));
+      for(let i=1;i<=5;i++)st.insertAdjacentHTML('beforeend','<span class="rv-sk'+(i<=r.s?' on':'')+'"></span>');
+      st.appendChild(mk('b','',r.s+'/5'));n.appendChild(st)}
+    const body=mk('div','rv-body');
+    body.appendChild(mk('p','rv-text',r.m));
+    if(r.d){const mi=mk('div','rv-mini'),im=mk('img','rv-draw');im.src=r.d;im.alt=L.drawAlt;mi.appendChild(im);mi.appendChild(mk('span','',L.miniCap));body.appendChild(mi)}
+    n.appendChild(body);
+    {
+      const f=mk('div','rv-foot'),del=mk('button','rv-delp');del.type='button';del.dataset.id=r.id;
+      del.innerHTML='<svg class="fi" viewBox="0 0 448 512" aria-hidden="true"><use href="#fa-trash-can"/></svg><span>'+L.delb+'</span>';
+      del.onclick=()=>openPin(pin=>api('DELETE',{id:r.id,pin}).then(()=>{
+        items=items.filter(x=>x.id!==r.id);delete mine[r.id];saveMine();save();
+        notice=L.deleted;noticeUntil=Date.now()+6000;render();
+      }),'del');
+      f.appendChild(del);n.appendChild(f);
+    }
+    list.appendChild(n);
+  });
+  tick();
+}
+function paintPick(){
+  const L=T(),tile=$('rvTile'),has=!tile.hidden;
+  tile.classList.toggle('on',sel);tile.setAttribute('aria-pressed',String(sel));
+  tile.setAttribute('aria-label',L.alt);$('rvThumb').alt=L.alt;
+  $('rvPickMsg').textContent=!has?L.pickNone:sel?L.pickOn:L.pickHas;
+  $('rvGoPaint').hidden=has;
+}
+function refreshPick(){
+  const P=window.LM_paint,has=!!(P&&P.hasDrawing());
+  const was=!$('rvTile').hidden;
+  if(has){thumb=P.thumb();$('rvThumb').src=thumb;if(!was)sel=true}else{thumb='';sel=false}
+  $('rvTile').hidden=!has;
+  paintPick();
+  if(has&&thumb){items.forEach(r=>{if(isMine(r)&&!r.d&&!r.nd&&!patching.has(r.id)){patching.add(r.id);shrink(thumb).then(d=>d&&api('PATCH',{id:r.id,k:mine[r.id],d}).then(()=>{r.d=d;save();render()})).catch(e=>console.warn(e)).finally(()=>patching.delete(r.id))}})}
+}
+function count(){$('rvCount').textContent=$('rvMsg').value.length+'/180'}
+function say(msg,ok){const e=$('rvErr');e.hidden=!msg;e.textContent=msg||'';e.classList.toggle('ok',!!ok)}
+$('rvTile').onclick=()=>{sel=!sel;paintPick()};
+$('rvMsg').addEventListener('input',count);
+function errMsg(e){
+  const L=T(),c=e&&e.code;
+  return c==='impersona'?L.impersona:c==='badMsg'?L.badMsg:c==='badName'?L.badName:c==='contact'?L.contact:c==='rate'?L.wait:(c?L.net+' ['+c+']':L.net);
+}
+function publish(p,pin){
+  const k=newKey(),btn=$('rvSend');btn.disabled=true;
+  return shrink(p.att).then(d=>api('POST',{n:p.name,s:p.s,m:p.msg,c:p.c,d,nd:d?0:p.nd,k,pin:pin||undefined}).then(res=>{
+    mine[res.id]=k;saveMine();
+    items.unshift({id:res.id,n:p.name,t:res.t,s:p.s,m:p.msg,c:p.c,d,nd:d?0:p.nd,v:res.v?1:0});
+    if(items.length>MAX)items.length=MAX;
+    save();render();
+    $('rvName').value='';$('rvMsg').value='';count();drawRate();refreshPick();
+    const L=T();say(L.ok,true);setTimeout(()=>{if($('rvErr').classList.contains('ok'))say('')},4500);
+  })).finally(()=>{btn.disabled=false});
+}
+/* Ventana de contraseña (mismo estilo de la página) */
+function openPin(submit,mode){
+  const L=T(),ov=$('pinOv'),inp=$('pinIn'),er=$('pinErr'),ok=$('pinOk'),cancel=$('pinCancel');
+  const del=mode==='del';
+  $('pinTitle').textContent=del?L.delTitle:L.pinTitle;$('pinMsg').textContent=del?L.delMsg:L.pinMsg;$('pinLbl').textContent=L.pinLbl;
+  ok.textContent=del?L.delOk:L.pinOkB;cancel.textContent=L.pinCancel;
+  inp.value='';er.hidden=true;ov.hidden=false;setTimeout(()=>inp.focus(),50);
+  const close=()=>{ov.hidden=true;inp.value=''};
+  const go=()=>{
+    const pin=inp.value.trim();
+    if(!pin){er.textContent=L.pinEmpty;er.hidden=false;return}
+    ok.disabled=true;er.hidden=true;
+    submit(pin).then(close).catch(e=>{
+      const c=e&&e.code;
+      er.textContent=c==='pin_bad'?(del?L.delNo:L.pinBad):c==='pin_locked'?L.pinLock:c==='pin_required'?L.pinOff:errMsg(e);
+      er.hidden=false;if(c==='pin_bad'){inp.select()}
+    }).finally(()=>{ok.disabled=false});
+  };
+  ok.onclick=go;cancel.onclick=close;
+  inp.onkeydown=e=>{if(e.key==='Enter')go();else if(e.key==='Escape')close()};
+  ov.onclick=e=>{if(e.target===ov)close()};
+}
+$('rvSend').onclick=()=>{
+  const L=T(),name=$('rvName').value.replace(/\s+/g,' ').trim(),msg=$('rvMsg').value.trim();
+  if(msg.length<5)return say(L.short);
+  if(!tRated)return say(L.rate);
+  if(modContact(name)||modContact(msg))return say(L.contact);
+  if(name&&modBadWords(name))return say(L.badName);
+  if(modBadWords(msg))return say(L.badMsg);
+  const owner=isOwnerName(name)||modImpersona(name,true)||modImpersona(msg,false);
+  const p={name,msg,s:tRated,att:(sel&&thumb)?thumb:'',nd:(thumb&&!sel)?1:0,c:Math.floor(Math.random()*COL.length)};
+  if(owner)return openPin(pin=>publish(p,pin));
+  publish(p,'').catch(e=>{console.warn(e);const c=e&&e.code;if(c==='pin_needed'||c==='pin_bad'||c==='pin_required'){say('');openPin(pin=>publish(p,pin));return}say(errMsg(e))});
+};
+function relang(){notice='';noticeUntil=0;drawRate();render();refreshPick();say('');count()}
+window.LM_rv={refresh:()=>{refreshPick();sync()},relang:relang,drawRate:drawRate};
+drawRate();render();refreshPick();sync();
+setInterval(()=>{if(!document.hidden&&$('resenas').classList.contains('active'))sync()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+})();
+
+/* ---------- Guía de Lerni: mascota grande ---------- */
+const TL={
+  ES:{next:'Siguiente 👉',start:'¡Sí, vamos! 👉',skip:'Omitir intro',close:'Cerrar',finish:'Finalizar',
+      tip:'Dar clic si necesitas ver el recorrido de nuevo',
+      hi:'¡Gracias por tu calificación! 💜 Me alegra que LernMind te haya servido. ¡Sigue cuidando tu bienestar digital!',
+      lo:'¡Gracias por tu sinceridad! 💜 Seguiré mejorando para ayudarte mejor.'},
+  EN:{next:'Next 👉',start:"Yes, let's go! 👉",skip:'Skip intro',close:'Close',finish:'Finish',
+      tip:'Click if you need to see the tour again',
+      hi:'Thanks for your rating! 💜 I am glad LernMind was useful. Keep taking care of your digital wellbeing!',
+      lo:'Thanks for your honesty! 💜 I will keep improving to help you better.'}
+};
+const TM={
+  ES:[
+    "¡Hola! 👋 Soy Lerni, la mascota de LernMind 💜",
+    "Este es el menú: desde aquí entras a los 5 módulos, a tu plan de hábitos, a las reseñas y a los créditos.",
+    "Con este botón cambias toda la página entre español e inglés 🌎.",
+    "Esta es la pantalla de inicio: te da la bienvenida y resume de qué trata LernMind.",
+    "Aquí están los 5 módulos de aprendizaje. Puedes entrar a cualquiera con un clic.",
+    "Módulo 1: desliza la calavera y te muestro qué tan cansada queda tu vista según las horas de pantalla 👀.",
+    "Módulo 2: el temporizador Pomodoro. Elige 5, 15, 25, 45 o 60 minutos, o escribe los tuyos ⏱️.",
+    "Módulo 3: toca las tarjetas para voltearlas y descubrir posturas y estiramientos. Luego te pregunto si los intentarás 💪.",
+    "Módulo 4: un quiz para detectar phishing. ¿Te animas a responderlo? 🛡️",
+    "Módulo 5: marca lo que te pasa y la barra te muestra tu nivel de sobrecarga digital 💜.",
+    "Al final de cada módulo me encuentras con «Tu consejo para hoy». Con «Sumar a mi plan» lo guardas.",
+    "En «Mi plan» eliges tus hábitos y descargas o imprimes tu plan personal 📝.",
+    "Módulo 6: pinta a Lerni como quieras con el pincel y luego guarda o imprime tu dibujo 🎨.",
+    "Módulo 7: aquí dejas tu reseña en una notita con calavera. ¡Puedes adjuntar el dibujo que pintaste! Eso sí, sin groserías 💜.",
+    ["Y aquí están los créditos del proyecto. ¡Ya conoces todo LernMind! 🎉",
+     "¡Muchas gracias por recorrer LernMind conmigo! 💜 ¿Quieres calificar tu experiencia de 1 a 5 calaveras?"]
+  ],
+  EN:[
+    "Hi there! 👋 I'm Lerni, the LernMind mascot 💜",
+    "This is the menu: from here you reach the 5 modules, your habit plan, the reviews and the credits.",
+    "With this button you switch the whole page between Spanish and English 🌎.",
+    "This is the home screen: it welcomes you and sums up what LernMind is about.",
+    "Here are the 5 learning modules. You can enter any of them with one click.",
+    "Module 1: slide the skull and I'll show you how tired your eyes get depending on screen hours 👀.",
+    "Module 2: the Pomodoro timer. Pick 5, 15, 25, 45 or 60 minutes, or type your own ⏱️.",
+    "Module 3: tap the cards to flip them and discover postures and stretches. Then I'll ask if you'll try them 💪.",
+    "Module 4: a quiz to spot phishing. Want to give it a try? 🛡️",
+    "Module 5: check what happens to you and the bar shows your digital overload level 💜.",
+    "At the end of each module you'll find me with “Your tip for today”. Tap “Add to my plan” to save it.",
+    "In “My plan” you pick your habits and download or print your personal plan 📝.",
+    "Module 6: paint Lerni any way you like with the brush, then save or print your drawing 🎨.",
+    "Module 7: here you leave your review on a little skull note. You can attach the drawing you painted! No bad words though 💜.",
+    ["And here are the project credits. Now you know all of LernMind! 🎉",
+     "Thank you so much for exploring LernMind with me! 💜 Would you like to rate your experience from 1 to 5 skulls?"]
+  ]
+};
+const TS=[
+  {tab:'inicio',sel:null},
+  {tab:'inicio',sel:'nav'},
+  {tab:'inicio',sel:'.lang-btn'},
+  {tab:'inicio',sel:'#inicio .hero-card'},
+  {tab:'inicio',sel:'#inicio .grid-3'},
+  {tab:'bienestar',sel:'#bienestar .interactive-box'},
+  {tab:'tiempo',sel:'#tiempo .grid-2 > .card:nth-child(2)'},
+  {tab:'habitos',sel:'#habitos .grid-3'},
+  {tab:'ciberseguridad',sel:'#ciberseguridad .grid-2 > .card:nth-child(2)'},
+  {tab:'mental',sel:'#mental > .card'},
+  {tab:'mental',sel:'#mental .tip-day'},
+  {tab:'plan',sel:'#plan .grid-2'},
+  {tab:'pintar',sel:'#pintar .grid-2'},
+  {tab:'resenas',sel:'#resenas .grid-2'},
+  {tab:'creditos',sel:'#ratingCard',rate:true}
+];
+let tourOn=false,tStep=0,tBusy=false,spotEl=null,tToken=0;
+const $id=i=>document.getElementById(i);
+const TLx=()=>TL[currentLang];
+
+function typeText(txt,token,cb){
+  const el=$id('tgText'),ch=Array.from(txt);let i=0;el.textContent='';
+  const iv=setInterval(()=>{
+    if(token!==tToken||!tourOn){clearInterval(iv);return}
+    el.textContent=ch.slice(0,++i).join('');
+    if(i>=ch.length){clearInterval(iv);if(cb)cb()}
+  },20);
+}
+function rateRow(){
+  const r=document.createElement('div');r.className='rate-row';
+  for(let n=1;n<=5;n++){const b=document.createElement('button');b.className='rate-skull';b.dataset.n=n;b.setAttribute('aria-label',n+'/5');b.innerHTML='<span></span>';b.onclick=()=>rate(n);r.appendChild(b)}
+  return r;
+}
+function sayList(list,token,withRate){
+  tBusy=true;tourLabels();
+  let i=0;
+  (function nxt(){
+    if(token!==tToken||!tourOn)return;
+    const isLast=i===list.length-1;
+    typeText(list[i],token,()=>{
+      if(isLast){
+        if(withRate){const r=$id('tgRate');r.innerHTML='';r.appendChild(rateRow());paintRating()}
+        tBusy=false;tourLabels();return;
+      }
+      i++;setTimeout(nxt,1300);
+    });
+  })();
+}
+function tourLabels(){
+  const L=TLx(),last=TS[tStep]&&TS[tStep].rate;
+  $id('waSkip').textContent=last?L.close:L.skip;
+  $id('waNext').textContent=last?L.finish:(tStep===0?L.start:L.next);
+  $id('waNext').disabled=tBusy;
+  document.querySelector('.tg-mascot').classList.toggle('talking',tBusy&&tourOn);
+  $id('launchTxt').textContent=L.tip;
+  $id('tour-launch').setAttribute('aria-label',L.tip);
+}
+function setSide(side){
+  const d=$id('tour-dock');
+  if(d.classList.contains('side-'+side))return;
+  d.classList.remove('side-l','side-r');void d.offsetWidth;d.classList.add('side-'+side);
+}
+function syncSpot(){
+  const s=$id('tour-spot');
+  if(spotEl){
+    const r=spotEl.getBoundingClientRect(),p=10;
+    s.style.left=(r.left-p)+'px';s.style.top=(r.top-p)+'px';s.style.width=(r.width+2*p)+'px';s.style.height=(r.height+2*p)+'px';
+  }else{s.style.left='50%';s.style.top='42%';s.style.width='0px';s.style.height='0px'}
+}
+function spotLoop(){if(!tourOn)return;syncSpot();requestAnimationFrame(spotLoop)}
+function centerTarget(el){
+  if(el.closest('header')){window.scrollTo({top:0,behavior:'smooth'});return}
+  const dockH=$id('tour-dock').offsetHeight,areaTop=88,areaBottom=innerHeight-dockH-18,areaH=areaBottom-areaTop;
+  const abs=el.getBoundingClientRect().top+window.scrollY,h=el.offsetHeight;
+  const elTop=h+20>=areaH?areaTop+10:areaTop+(areaH-h)/2;
+  window.scrollTo({top:Math.max(0,abs-elTop),behavior:'smooth'});
+}
+function goStep(i){
+  tStep=i;const st=TS[i],token=++tToken;
+  spotEl=null;tBusy=true;tourLabels();
+  $id('tgRate').innerHTML='';$id('tgText').textContent='';
+  switchTab(st.tab);
+  setTimeout(()=>{
+    if(token!==tToken||!tourOn)return;
+    const el=st.sel?document.querySelector(st.sel):null;
+    spotEl=el;if(el)centerTarget(el);
+    if(el){const r=el.getBoundingClientRect(),c=r.left+r.width/2;
+      setSide(r.width>innerWidth*.6?(i%2?'r':'l'):(c<innerWidth/2?'r':'l'))}
+    else setSide('l');
+    const m=TM[currentLang][i];
+    sayList(Array.isArray(m)?m:[m],token,!!st.rate);
+  },420);
+}
+function tourStart(){
+  tourOn=true;tToken++;
+  $id('tgText').textContent='';$id('tgRate').innerHTML='';
+  $id('tour-launch').hidden=true;$id('tour-dock').hidden=false;
+  document.body.classList.add('tour-on');
+  setSide('l');
+  document.body.style.paddingBottom=($id('tour-dock').offsetHeight+40)+'px';
+  spotLoop();goStep(0);
+}
+function tourNext(){
+  if(tBusy)return;
+  if(TS[tStep].rate){tourClose();return}
+  goStep(tStep+1);
+}
+function tourClose(){
+  tourOn=false;tToken++;spotEl=null;tBusy=false;
+  document.body.classList.remove('tour-on');document.body.style.paddingBottom='';
+  const d=$id('tour-dock');d.hidden=true;d.classList.remove('side-l','side-r');
+  $id('tour-launch').hidden=false;tourLabels();
+}
+function paintRating(){
+  if(window.LM_rv)window.LM_rv.drawRate();
+  document.querySelectorAll('.rate-skull').forEach(b=>b.classList.toggle('on',Number(b.dataset.n)<=tRated));
+  const m=$id('rateMsg');if(m)m.textContent=tRated?(tRated>=4?TLx().hi:TLx().lo):'';
+}
+function rate(n){
+  const prev=tRated;tRated=n;
+  try{localStorage.setItem('lernmind_calificacion',String(n))}catch(e){}
+  paintRating();
+  if(n===5&&prev!==5)celebrar('rate');
+  if(tourOn)typeText(n>=4?TLx().hi:TLx().lo,tToken);
+}
+document.querySelectorAll('#ratingCard .rate-skull').forEach(b=>b.onclick=()=>rate(Number(b.dataset.n)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tourOn)tourClose()});
+window.addEventListener('resize',()=>{if(tourOn)document.body.style.paddingBottom=($id('tour-dock').offsetHeight+40)+'px'});
+tourLabels();
+$id('tour-launch').hidden=false;
+if(!/notour/.test(location.search))setTimeout(tourStart,900);
+</script>
+</body>
+</html>
