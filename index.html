@@ -3012,7 +3012,11 @@ function modContact(text){
   return /https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|co|io|me|xyz|ly|edu|info|ru)\b|@[a-z0-9_.]{3,}|\+?\d[\d\s().-]{7,}\d/i.test(text);
 }
 
-const KEY='lernmind_resenas',MAX=40;
+/* ====== RESEÑAS COMPARTIDAS ======
+   Pega aquí la URL de tu Cloudflare Worker (la que termina en .workers.dev), sin barra final. */
+const API_URL='https://lernmind-resenas.danywex20014.workers.dev';
+const API_ON=/^https:\/\//.test(API_URL);
+const KEY='lernmind_resenas',MINE_KEY='lernmind_mias',MAX=40;
 const COL=[['#FFF3B0','#F59E0B'],['#FFD6E8','#F19CBF'],['#E4DBFF','#7C3AED'],['#CFF3E4','#10B981'],['#FFE3C7','#F97316'],['#D6E9FF','#3B82F6']];
 const TT={
   ES:{loc:'es-CO',anon:'Anónimo',total:n=>n+(n===1?' reseña':' reseñas'),
@@ -3023,6 +3027,7 @@ const TT={
     badMsg:'Tu reseña tiene palabras inapropiadas. Por favor reescríbela con respeto 💜',
     badName:'Ese nombre no es apropiado. Elige otro, por favor 💜',
     contact:'Por seguridad no se permiten enlaces, correos ni teléfonos.',
+    net:'No pudimos publicar tu reseña. Revisa tu conexión e inténtalo de nuevo.',wait:'Espera unos segundos antes de publicar otra reseña.',
     ok:'¡Gracias! Tu reseña ya está en el tablero 💜',del:'Eliminar reseña',delq:'¿Eliminar esta reseña?',
     alt:'Mi dibujo de Lerni',drawAlt:'Dibujo de Lerni',miniCap:'Mi Lerni 🎨',
     rate:'Elige una puntuación de 1 a 5 calaveras.',star:n=>n+(n===1?' calavera':' calaveras'),score:n=>'Puntuación: '+n+' de 5',
@@ -3039,6 +3044,7 @@ const TT={
     badMsg:'Your review has inappropriate words. Please rewrite it respectfully 💜',
     badName:'That name is not appropriate. Please pick another one 💜',
     contact:'For safety, links, emails and phone numbers are not allowed.',
+    net:'We could not publish your review. Check your connection and try again.',wait:'Please wait a few seconds before posting another review.',
     ok:'Thank you! Your review is now on the board 💜',del:'Delete review',delq:'Delete this review?',
     alt:'My Lerni drawing',drawAlt:'Lerni drawing',miniCap:'My Lerni 🎨',
     rate:'Pick a rating from 1 to 5 skulls.',star:n=>n+(n===1?' skull':' skulls'),score:n=>'Rating: '+n+' out of 5',
@@ -3051,16 +3057,17 @@ const TT={
 const T=()=>TT[currentLang];
 const $=i=>document.getElementById(i);
 let sel=false,thumb='';
+function clean(a){
+  if(!Array.isArray(a))return[];
+  return a.filter(r=>r&&typeof r.m==='string'&&typeof r.t==='number').map(r=>({
+    nd:r.nd?1:0,id:String(r.id||r.t),n:String(r.n||'').slice(0,20),t:r.t,s:Math.min(5,Math.max(0,r.s|0)),m:r.m.slice(0,180),c:Math.abs(r.c|0)%COL.length,
+    d:(typeof r.d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.d))?r.d:''}));
+}
 function load(){
-  try{
-    const a=JSON.parse(localStorage.getItem(KEY)||'[]');
-    if(!Array.isArray(a))return[];
-    return a.filter(r=>r&&typeof r.m==='string'&&typeof r.t==='number').slice(0,MAX).map(r=>({
-      nd:r.nd?1:0,id:String(r.id||r.t),n:String(r.n||'').slice(0,20),t:r.t,s:Math.min(5,Math.max(0,r.s|0)),m:r.m.slice(0,180),c:Math.abs(r.c|0)%COL.length,
-      d:(typeof r.d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.d))?r.d:''}));
-  }catch(e){return[]}
+  try{return clean(JSON.parse(localStorage.getItem(KEY)||'[]')).slice(0,MAX)}catch(e){return[]}
 }
 let items=load();
+/* Caché local: solo para mostrar algo sin internet. La lista real vive en GitHub. */
 function save(){
   let a=items.slice();
   for(let k=0;k<5;k++){
@@ -3068,6 +3075,42 @@ function save(){
     catch(e){a=a.slice(0,Math.max(0,a.length-3))}
   }
 }
+/* Reseñas de ESTE dispositivo: id -> clave secreta. Con esa clave se prueba que es tuya para eliminarla. */
+let mine={};
+try{const m=JSON.parse(localStorage.getItem(MINE_KEY)||'{}');if(m&&typeof m==='object'&&!Array.isArray(m))mine=m}catch(e){}
+function saveMine(){try{const o={};Object.keys(mine).slice(-200).forEach(k=>o[k]=mine[k]);localStorage.setItem(MINE_KEY,JSON.stringify(o))}catch(e){}}
+const isMine=r=>!!mine[r.id];
+const newKey=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,b=>b.toString(16).padStart(2,'0')).join('')};
+function api(method,body){
+  if(!API_ON)return Promise.reject(new Error('API_URL sin configurar'));
+  const o={method};
+  if(body){o.headers={'Content-Type':'application/json'};o.body=JSON.stringify(body)}
+  return fetch(API_URL,o).then(async r=>{
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error(j.error||('HTTP '+r.status));e.code=j.error||'';throw e}
+    return j;
+  });
+}
+/* Reduce el dibujo (260 px) para que la lista pese poco */
+function shrink(u){
+  return new Promise(res=>{
+    if(!u)return res('');
+    const im=new Image();
+    im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=260;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,260,260);x.drawImage(im,0,0,260,260);res(c.toDataURL('image/jpeg',.7))};
+    im.onerror=()=>res('');im.src=u;
+  });
+}
+let syncing=false;
+function sync(){
+  if(!API_ON||syncing)return Promise.resolve();
+  syncing=true;
+  return api('GET').then(arr=>{
+    items=clean(arr).sort((a,b)=>b.t-a.t).slice(0,MAX);
+    save();render();
+  }).catch(e=>console.warn('No se pudo sincronizar reseñas:',e))
+    .finally(()=>{syncing=false});
+}
+const patching=new Set();
 const WIN=120000;
 const left=r=>WIN-(Date.now()-r.t);
 const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
@@ -3081,8 +3124,8 @@ function tick(){
     b.querySelector('span').textContent=L.delb+' · '+fmt(left(r));
     b.classList.toggle('low',left(r)<=30000);
   });
-  items.forEach(r=>{if(left(r)>0&&(mn===null||left(r)<mn))mn=left(r)});
-  const was=active;active=new Set(items.filter(r=>left(r)>0).map(r=>r.id));
+  items.forEach(r=>{if(isMine(r)&&left(r)>0&&(mn===null||left(r)<mn))mn=left(r)});
+  const was=active;active=new Set(items.filter(r=>isMine(r)&&left(r)>0).map(r=>r.id));
   const ended=[...was].some(id=>!active.has(id)&&items.some(x=>x.id===id));
   if(ended){notice=L.gone;noticeUntil=now+7000}
   let txt=L.hi;
@@ -3125,12 +3168,12 @@ function render(){
     body.appendChild(mk('p','rv-text',r.m));
     if(r.d){const mi=mk('div','rv-mini'),im=mk('img','rv-draw');im.src=r.d;im.alt=L.drawAlt;mi.appendChild(im);mi.appendChild(mk('span','',L.miniCap));body.appendChild(mi)}
     n.appendChild(body);
-    if(left(r)>0){
+    if(isMine(r)&&left(r)>0){
       const f=mk('div','rv-foot'),del=mk('button','rv-delp');del.type='button';del.dataset.id=r.id;
       del.innerHTML='<svg class="fi" viewBox="0 0 448 512" aria-hidden="true"><use href="#fa-trash-can"/></svg><span></span>';
       del.onclick=()=>{
         if(left(r)<=0){say(L.late);render();return}
-        if(confirm(L.delq)){items=items.filter(x=>x.id!==r.id);save();notice=L.deleted;noticeUntil=Date.now()+6000;render()}};
+        if(confirm(L.delq)){api('DELETE',{id:r.id,k:mine[r.id]}).catch(e=>console.warn(e));items=items.filter(x=>x.id!==r.id);delete mine[r.id];saveMine();save();notice=L.deleted;noticeUntil=Date.now()+6000;render()}};
       f.appendChild(del);n.appendChild(f);
     }
     list.appendChild(n);
@@ -3150,7 +3193,7 @@ function refreshPick(){
   if(has){thumb=P.thumb();$('rvThumb').src=thumb;if(!was)sel=true}else{thumb='';sel=false}
   $('rvTile').hidden=!has;
   paintPick();
-  if(has&&thumb){let ch=false;items.forEach(r=>{if(!r.d&&!r.nd){r.d=thumb;ch=true}});if(ch){save();render()}}
+  if(has&&thumb){items.forEach(r=>{if(isMine(r)&&!r.d&&!r.nd&&!patching.has(r.id)){patching.add(r.id);shrink(thumb).then(d=>d&&api('PATCH',{id:r.id,k:mine[r.id],d}).then(()=>{r.d=d;save();render()})).catch(e=>console.warn(e)).finally(()=>patching.delete(r.id))}})}
 }
 function count(){$('rvCount').textContent=$('rvMsg').value.length+'/180'}
 function say(msg,ok){const e=$('rvErr');e.hidden=!msg;e.textContent=msg||'';e.classList.toggle('ok',!!ok)}
@@ -3163,16 +3206,24 @@ $('rvSend').onclick=()=>{
   if(modContact(name)||modContact(msg))return say(L.contact);
   if(name&&modBadWords(name))return say(L.badName);
   if(modBadWords(msg))return say(L.badMsg);
-  items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:name,t:Date.now(),s:tRated,m:msg,
-    c:Math.floor(Math.random()*COL.length),d:(sel&&thumb)?thumb:'',nd:(thumb&&!sel)?1:0});
-  if(items.length>MAX)items.length=MAX;
-  save();render();
-  $('rvName').value='';$('rvMsg').value='';count();drawRate();refreshPick();
-  say(L.ok,true);setTimeout(()=>{if($('rvErr').classList.contains('ok'))say('')},4500);
+  const btn=$('rvSend'),k=newKey(),att=(sel&&thumb)?thumb:'',nd=(thumb&&!sel)?1:0,c=Math.floor(Math.random()*COL.length),s=tRated;
+  btn.disabled=true;
+  shrink(att).then(d=>api('POST',{n:name,s,m:msg,c,d,nd:d?0:nd,k}).then(res=>{
+    mine[res.id]=k;saveMine();
+    items.unshift({id:res.id,n:name,t:res.t,s,m:msg,c,d,nd:d?0:nd});if(items.length>MAX)items.length=MAX;
+    save();render();
+    $('rvName').value='';$('rvMsg').value='';count();drawRate();refreshPick();
+    say(L.ok,true);setTimeout(()=>{if($('rvErr').classList.contains('ok'))say('')},4500);
+  })).catch(e=>{
+    console.warn(e);
+    say(e.code==='badMsg'?L.badMsg:e.code==='badName'?L.badName:e.code==='contact'?L.contact:e.code==='rate'?L.wait:L.net);
+  }).finally(()=>{btn.disabled=false});
 };
 function relang(){notice='';noticeUntil=0;drawRate();render();refreshPick();say('');count()}
-window.LM_rv={refresh:refreshPick,relang:relang,drawRate:drawRate};
-drawRate();render();refreshPick();
+window.LM_rv={refresh:()=>{refreshPick();sync()},relang:relang,drawRate:drawRate};
+drawRate();render();refreshPick();sync();
+setInterval(()=>{if(!document.hidden&&$('resenas').classList.contains('active'))sync()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 })();
 
 /* ---------- Guía de Lerni: mascota grande ---------- */
