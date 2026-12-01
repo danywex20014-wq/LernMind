@@ -3063,7 +3063,7 @@ function modImpersona(text,isName){
 
 function isOwnerName(text){
   const t=modToks(text);
-  return t.includes(modN('daniela'))&&(t.includes(modN('nino'))||t.includes(modN('niño'))||t.includes(modN('sierra')));
+  return t.includes(modN('daniela'))&&(t.includes(modN('nino'))||t.includes(modN('niño'))||t.includes(modN('sierra'))||t.includes('n')||t.includes('s')||t.some(x=>x.length>2&&x.startsWith('nin')));
 }
 
 /* ====== RESEÑAS COMPARTIDAS ======
