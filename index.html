@@ -8,7 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Base y tipografía */
+/* ============================================================
+   Base y tipografía
+   ============================================================ */
 :root {
   --primary: #7C3AED;
   --primary-hover: #6D28D9;
@@ -49,8 +51,10 @@ h2 {
 body.tour-on #tour-spot {
   display: block;
 }
- 
-/* Animaciones */
+
+/* ============================================================
+   Animaciones
+   ============================================================ */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -98,8 +102,10 @@ body.tour-on #tour-spot {
     transform: translateY(-7px) rotate(-4deg);
   }
 }
- 
-/* Encabezado y navegación */
+
+/* ============================================================
+   Encabezado y navegación
+   ============================================================ */
 header {
   position: fixed;
   top: 0;
@@ -201,8 +207,10 @@ nav {
     font-size: 1.2rem;
   }
 }
- 
-/* Estructura de página */
+
+/* ============================================================
+   Estructura de página
+   ============================================================ */
 main {
   max-width: 1100px;
   margin: 0 auto;
@@ -290,8 +298,10 @@ footer {
 .arrow-btn.home:hover .fi {
   transform: translateX(-5px);
 }
- 
-/* Hero y tarjetas */
+
+/* ============================================================
+   Hero y tarjetas
+   ============================================================ */
 .hero-card {
   position: relative;
   overflow: hidden;
@@ -418,8 +428,10 @@ footer {
   margin-right: 4px;
   margin-top: -3px;
 }
- 
-/* Controles (botones, chips, barras, quiz) */
+
+/* ============================================================
+   Controles (botones, chips, barras, quiz)
+   ============================================================ */
 input[type=range] {
   width: 100%;
   accent-color: var(--primary);
@@ -558,8 +570,10 @@ input[type=range] {
   background: var(--primary);
   color: #fff;
 }
- 
-/* Mascota Lerni y burbujas */
+
+/* ============================================================
+   Mascota Lerni y burbujas
+   ============================================================ */
 .skull-talk {
   display: flex;
   align-items: center;
@@ -721,8 +735,10 @@ input[type=range] {
     justify-content: center;
   }
 }
- 
-/* Módulo 1: simulador de fatiga */
+
+/* ============================================================
+   Módulo 1: simulador de fatiga
+   ============================================================ */
 .skull-slider {
   position: relative;
   height: 52px;
@@ -770,8 +786,10 @@ input[type=range] {
   cursor: grab;
   margin: 0;
 }
- 
-/* Módulo 2: Pomodoro */
+
+/* ============================================================
+   Módulo 2: Pomodoro
+   ============================================================ */
 .btn-group {
   display: flex;
   gap: 10px;
@@ -807,8 +825,10 @@ input[type=range] {
 .pomo-wrap.done .pomo-skull {
   animation: pop .5s 2;
 }
- 
-/* Módulo 3: tarjetas de hábitos */
+
+/* ============================================================
+   Módulo 3: tarjetas de hábitos
+   ============================================================ */
 .flip-card {
   height: 270px;
   perspective: 1000px;
@@ -924,8 +944,10 @@ input[type=range] {
 .flip-card:focus-visible {
   border-radius: var(--radius);
 }
- 
-/* Módulo 5: bienestar mental */
+
+/* ============================================================
+   Módulo 5: bienestar mental
+   ============================================================ */
 .tips-wrap {
   margin-top: 18px;
   text-align: center;
@@ -937,8 +959,10 @@ input[type=range] {
   border-radius: 16px;
   padding: 18px;
 }
- 
-/* Mi plan */
+
+/* ============================================================
+   Mi plan
+   ============================================================ */
 .plan-group {
   margin-bottom: 18px;
 }
@@ -969,8 +993,10 @@ input[type=range] {
   opacity: .45;
   cursor: not-allowed;
 }
- 
-/* Pintar a Lerni */
+
+/* ============================================================
+   Pintar a Lerni
+   ============================================================ */
 .paint-grid {
   grid-template-columns: minmax(0,1.3fr) minmax(280px,1fr);
 }
@@ -1038,8 +1064,10 @@ input[type=range] {
 #paint-sheet {
   display: none;
 }
- 
-/* Créditos y calificación */
+
+/* ============================================================
+   Créditos y calificación
+   ============================================================ */
 .art-row {
   display: flex;
   gap: 16px;
@@ -1057,20 +1085,6 @@ input[type=range] {
   align-items: center;
   justify-content: center;
 }
- 
-:root {
-  --k-pincel: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV83IiBkYXRhLW5hbWU9IkNhcGEgNyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZjE5Y2JmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSI0OTYuOTkiIGN5PSI2NDguMTIiIHJ4PSI3OC41NCIgcnk9IjM3LjE4Ii8+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNjc2LjAxLDkwNy43MWwtMTAuODQtNzMuODYtMTEuNTctNTQuMjVjLS4yMy0yLjA4LS41Mi00LjE3LS45LTYuMjUtLjc0LTQuMS0xLjc0LTguMS0yLjk5LTExLjk3bC0uMTEtLjU0Yy0uMzgtMS43OS0xLjAxLTMuNDMtMS44NC00LjkxLTE2LjI4LTQxLjQ2LTYxLjE5LTY2LjkyLTEwOC4xLTU4LjQ5LTUuMTYuOTMtMTAuMTYsMi4yNC0xNC45NywzLjg5LTUyLjkyLDEuMjMtOTUuNDMsNDMuMTUtOTUuNDMsOTQuNjgsMCwyOS4wOSwxMy41NSw1NS4xMiwzNC44Nyw3Mi40OSwxLjI1LDEuNjMsMi44MiwzLjA5LDQuNzIsNC4yN2w2My40MSwzOS4zOCw2NS44MSwzNS4yM2MxMS41NCw2LjE4LDI1LjU2LTEuOTEsMjUuOTgtMTVsLjQ3LTE0LjU2LDI4LjU1LDkuMjZjMTIuNDYsNC4wNCwyNC44Mi02LjQxLDIyLjkyLTE5LjM2WiIvPgogIDxnPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDQ0LjM0LDM0OC41Yy0yLjUzLjE4LTUuMTQsMS03LjM2LDIuMS0xMS4xOSw1LjY0LTE3LjAxLDIwLjc4LTEzLjksMzMuMTYuOTYsMy41NCwyLjk3LDcuMDUsNS44NCw5LjIxLDUuMDIsMy42NiwxMi43MiwzLjYyLDE3LjcyLS4xNmwuMDQtLjAzYzExLjIzLTguOTMsMTcuMTctMjguNDYsNi43MS00MC4wNi0yLjQ0LTIuNzEtNS40Mi00LjU0LTkuMDQtNC4yMloiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUzMC44MiwzNDkuOTNjLTIuOS43Ni01Ljc0LDIuMDgtNy43NCw0LjM4LTIuNzcsMy4zOC0zLjgzLDguOTctNC4wMiwxMy4yMy0uMTksNS42MywyLjIxLDEwLjgsMy45NiwxNi4wMywyLjA5LDYuOCw3LjMzLDEyLjI5LDE0LjM5LDEzLjQ5LDQuMjMuODMsOC40My0uMDksMTEuNzktMi45OCwyLjI4LTEuODUsNC4xNS00LjMxLDUuMDMtNy4wNmwuMDItLjA1YzMuMDYtMTAuNjUuNTMtMjIuNzUtNi45OC0zMC43OC00LjIzLTQuNTQtMTAuMjQtOC4wNi0xNi40NS02LjI2WiIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDg5LjgsODIuMThjLTY1LjM2LDAtMTE4LjM0LDExNC40LTExOC4zNCwyNTUuNTNzNTIuOTgsMjU1LjUzLDExOC4zNCwyNTUuNTMsMTE4LjM0LTExNC40LDExOC4zNC0yNTUuNTMtNTIuOTgtMjU1LjUzLTExOC4zNC0yNTUuNTNaTTUzMy45Miw0MjAuOTJjLTEuOTEuODctMy44LDIuMDQtNS4wMSwzLjctMy42Nyw1LjA2LTEuMDEsMTMuNDMtNy42NiwxNS41OC0yLjg2LDEuMDctNi4xNC44Mi05LjE2LjczLTEuODItLjEyLTMuMjUtLjEyLTQuMzgtLjgyLS44NS0uNTYtMS4xLTEuNTgtMS4xOS0zLjE3LS4xLTIuMzMtLjEzLTUuNzQtLjE5LTguMjQsMC0yLjk3LS4xMy02Ljg2LTIuNTYtOC42NC00Ljg3LTMuNzUtNy4wNiw0LjE0LTcuODIsOC42OS0uNDYsMi41OC0uNTgsNS40NS0uNjcsNy44Ni4wMywzLjI4LTMuMiw0LjAxLTYuMDIsNC4wMi0yLjI2LS4wMS0zLjIzLS44LTMuNDYtMy40Ny0uNTQtNC40Mi0uODMtMTAuMTktMS41NC0xNC40OC0uNjctMy4yMy01LjAyLTIuNjItNy4yNC0xLjM4LTMuMjksMS44OS0zLjE0LDYuOTMtMy4zLDEwLjM0LS4wOCwyLjYuMjEsNS4xLTEuNCw3LjA1LTEuMTcsMS4zNS0zLjEyLDEuNzUtNC44NSwxLjkyLTMuNzkuMzMtNy43My4zLTEwLjY5LTEuNzJsLS4wNC0uMDNjLTYuMjItNC41My0yLjAzLTEyLjY4LTQuODYtMTUuNDYtMS4wNi0xLjAyLTIuNDgtMS40NC00LjAxLTIuMS0zLjgzLTEuNTYtOS40Mi0zLjgyLTEzLjE1LTUuMzQtMy43MS0xLjQyLTYuNzYtMi45NC05LjkyLTUuMjktMTYuMzEtMTEuNi0yNS4xMi0zMC42MS0yNS01MC40My4wMi0zOC40NiwzMi43NC02OS42Nyw2OS4yMS03NS4zNiwzNy4wOC03LjU3LDc5LjI2LDYuMzgsOTguNzMsMzkuNTQsOS40MywxNS4zNCwxMy4xNCwzNS4wOSw4LjQxLDUyLjQzLTUuNDIsMjEuMy0yMS40NiwzNy4wNS00Mi4yMiw0NC4wOFoiLz4KICA8L2c+Cjwvc3ZnPg==");
-  --k-feliz: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8xIiBkYXRhLW5hbWU9IkNhcGEgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZjE5Y2JmOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNlZmI0Y2Y7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTM2Ni4yNCw4MjguNDZjLTI1Ljc5LTE4Ljc3LTguNDMtNTIuNTctMjAuMTYtNjQuMTEtNC40MS00LjIyLTEwLjMtNS45OS0xNi42My04LjcxLTE1Ljg5LTYuNDUtMzkuMDQtMTUuODYtNTQuNTMtMjIuMTUtMTUuMzgtNS44OS0yOC4wMS0xMi4xOC00MS4xMi0yMS45NC02Ny42MS00OC4xMS0xMDQuMTctMTI2LjkzLTEwMy42Ny0yMDkuMS4xLTE1OS40OCwxMzUuNzYtMjg4Ljg2LDI4Ni45Ny0zMTIuNDUsMTUzLjc2LTMxLjM4LDMyOC42NSwyNi40NCw0MDkuMzYsMTYzLjk0LDM5LjA4LDYzLjYxLDU0LjQ4LDE0NS40OSwzNC44NywyMTcuMzgtMjIuNDgsODguMy04OC45NywxNTMuNjItMTc1LjA3LDE4Mi43Ni03LjkxLDMuNjEtMTUuNzUsOC40OC0yMC43OSwxNS4zNi0xNS4yMiwyMC45OS00LjE5LDU1LjY3LTMxLjc4LDY0LjYxLTExLjg4LDQuNDUtMjUuNDUsMy4zOS0zNy45NiwzLjAzLTcuNTUtLjQ5LTEzLjQ3LS40OS0xOC4xNy0zLjQxLTMuNTEtMi4zMS00LjU3LTYuNTctNC45Mi0xMy4xNi0uNDMtOS42NC0uNTMtMjMuODEtLjc5LTM0LjE5LDAtMTIuMzMtLjUzLTI4LjQzLTEwLjYyLTM1LjgyLTIwLjIxLTE1LjU2LTI5LjI4LDE3LjE5LTMyLjQ0LDM2LjA0LTEuOSwxMC42OS0yLjQsMjIuNTktMi43OSwzMi42LjEzLDEzLjU5LTEzLjI2LDE2LjYxLTI0Ljk3LDE2LjY1LTkuMzktLjA1LTEzLjM5LTMuMzItMTQuMzQtMTQuMzgtMi4yNC0xOC4zMS0zLjQ1LTQyLjI0LTYuMzYtNjAuMDYtMi43OS0xMy40LTIwLjgtMTAuODYtMzAuMDEtNS43MS0xMy42Myw3LjgzLTEzLjAxLDI4Ljc0LTEzLjY5LDQyLjg5LS4zMiwxMC43OC44NiwyMS4xMy01Ljc5LDI5LjIzLTQuODQsNS41OC0xMi45Miw3LjI0LTIwLjEyLDcuOTUtMTUuNzEsMS4zOC0zMi4wNiwxLjI2LTQ0LjMzLTcuMTVsLS4xNS0uMVpNMzI0LjUyLDYzNy40YzQ2LjU4LTM3LjAxLDcxLjIxLTExOCwyNy44LTE2Ni4wOS0xMC4xMS0xMS4yMy0yMi40OC0xOC44Mi0zNy40OS0xNy40OS0xMC40OS43NS0yMS4zMiw0LjE3LTMwLjUsOC43LTQ2LjQyLDIzLjM5LTcwLjU0LDg2LjE3LTU3LjY0LDEzNy40OCwzLjk3LDE0LjY5LDEyLjMyLDI5LjIzLDI0LjIsMzguMTcsMjAuNzksMTUuMTgsNTIuNzUsMTUuMDMsNzMuNDYtLjY1bC4xNi0uMTJaTTc3MC41Niw2MTMuM2MxMi42Ny00NC4xNiwyLjE4LTk0LjM0LTI4LjkzLTEyNy42NC0xNy41NC0xOC44NC00Mi40NS0zMy40My02OC4yMS0yNS45NC0xMi4wMiwzLjEzLTIzLjgsOC42MS0zMi4wOSwxOC4xNy0xMS40OCwxNC4wMS0xNS44OSwzNy4xOC0xNi42Niw1NC44NS0uNzksMjMuMzQsOS4xNSw0NC43OSwxNi40MSw2Ni40NSw4LjY1LDI4LjE4LDMwLjM5LDUwLjk4LDU5LjY3LDU1Ljk0LDE3LjUzLDMuNDMsMzQuOTYtLjM3LDQ4Ljg5LTEyLjM2LDkuNDQtNy42NSwxNy4yMS0xNy44OCwyMC44Ny0yOS4yOGwuMDYtLjE5WiIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjcwMy44NiIgY3k9IjQ5NSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSI2ODEuMjQiIGN5PSI1OTYuMTkiIHJ4PSIxNC4yOSIgcnk9IjE5LjA1Ii8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iMjcyLjkiIGN5PSI0OTMuODEiIHJ4PSIxNC4yOSIgcnk9IjE5LjA1Ii8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iMzEzLjM4IiBjeT0iNTk4LjU3IiByeD0iMTQuMjkiIHJ5PSIxOS4wNSIvPgogIDxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIyNzMuMDggNTQ1LjIzIDI4NC44OSA1MDguMTUgMzAwLjA2IDU0My45OCAzMzcuMTQgNTU1LjggMzAxLjMgNTcwLjk3IDI4OS40OSA2MDguMDQgMjc0LjMyIDU3Mi4yMSAyMzcuMjQgNTYwLjM5IDI3My4wOCA1NDUuMjMiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xNTAuOTIsMTIwLjE1bDkuMDYtMjguNDUsMTEuNjQsMjcuNDljMTEuODMsMjcuOTYsMzUuMjksNDkuMzYsNjQuMjIsNTguNThsMjguNDUsOS4wNi0yNy40OSwxMS42NGMtMjcuOTYsMTEuODMtNDkuMzYsMzUuMjktNTguNTgsNjQuMjJsLTkuMDYsMjguNDUtMTEuNjQtMjcuNDljLTExLjgzLTI3Ljk2LTM1LjI5LTQ5LjM2LTY0LjIyLTU4LjU4bC0yOC40NS05LjA2LDI3LjQ5LTExLjY0YzI3Ljk2LTExLjgzLDQ5LjM2LTM1LjI5LDU4LjU4LTY0LjIyWiIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEzMi4wOCwyNjAuNzJoMHMwLDAsMCwwYzIuMzgsMzIuMzIsMjkuNiw1Ny4xNSw2Miw1Ni41NWgwczAsMCwwLDBjLTMyLjMyLDIuMzgtNTcuMTUsMjkuNi01Ni41NSw2MmgwczAsMCwwLDBjLTIuMzgtMzIuMzItMjkuNi01Ny4xNS02Mi01Ni41NWgwczAsMCwwLDBjMzIuMzItMi4zOCw1Ny4xNS0yOS42LDU2LjU1LTYyWiIvPgogIDxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI2OTYuODkgNTQ2LjQyIDcwOC43IDUwOS4zNCA3MjMuODcgNTQ1LjE4IDc2MC45NSA1NTYuOTkgNzI1LjExIDU3Mi4xNiA3MTMuMyA2MDkuMjMgNjk4LjEzIDU3My40IDY2MS4wNSA1NjEuNTggNjk2Ljg5IDU0Ni40MiIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMiIgY3g9IjM0Ny45IiBjeT0iNjg5LjY0IiByeD0iNTcuMTQiIHJ5PSIyNi43OSIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMiIgY3g9IjY2Mi4xOSIgY3k9IjY4OS42NCIgcng9IjU3LjE0IiByeT0iMjYuNzkiLz4KPC9zdmc+");
-  --k-emo: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8xIiBkYXRhLW5hbWU9IkNhcGEgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgODI1LjczIDc0NS43NCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogI2YxOWNiZjsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBmaWxsOiAjZWZiNGNmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zMDEuMzksNzM2Ljc2Yy0yNS43OS0xOC43Ny04LjQzLTUyLjU3LTIwLjE2LTY0LjExLTQuNDEtNC4yMi0xMC4zLTUuOTktMTYuNjMtOC43MS0xNS44OS02LjQ1LTM5LjA0LTE1Ljg2LTU0LjUzLTIyLjE1LTE1LjM4LTUuODktMjguMDEtMTIuMTgtNDEuMTItMjEuOTQtNjcuNjEtNDguMTEtMTA0LjE3LTEyNi45My0xMDMuNjctMjA5LjEuMS0xNTkuNDgsMTM1Ljc2LTI4OC44NiwyODYuOTctMzEyLjQ1LDE1My43Ni0zMS4zOCwzMjguNjUsMjYuNDQsNDA5LjM2LDE2My45NCwzOS4wOCw2My42MSw1NC40OCwxNDUuNDksMzQuODcsMjE3LjM4LTIyLjQ4LDg4LjMtODguOTcsMTUzLjYyLTE3NS4wNywxODIuNzYtNy45MSwzLjYxLTE1Ljc1LDguNDgtMjAuNzksMTUuMzYtMTUuMjIsMjAuOTktNC4xOSw1NS42Ny0zMS43OCw2NC42MS0xMS44OCw0LjQ1LTI1LjQ1LDMuMzktMzcuOTYsMy4wMy03LjU1LS40OS0xMy40Ny0uNDktMTguMTctMy40MS0zLjUxLTIuMzEtNC41Ny02LjU3LTQuOTItMTMuMTYtLjQzLTkuNjQtLjUzLTIzLjgxLS43OS0zNC4xOSwwLTEyLjMzLS41My0yOC40My0xMC42Mi0zNS44Mi0yMC4yMS0xNS41Ni0yOS4yOCwxNy4xOS0zMi40NCwzNi4wNC0xLjksMTAuNjktMi40LDIyLjU5LTIuNzksMzIuNi4xMywxMy41OS0xMy4yNiwxNi42MS0yNC45NywxNi42NS05LjM5LS4wNS0xMy4zOS0zLjMyLTE0LjM0LTE0LjM4LTIuMjQtMTguMzEtMy40NS00Mi4yNC02LjM2LTYwLjA2LTIuNzktMTMuNC0yMC44LTEwLjg2LTMwLjAxLTUuNzEtMTMuNjMsNy44My0xMy4wMSwyOC43NC0xMy42OSw0Mi44OS0uMzIsMTAuNzguODYsMjEuMTMtNS43OSwyOS4yMy00Ljg0LDUuNTgtMTIuOTIsNy4yNC0yMC4xMiw3Ljk1LTE1LjcxLDEuMzgtMzIuMDYsMS4yNi00NC4zMy03LjE1bC0uMTUtLjFaTTI1OS42Nyw1NDUuNjljNDYuNTgtMzcuMDEsNzEuMjEtMTE4LDI3LjgtMTY2LjA5LTEwLjExLTExLjIzLTIyLjQ4LTE4LjgyLTM3LjQ5LTE3LjQ5LTEwLjQ5Ljc1LTIxLjMyLDQuMTctMzAuNSw4LjctNDYuNDIsMjMuMzktNzAuNTQsODYuMTctNTcuNjQsMTM3LjQ4LDMuOTcsMTQuNjksMTIuMzIsMjkuMjMsMjQuMiwzOC4xNywyMC43OSwxNS4xOCw1Mi43NSwxNS4wMyw3My40Ni0uNjVsLjE2LS4xMlpNNzA1LjcxLDUyMS42YzEyLjY3LTQ0LjE2LDIuMTgtOTQuMzQtMjguOTMtMTI3LjY0LTE3LjU0LTE4Ljg0LTQyLjQ1LTMzLjQzLTY4LjIxLTI1Ljk0LTEyLjAyLDMuMTMtMjMuOCw4LjYxLTMyLjA5LDE4LjE3LTExLjQ4LDE0LjAxLTE1Ljg5LDM3LjE4LTE2LjY2LDU0Ljg1LS43OSwyMy4zNCw5LjE1LDQ0Ljc5LDE2LjQxLDY2LjQ1LDguNjUsMjguMTgsMzAuMzksNTAuOTgsNTkuNjcsNTUuOTQsMTcuNTMsMy40MywzNC45Ni0uMzcsNDguODktMTIuMzYsOS40NC03LjY1LDE3LjIxLTE3Ljg4LDIwLjg3LTI5LjI4bC4wNi0uMTlaIi8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNjM5LjAxIiBjeT0iNDAzLjI5IiByeD0iMTQuMjkiIHJ5PSIxOS4wNSIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjYxNi4zOSIgY3k9IjUwNC40OCIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIyMDguMDUiIGN5PSI0MDIuMSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIyNDguNTMiIGN5PSI1MDYuODYiIHJ4PSIxNC4yOSIgcnk9IjE5LjA1Ii8+CiAgPHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjIwOC4yMyA0NTMuNTIgMjIwLjA0IDQxNi40NCAyMzUuMjEgNDUyLjI4IDI3Mi4yOSA0NjQuMDkgMjM2LjQ1IDQ3OS4yNiAyMjQuNjQgNTE2LjMzIDIwOS40NyA0ODAuNSAxNzIuMzkgNDY4LjY4IDIwOC4yMyA0NTMuNTIiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik04Ni4wNywyOC40NUw5NS4xNCwwbDExLjY0LDI3LjQ5YzExLjgzLDI3Ljk2LDM1LjI5LDQ5LjM2LDY0LjIyLDU4LjU4bDI4LjQ1LDkuMDYtMjcuNDksMTEuNjRjLTI3Ljk2LDExLjgzLTQ5LjM2LDM1LjI5LTU4LjU4LDY0LjIybC05LjA2LDI4LjQ1LTExLjY0LTI3LjQ5Yy0xMS44My0yNy45Ni0zNS4yOS00OS4zNi02NC4yMi01OC41OEwwLDEwNC4zMWwyNy40OS0xMS42NGMyNy45Ni0xMS44Myw0OS4zNi0zNS4yOSw1OC41OC02NC4yMloiLz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02Ny4yMywxNjkuMDJoMHMwLDAsMCwwYzIuMzgsMzIuMzIsMjkuNiw1Ny4xNSw2Miw1Ni41NWgwczAsMCwwLDBjLTMyLjMyLDIuMzgtNTcuMTUsMjkuNi01Ni41NSw2MmgwczAsMCwwLDBjLTIuMzgtMzIuMzItMjkuNi01Ny4xNS02Mi01Ni41NWgwczAsMCwwLDBjMzIuMzItMi4zOCw1Ny4xNS0yOS42LDU2LjU1LTYyWiIvPgogIDxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI2MzIuMDQgNDU0LjcxIDY0My44NSA0MTcuNjMgNjU5LjAyIDQ1My40NyA2OTYuMSA0NjUuMjggNjYwLjI2IDQ4MC40NSA2NDguNDUgNTE3LjUzIDYzMy4yOCA0ODEuNjkgNTk2LjIgNDY5Ljg3IDYzMi4wNCA0NTQuNzEiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTIiIGN4PSIyODMuMDUiIGN5PSI1OTcuOTQiIHJ4PSI1Ny4xNCIgcnk9IjI2Ljc5Ii8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0yIiBjeD0iNTk3LjM0IiBjeT0iNTk3Ljk0IiByeD0iNTcuMTQiIHJ5PSIyNi43OSIvPgo8L3N2Zz4=");
-  --k-dibujo: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDEyLjA4cHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMSwgLmNscy0yIHsKICAgICAgICBmaWxsOiBub25lOwogICAgICAgIHN0cm9rZTogI2YxOWNiZjsKICAgICAgICBzdHJva2UtbGluZWNhcDogcm91bmQ7CiAgICAgICAgc3Ryb2tlLWxpbmVqb2luOiByb3VuZDsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDYuM3B4OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg5LjQzLDIwNS45M2wzLjYtMTUuMjFjNC4xNC0xNy40OC03LjY4LTMzLjk0LTI1LjAzLTM3Ljk4LTE4LjM5LTQuMjgtMzYuNzEsNi41Mi00MS4wMSwyMy44LTQuMzIsMTcuMzgsNywzNC44NSwyNi4wNCwzOC45bDEyLjQzLDIuNjUsMS45NC40MiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iODkuNDIiIHkxPSIyMDUuOTMiIHgyPSI2Ny40MSIgeTI9IjIxOC41MSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI4OS40MiAyMDUuOTMgOTAuNzUgMjA2Ljc5IDMxMi44NCAzNTAuODEgMzExLjAxIDM5Ni41NSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIxMjguOTcgNTE2LjUxIDc2LjI0IDQ4OS41OCA2Ny43OSAyMTguNTQiLz4KICA8L2c+CiAgPGc+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bDEuODYuMDUsMTYuMi4zOWMxOC45NS40NiwzMy44Ni0xMy41LDM0Ljc5LTMwLjU0Ljk4LTE4LjA1LTEzLjc1LTMzLjE4LTMyLjUyLTMzLjg3LTE4Ljg4LS42OS0zNS42MywxMy4zNS0zNS4yNCwzMS45N2wuMjUsMTEuOTQuMDUsMS44NiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iOTIyLjA2IiB5MT0iMzA4Ljk3IiB4Mj0iOTM2LjY4IiB5Mj0iMzI3LjE3Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bC0uNCwxLjcxLTIuOTIsMTIuMjctODAuMTEsMjM4LjY1Yy0xLjg1LDUuNS02Ljk4LDcuMzktMTIuMDksOC4zMmwtNDguNiw4LjgyIi8+CiAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjkyMi4wNiAzMDguOTcgOTIwLjUzIDMwOS40NSA2NjQuMDUgMzg5LjQ0IDY1Mi44NCA0MzIuNDUiLz4KICA8L2c+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjYwLjU1LDg2MC42N2MtMTcuODMtMy4yOS00OS42NS0xMS40Ny04Mi4wMi0zMy45NC0xMS40OC03Ljk3LTM4LjItMjguMjctNTguMjUtNjIuNzEtNDkuNDctODQuOTktMTUuMTEtMTc5LjcxLTUuMTUtMjAxLjAyLDIuNzUtNS44OCwzLjM0LTExLjcyLDYuOTktMTYuNTlsMTAuMjgtMTMuNzFjMzkuMzktNTkuNjcsOTAuNDctOTMuNDcsMTU2LjI4LTEyMS42OC43NS0uMzIsMS41Mi0uOTcsMS45NS4wNCwxMDIuMTEtMzYuNjQsMjE2LjIyLTMxLjQ5LDMxNS45NywxMC40bDMzLjQyLDE4LjQ0YzU0Ljc5LDMwLjIzLDk1LjAyLDc1LjkzLDEyMi4xNSwxMjguMWw2LjEzLDE1LjMyYzI4LjYzLDcxLjYsMjAuNDksMTU3LjktMzIuNDMsMjE4LjctMTYuODIsMTkuMzMtMzcuNDYsMzQuODUtNTkuNiw0Ny45MmwtMzMuNTMsMTMuNjljLTMuNzEsMS43Mi03LjQxLDMuNDQtMTEuMTIsNS4xNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4OS41OSw4MTEuMThjLTI0Ljg1LTI3LjY0LTI2Ljc2LTU3LjA5LTI3LjIyLTY2LjUzLTIuMjktNDcuMSwyOC4xNS04NC44NCw1NC45Mi0xMDMuMTksMjUuNTctMTcuNTIsNTMuOS0yOS40OSw4NS43OC0zNi4yNiw4LjE3LTEuNDEsMTYuMjEtLjksMjMuOTgsMS45OWwxMTkuNzMsNDQuNTksMTI1Ljg1LTM3LjMyYzEwLjMxLTMuMDYsMTkuMzguNTcsMjkuNTMsMy4yMSw0MS4yMiwxMy4wOSw3Ny4xNSwzNS44NCwxMDAuNTcsNjcuMzYsMzEuMzgsNDIuMjQsMjcuNjQsOTMuMjktNC4xOSwxMzMuMzMtNy44Myw5Ljg1LTE0LjE5LDE4LjktMjUuOTksMjYuMTQtNy41Nyw0LjY1LTE0LjIsMTAuOTktMjMuMzEsMTMuMzgtNTYsMTQuNzItMTEyLjA1LDIxLjMyLTE3MC43OCwyMS42NGwtNzcuMTUtMi41M2MtMjcuNzEtMi43Mi01Mi43Ny01Ljc2LTc0LjgxLTguNzctMzIuOTEtNC41LTUwLjQ0LTguMzctNzIuNzItMTcuMTMtMTguMDUtNy4wOS00My43NS0xNy4xOC02NC4xOS0zOS45MloiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIzMTIuNzkiIGN5PSI3MjguOTMiIHJ4PSIzNS4xMiIgcnk9IjQ4LjIxIi8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNTY5LjkzIiBjeT0iNzM0Ljg4IiByeD0iMzUuMTIiIHJ5PSI0OC4yMSIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMiIgY3g9IjQ0My4zNSIgY3k9Ijc3MC4xNCIgcng9IjE2LjUiIHJ5PSIyNy45MyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM0NS42Mjc0IDExNzkuMDM4OSkgcm90YXRlKC04Ny40Njg0KSIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQxMi4yNCw2MTAuODFjLTcuMjItNS4yNi0yLjM2LTE0LjczLTUuNjUtMTcuOTYtMS4yMy0xLjE4LTIuODktMS42OC00LjY2LTIuNDQtNC40NS0xLjgxLTEwLjk0LTQuNDQtMTUuMjgtNi4yMS00LjMxLTEuNjUtNy44NS0zLjQxLTExLjUyLTYuMTUtMTguOTQtMTMuNDgtMjkuMTgtMzUuNTYtMjkuMDQtNTguNTguMDMtNDQuNjgsMzguMDMtODAuOTIsODAuNC04Ny41Myw0My4wOC04Ljc5LDkyLjA3LDcuNDEsMTE0LjY4LDQ1LjkzLDEwLjk1LDE3LjgyLDE1LjI2LDQwLjc2LDkuNzcsNjAuOS02LjMsMjQuNzQtMjQuOTIsNDMuMDQtNDkuMDUsNTEuMi0yLjIyLDEuMDEtNC40MSwyLjM4LTUuODIsNC4zLTQuMjYsNS44OC0xLjE3LDE1LjYtOC45LDE4LjEtMy4zMywxLjI1LTcuMTMuOTUtMTAuNjQuODUtMi4xMi0uMTQtMy43Ny0uMTQtNS4wOS0uOTYtLjk4LS42NS0xLjI4LTEuODQtMS4zOC0zLjY5LS4xMi0yLjctLjE1LTYuNjctLjIyLTkuNTgsMC0zLjQ1LS4xNS03Ljk3LTIuOTgtMTAuMDMtNS42Ni00LjM2LTguMiw0LjgxLTkuMDksMTAuMS0uNTMsMy0uNjcsNi4zMy0uNzgsOS4xMy4wNCwzLjgxLTMuNzEsNC42NS02Ljk5LDQuNjYtMi42My0uMDEtMy43NS0uOTMtNC4wMi00LjAzLS42My01LjEzLS45Ny0xMS44My0xLjc4LTE2LjgyLS43OC0zLjc1LTUuODMtMy4wNC04LjQxLTEuNi0zLjgyLDIuMTktMy42NSw4LjA1LTMuODMsMTIuMDItLjA5LDMuMDIuMjQsNS45Mi0xLjYyLDguMTktMS4zNiwxLjU2LTMuNjIsMi4wMy01LjY0LDIuMjMtNC40LjM5LTguOTguMzUtMTIuNDItMmwtLjA0LS4wM1pNNDAwLjU1LDU1Ny4yOGMxMy4wNS0xMC4zNywxOS45NS0zMy4wNiw3Ljc5LTQ2LjUzLTIuODMtMy4xNS02LjMtNS4yNy0xMC41LTQuOS0yLjk0LjIxLTUuOTcsMS4xNy04LjU0LDIuNDQtMTMsNi41NS0xOS43NiwyNC4xNC0xNi4xNSwzOC41MSwxLjExLDQuMTEsMy40NSw4LjE5LDYuNzgsMTAuNjksNS44Myw0LjI1LDE0Ljc4LDQuMjEsMjAuNTgtLjE4bC4wNS0uMDNaTTUyNS41MSw1NTAuNTNjMy41NS0xMi4zNy42MS0yNi40My04LjEtMzUuNzYtNC45MS01LjI4LTExLjg5LTkuMzctMTkuMTEtNy4yNy0zLjM3Ljg4LTYuNjcsMi40MS04Ljk5LDUuMDktMy4yMiwzLjkzLTQuNDUsMTAuNDEtNC42NywxNS4zNy0uMjIsNi41NCwyLjU2LDEyLjU1LDQuNiwxOC42MiwyLjQyLDcuOSw4LjUxLDE0LjI4LDE2LjcyLDE1LjY3LDQuOTEuOTYsOS43OS0uMSwxMy43LTMuNDYsMi42NC0yLjE0LDQuODItNS4wMSw1Ljg1LTguMmwuMDItLjA1WiIvPgo8L3N2Zz4=");
-}
-.ic-pincel{--k-m:var(--k-pincel);aspect-ratio:1/1}
-.ic-q{--k-m:var(--k-q);aspect-ratio:1/1}
-.ic-feliz{--k-m:var(--k-feliz);aspect-ratio:1/1}
-.ic-emo{--k-m:var(--k-emo);aspect-ratio:825.73/745.74}
-.ic-dibujo{--k-m:var(--k-dibujo);aspect-ratio:1/1}
-.art-row figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:104px}
-.art-row figcaption{font-size:.78rem;line-height:1.2;color:var(--text-muted);font-weight:600}
 .thanks-btn {
   margin-top: 22px;
   padding: 14px 28px;
@@ -1104,8 +1118,10 @@ input[type=range] {
 .rate-skull:hover span {
   transform: scale(1.15);
 }
- 
-/* Celebración y avisos */
+
+/* ============================================================
+   Celebración y avisos
+   ============================================================ */
 .toast {
   position: fixed;
   left: 50%;
@@ -1184,8 +1200,10 @@ input[type=range] {
   color: var(--text-muted);
   margin-bottom: 18px;
 }
- 
-/* Guía de Lerni (recorrido) */
+
+/* ============================================================
+   Guía de Lerni (recorrido)
+   ============================================================ */
 #tour-spot {
   position: fixed;
   z-index: 2400;
@@ -1395,8 +1413,10 @@ input[type=range] {
   opacity: 1;
   transform: translateY(-50%);
 }
- 
-/* Impresión (hoja de notas del plan) */
+
+/* ============================================================
+   Impresión (hoja de notas del plan)
+   ============================================================ */
 #plan-sheet {
   display: none;
 }
@@ -1510,8 +1530,10 @@ input[type=range] {
     display: none!important;
   }
 }
- 
-/* Accesibilidad y reducción de movimiento */
+
+/* ============================================================
+   Accesibilidad y reducción de movimiento
+   ============================================================ */
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation-duration: .01ms!important;
@@ -1519,8 +1541,10 @@ input[type=range] {
     transition-duration: .01ms!important;
   }
 }
- 
-/* Recursos gráficos (máscaras SVG y cursores) */
+
+/* ============================================================
+   Recursos gráficos (máscaras SVG y cursores)
+   ============================================================ */
 :root {
   --k-ghost: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8xIiBkYXRhLW5hbWU9IkNhcGEgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZjE5Y2JmOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNjYuMjQsODI4LjQ2Yy0yNS43OS0xOC43Ny04LjQzLTUyLjU3LTIwLjE2LTY0LjExLTQuNDEtNC4yMi0xMC4zLTUuOTktMTYuNjMtOC43MS0xNS44OS02LjQ1LTM5LjA0LTE1Ljg2LTU0LjUzLTIyLjE1LTE1LjM4LTUuODktMjguMDEtMTIuMTgtNDEuMTItMjEuOTQtNjcuNjEtNDguMTEtMTA0LjE3LTEyNi45My0xMDMuNjctMjA5LjEuMS0xNTkuNDgsMTM1Ljc2LTI4OC44NiwyODYuOTctMzEyLjQ1LDE1My43Ni0zMS4zOCwzMjguNjUsMjYuNDQsNDA5LjM2LDE2My45NCwzOS4wOCw2My42MSw1NC40OCwxNDUuNDksMzQuODcsMjE3LjM4LTIyLjQ4LDg4LjMtODguOTcsMTUzLjYyLTE3NS4wNywxODIuNzYtNy45MSwzLjYxLTE1Ljc1LDguNDgtMjAuNzksMTUuMzYtMTUuMjIsMjAuOTktNC4xOSw1NS42Ny0zMS43OCw2NC42MS0xMS44OCw0LjQ1LTI1LjQ1LDMuMzktMzcuOTYsMy4wMy03LjU1LS40OS0xMy40Ny0uNDktMTguMTctMy40MS0zLjUxLTIuMzEtNC41Ny02LjU3LTQuOTItMTMuMTYtLjQzLTkuNjQtLjUzLTIzLjgxLS43OS0zNC4xOSwwLTEyLjMzLS41My0yOC40My0xMC42Mi0zNS44Mi0yMC4yMS0xNS41Ni0yOS4yOCwxNy4xOS0zMi40NCwzNi4wNC0xLjksMTAuNjktMi40LDIyLjU5LTIuNzksMzIuNi4xMywxMy41OS0xMy4yNiwxNi42MS0yNC45NywxNi42NS05LjM5LS4wNS0xMy4zOS0zLjMyLTE0LjM0LTE0LjM4LTIuMjQtMTguMzEtMy40NS00Mi4yNC02LjM2LTYwLjA2LTIuNzktMTMuNC0yMC44LTEwLjg2LTMwLjAxLTUuNzEtMTMuNjMsNy44My0xMy4wMSwyOC43NC0xMy42OSw0Mi44OS0uMzIsMTAuNzguODYsMjEuMTMtNS43OSwyOS4yMy00Ljg0LDUuNTgtMTIuOTIsNy4yNC0yMC4xMiw3Ljk1LTE1LjcxLDEuMzgtMzIuMDYsMS4yNi00NC4zMy03LjE1bC0uMTUtLjFaTTMyNC41Miw2MzcuNGM0Ni41OC0zNy4wMSw3MS4yMS0xMTgsMjcuOC0xNjYuMDktMTAuMTEtMTEuMjMtMjIuNDgtMTguODItMzcuNDktMTcuNDktMTAuNDkuNzUtMjEuMzIsNC4xNy0zMC41LDguNy00Ni40MiwyMy4zOS03MC41NCw4Ni4xNy01Ny42NCwxMzcuNDgsMy45NywxNC42OSwxMi4zMiwyOS4yMywyNC4yLDM4LjE3LDIwLjc5LDE1LjE4LDUyLjc1LDE1LjAzLDczLjQ2LS42NWwuMTYtLjEyWk03NzAuNTYsNjEzLjNjMTIuNjctNDQuMTYsMi4xOC05NC4zNC0yOC45My0xMjcuNjQtMTcuNTQtMTguODQtNDIuNDUtMzMuNDMtNjguMjEtMjUuOTQtMTIuMDIsMy4xMy0yMy44LDguNjEtMzIuMDksMTguMTctMTEuNDgsMTQuMDEtMTUuODksMzcuMTgtMTYuNjYsNTQuODUtLjc5LDIzLjM0LDkuMTUsNDQuNzksMTYuNDEsNjYuNDUsOC42NSwyOC4xOCwzMC4zOSw1MC45OCw1OS42Nyw1NS45NCwxNy41MywzLjQzLDM0Ljk2LS4zNyw0OC44OS0xMi4zNiw5LjQ0LTcuNjUsMTcuMjEtMTcuODgsMjAuODctMjkuMjhsLjA2LS4xOVoiLz4KPC9zdmc+");
   --k-head: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNzE0LjI1IDU2MC40OCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogbm9uZTsKICAgICAgICBzdHJva2U6ICNmMTljYmY7CiAgICAgICAgc3Ryb2tlLWxpbmVjYXA6IHJvdW5kOwogICAgICAgIHN0cm9rZS1saW5lam9pbjogcm91bmQ7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiA5cHg7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgPC9kZWZzPgogIDxnIGlkPSJDYXBhXzItMiIgZGF0YS1uYW1lPSJDYXBhIDIiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUwLjg3LDQ1LjUybDIuNjQtMTEuNTNjMy4wMy0xMy4yNC01LjYyLTI1LjcyLTE4LjMyLTI4Ljc4QzIxLjczLDEuOTcsOC4zMiwxMC4xNSw1LjE3LDIzLjI1Yy0zLjE2LDEzLjE3LDUuMTMsMjYuNDEsMTkuMDYsMjkuNDhsOS4xLDIuMDEsMS40Mi4zMiIvPgogICAgICA8bGluZSBjbGFzcz0iY2xzLTEiIHgxPSI1MC44NyIgeTE9IjQ1LjUyIiB4Mj0iMzQuNzYiIHkyPSI1NS4wNSIvPgogICAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjUwLjg3IDQ1LjUyIDUxLjg0IDQ2LjE3IDIxNC40IDE1NS4zMSAyMTMuMDYgMTg5Ljk4Ii8+CiAgICAgIDxwb2x5bGluZSBjbGFzcz0iY2xzLTEiIHBvaW50cz0iNzkuODIgMjgwLjg4IDQxLjIyIDI2MC40NyAzNS4wMyA1NS4wOCIvPgogICAgPC9nPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTY3MS4wMywxMzcuMzlsMS4zNi4wNCwxMS44Ni4zYzEzLjg3LjM1LDI0Ljc4LTEwLjIzLDI1LjQ2LTIzLjE0LjcyLTEzLjY4LTEwLjA2LTI1LjE0LTIzLjgtMjUuNjYtMTMuODItLjUyLTI2LjA4LDEwLjEyLTI1LjgsMjQuMjNsLjE4LDkuMDUuMDQsMS40MSIvPgogICAgICA8bGluZSBjbGFzcz0iY2xzLTEiIHgxPSI2NjAuMzMiIHkxPSIxMjMuNjEiIHgyPSI2NzEuMDMiIHkyPSIxMzcuMzkiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNjcxLjAzLDEzNy4zOWwtLjI5LDEuMy0yLjE0LDkuMy01OC42NCwxODAuODVjLTEuMzUsNC4xNy01LjExLDUuNi04Ljg1LDYuM2wtMzUuNTgsNi42OSIvPgogICAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjY2MC4zMyAxMjMuNjEgNjU5LjIxIDEyMy45NiA0NzEuNDcgMTg0LjU4IDQ2My4yNyAyMTcuMTgiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE3Ni4xMyw1NDEuNjljLTEzLjA1LTIuNDktMzYuMzQtOC42OS02MC4wNC0yNS43Mi04LjQxLTYuMDQtMjcuOTYtMjEuNDItNDIuNjQtNDcuNTItMzYuMjEtNjQuNC0xMS4wNi0xMzYuMTgtMy43Ny0xNTIuMzQsMi4wMS00LjQ2LDIuNDQtOC44OCw1LjEyLTEyLjU3bDcuNTMtMTAuMzljMjguODMtNDUuMjIsNjYuMjItNzAuODMsMTE0LjM5LTkyLjIxLjU1LS4yNCwxLjExLS43MywxLjQzLjAzLDc0Ljc0LTI3Ljc2LDE1OC4yNy0yMy44NiwyMzEuMjgsNy44OGwyNC40NiwxMy45N2M0MC4xMSwyMi45MSw2OS41NSw1Ny41NCw4OS40MSw5Ny4wOGw0LjQ4LDExLjYxYzIwLjk2LDU0LjI2LDE1LDExOS42Ni0yMy43NCwxNjUuNzQtMTIuMzEsMTQuNjUtMjcuNDIsMjYuNDEtNDMuNjIsMzYuMzFsLTI0LjU1LDEwLjM4Yy0yLjcxLDEuMy01LjQyLDIuNjEtOC4xNCwzLjkxIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjQuMTksNTA0LjE4Yy0xOC4xOS0yMC45NS0xOS41OS00My4yNy0xOS45My01MC40Mi0xLjY4LTM1LjY5LDIwLjYtNjQuMyw0MC4yLTc4LjIsMTguNzEtMTMuMjcsMzkuNDUtMjIuMzUsNjIuNzktMjcuNDgsNS45OC0xLjA3LDExLjg3LS42OCwxNy41NSwxLjUxbDg3LjY0LDMzLjc5LDkyLjEyLTI4LjI4YzcuNTQtMi4zMiwxNC4xOS40MywyMS42MiwyLjQzLDMwLjE3LDkuOTIsNTYuNDcsMjcuMTYsNzMuNjEsNTEuMDUsMjIuOTcsMzIuMDEsMjAuMjMsNzAuNy0zLjA3LDEwMS4wNC01LjczLDcuNDYtMTAuMzksMTQuMzItMTkuMDIsMTkuODEtNS41NCwzLjUyLTEwLjQsOC4zMy0xNy4wNiwxMC4xNC00MC45OSwxMS4xNS04Mi4wMiwxNi4xNi0xMjUuMDEsMTYuNGwtNTYuNDctMS45MmMtMjAuMjgtMi4wNi0zOC42My00LjM2LTU0Ljc2LTYuNjUtMjQuMDktMy40MS0zNi45Mi02LjM1LTUzLjIzLTEyLjk4LTEzLjIxLTUuMzctMzIuMDItMTMuMDItNDYuOTgtMzAuMjVaIi8+CiAgPC9nPgo8L3N2Zz4=");
@@ -1774,7 +1798,7 @@ input[type=range] {
   </div>
   <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="pintar"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
- 
+
 <section id="pintar" class="tab-content">
   <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> <span data-pt="title">Módulo 6: Pinta a Lerni</span></h2>
   <p style="color:var(--text-muted);margin-bottom:24px" data-pt="sub">Colorea el dibujo como quieras con tu pincel y luego guárdalo o imprímelo.</p>
@@ -1793,7 +1817,7 @@ input[type=range] {
   </div>
   <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span data-pt="home">Inicio</span></button><button class="arrow-btn next" data-go="creditos"><span data-pt="next">Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
- 
+
 <section id="creditos" class="tab-content" style="text-align:center">
   <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Información del Proyecto</h2>
   <div class="card" style="margin:20px auto 0;max-width:780px"><h3>LernMind - Recurso Multimedia Interactivo</h3>
@@ -1805,15 +1829,10 @@ input[type=range] {
     <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
     <h3>Ilustraciones</h3>
     <div class="art-row">
-      <figure><div class="art"><svg viewBox="0 0 64 64" style="width:58px;height:58px"><use href="#logo-mark"/></svg></div><figcaption>Logo LernMind</figcaption></figure>
-      <figure><div class="art"><span class="ic ic-head" style="width:66px;color:var(--pink)"></span></div><figcaption>Calavera con cuernos</figcaption></figure>
-      <figure><div class="art"><span class="ic ic-ghost" style="width:54px;color:var(--primary)"></span></div><figcaption>Lerni</figcaption></figure>
-      <figure><div class="art"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><use href="#horn-heart"/></svg></div><figcaption>Cuernos y corazón</figcaption></figure>
-      <figure><div class="art"><span class="ic ic-feliz" style="width:56px;color:var(--pink)"></span></div><figcaption>Lerni feliz</figcaption></figure>
-      <figure><div class="art"><span class="ic ic-emo" style="width:62px;color:var(--primary)"></span></div><figcaption>Lerni emocionada</figcaption></figure>
-      <figure><div class="art"><span class="ic ic-q" style="width:54px;color:var(--pink)"></span></div><figcaption>Lerni pregunta</figcaption></figure>
-      <figure><div class="art"><span class="ic ic-pincel" style="width:54px;color:var(--primary)"></span></div><figcaption>Lerni pincel</figcaption></figure>
-      <figure><div class="art"><span class="ic ic-dibujo" style="width:58px;color:var(--pink)"></span></div><figcaption>Dibujo para pintar</figcaption></figure>
+      <div class="art"><svg viewBox="0 0 64 64" style="width:58px;height:58px"><use href="#logo-mark"/></svg></div>
+      <div class="art"><span class="ic ic-head" style="width:66px;color:var(--pink)"></span></div>
+      <div class="art"><span class="ic ic-ghost" style="width:54px;color:var(--primary)"></span></div>
+      <div class="art"><svg viewBox="0 0 64 64" style="width:56px;height:56px"><use href="#horn-heart"/></svg></div>
     </div>
     <div class="mascot-card" style="max-width:560px;margin:10px auto 14px"><span class="talk-skull" aria-hidden="true"></span><div><p><strong>Mascota:</strong> Lerni</p><p style="font-size:.9rem;color:var(--text-muted)">Lerni, la pequeña calavera lila que te acompaña, te felicita y te da un consejo en cada módulo.</p></div></div>
     <p><strong>Autoría:</strong> Todas las imágenes de este proyecto son de autoría propia, creadas en Adobe Illustrator.</p>
@@ -1856,7 +1875,7 @@ input[type=range] {
 <script>
 let currentLang='ES';
  
-/* Mensajes dinámicos */
+/* ---------- Mensajes dinámicos ---------- */
 const D={
   ES:{
     'fat-low':"Nivel de Fatiga: Bajo 🟢 - Estado adecuado.",
@@ -1966,7 +1985,7 @@ const D={
   }
 };
  
-/* Diccionario de contenido estático ES -> EN */
+/* ---------- Diccionario de contenido estático ES -> EN ---------- */
 const EN={
   "¿Qué tal tu experiencia?":"How was your experience?","Califica LernMind de 1 a 5 calaveras":"Rate LernMind from 1 to 5 skulls",
   "Mi plan":"My plan",
@@ -1982,7 +2001,6 @@ const EN={
   "Autora:":"Author:",
   "Mascota:":"Mascot:",
   "Lerni, la pequeña calavera lila que te acompaña, te felicita y te da un consejo en cada módulo.":"Lerni, the little lilac skull who accompanies you, cheers you on and gives you a tip in every module.",
-  "Logo LernMind":"LernMind logo","Calavera con cuernos":"Horned skull","Lerni":"Lerni","Cuernos y corazón":"Horns and heart","Lerni feliz":"Happy Lerni","Lerni emocionada":"Excited Lerni","Lerni pregunta":"Curious Lerni","Lerni pincel":"Lerni with brush","Dibujo para pintar":"Coloring drawing",
   "Inicio":"Home","1. Bienestar Digital":"1. Digital Wellbeing","2. Gestión Tiempo":"2. Time Mgmt","3. Hábitos":"3. Habits","4. Ciberseguridad":"4. Cybersecurity","5. Bienestar Mental":"5. Mental Wellbeing","Créditos":"Credits","Siguiente módulo":"Next module",
   "Aplicaciones Multimedia":"Multimedia Applications","Bienvenido a LernMind":"Welcome to LernMind",
   "Recurso multimedia educativo sobre bienestar digital, ciberseguridad y productividad consciente para estudiantes universitarios.":"Educational multimedia resource on digital wellbeing, cybersecurity and conscious productivity for college students.",
@@ -1999,578 +2017,4 @@ const EN={
   "Tiempo de Pantalla y Fatiga Digital":"Screen Time & Digital Fatigue",
   "El uso prolongado de pantallas causa sequedad ocular y Síndrome de Visión por Computadora (CVS).":"Prolonged screen use causes dry eyes and Computer Vision Syndrome (CVS).",
   "Regla 20-20-20:":"20-20-20 Rule:",
-  "Cada":"Every","20 minutos":"20 minutes",", mira un punto a":", look at a point","20 pies (6 metros)":"20 feet (6 meters)","durante al menos":"for at least","20 segundos":"20 seconds",
-  "Simulador de Fatiga Visual":"Eye Fatigue Simulator",
-  "Desliza para calcular tu nivel de fatiga según horas de pantalla continuas:":"Slide to calculate your fatigue level based on continuous screen hours:",
-  "Horas continuas":"Continuous hours","Ilustraciones":"Illustrations","Autoría:":"Authorship:","Todas las imágenes de este proyecto son de autoría propia, creadas en Adobe Illustrator.":"All images in this project are original work, created in Adobe Illustrator.","¡Gracias por tomarte el tiempo de recorrer LernMind! Cuidar tu bienestar digital empieza con pasos como este. 💜":"Thank you for taking the time to explore LernMind! Caring for your digital wellbeing starts with steps like this one. 💜","Finalizar y volver al inicio":"Finish and go back home","¿Lo intentarás?":"Will you try it?","¡Claro, lo intentaré!":"Sure, I'll try it!","Mejor no":"Better not",
-  "Módulo 2: Gestión del Tiempo":"Module 2: Time Management",
-  "Supera la procrastinación organizando bloques de estudio enfocados.":"Overcome procrastination by organizing focused study blocks.",
-  "Estrategias Anti-Procrastinación":"Anti-Procrastination Strategies",
-  "Matriz de Eisenhower:":"Eisenhower Matrix:","Diferencia lo urgente de lo importante.":"Tell urgent from important.",
-  "Silencia Notificaciones:":"Silence Notifications:","Elimina disparadores visuales de distracción.":"Remove visual distraction triggers.",
-  "Bloques de Estudio:":"Study Blocks:","Alterna trabajo duro con descansos activos.":"Alternate hard work with active breaks.",
-  "Temporizador Pomodoro":"Pomodoro Timer","Elige el tiempo (minutos)":"Choose the time (minutes)",
-  "Iniciar":"Start","Pausar":"Pause","Reiniciar":"Reset",
-  "Módulo 3: Hábitos Saludables":"Module 3: Healthy Habits",
-  "Haz clic en las tarjetas para descubrir ejercicios ergonómicos y consejos de postura:":"Click the cards to discover ergonomic exercises and posture tips:",
-  "Postura Ergonómica":"Ergonomic Posture","(Haz clic para voltear)":"(Click to flip)","Alineación Corporal":"Body Alignment",
-  "Pies firmes en el suelo, codos a 90° y borde superior del monitor a la altura de los ojos.":"Feet flat on the floor, elbows at 90° and the top edge of the monitor at eye level.",
-  "Estiramiento de Cuello":"Neck Stretch","Pausa Activa":"Active Break",
-  "Inclina suavemente la cabeza hacia cada hombro durante 15 segundos para aliviar la tensión cervical.":"Gently tilt your head toward each shoulder for 15 seconds to relieve neck tension.",
-  "Luz Azul y Sueño":"Blue Light & Sleep","Higiene del Sueño":"Sleep Hygiene",
-  "Evita pantallas 45 minutos antes de dormir para permitir la producción natural de melatonina.":"Avoid screens 45 minutes before bed to allow natural melatonin production.",
-  "Módulo 4: Ciberseguridad Práctica":"Module 4: Practical Cybersecurity",
-  "Protege tus datos personales e institucionales contra ataques cibernéticos.":"Protect your personal and institutional data against cyber attacks.",
-  "Seguridad Digital Básica":"Basic Digital Security",
-  "Contraseñas Robustas:":"Strong Passwords:","Usa más de 12 caracteres mezclando mayúsculas, números y símbolos.":"Use more than 12 characters mixing uppercase letters, numbers and symbols.",
-  "Autenticación 2FA:":"2FA Authentication:","Activa siempre la verificación en dos pasos en tu correo universitario y redes sociales.":"Always enable two-step verification on your university email and social media.",
-  "Quiz: Detecta el Phishing":"Quiz: Spot the Phishing",
-  "Recibes un correo:":"You receive an email:",
-  "\"Tu cuenta institucional será suspendida hoy. Haz clic aquí e inicia sesión para evitarlo.\"":"\"Your institutional account will be suspended today. Click here and log in to avoid it.\"",
-  "¿Qué haces?":"What do you do?",
-  "A) Hago clic de inmediato e ingreso mis claves para no perder mi cuenta.":"A) I click immediately and enter my password so I don't lose my account.",
-  "B) Verifico la dirección del remitente y reporto el correo sospechoso.":"B) I check the sender's address and report the suspicious email.",
-  "C) Se lo reenvío a mis compañeros para ver si a ellos también les llegó.":"C) I forward it to my classmates to see if they got it too.",
-  "Módulo 5: Bienestar Mental":"Module 5: Mental Wellbeing",
-  "Manejo del estrés digital, sobrecarga informativa y ansiedad por desconexión (FOMO).":"Managing digital stress, information overload and fear of missing out (FOMO).",
-  "Test de Autoevaluación de Estrés Digital":"Digital Stress Self-Assessment Test",
-  "Marca los síntomas que has experimentado durante esta semana académica:":"Check the symptoms you have experienced during this academic week:",
-  "Siento ansiedad si me alejo del celular por más de 1 hora.":"I feel anxious if I stay away from my phone for more than 1 hour.",
-  "Reviso notificaciones constantemente durante mis clases o estudio.":"I constantly check notifications during class or study time.",
-  "Experimento insomnio o cansancio al despertar por usar el celular en la cama.":"I experience insomnia or tiredness on waking from using my phone in bed.",
-  "Siento angustia o saturación por la cantidad de mensajes y correos pendientes.":"I feel distress or overwhelm from the number of pending messages and emails.",
-  "Nivel de Sobrecarga Digital:":"Digital Overload Level:",
-  "LernMind - Recurso Multimedia Interactivo":"LernMind - Interactive Multimedia Resource",
-  "Asignatura:":"Course:","Fase:":"Phase:",
-  "Semestre:":"Semester:","Séptimo Semestre":"Seventh Semester","Objetivo:":"Goal:",
-  "Promover hábitos digitales saludables, ergonomía, gestión del tiempo y ciberseguridad en la comunidad universitaria.":"Promote healthy digital habits, ergonomics, time management and cybersecurity in the university community.",
-  "© 2026 LernMind Aplicaciones Multimedia | Proyecto Universitario":"© 2026 LernMind Multimedia Applications | University Project"
-};
-const EN_ATTR={"Otro":"Other","Minutos personalizados":"Custom minutes","Horas continuas de pantalla":"Continuous screen hours"};
-const EN_TITLE="LernMind | Digital Wellbeing for College Students";
-const ES_TITLE=document.title;
- 
-/* Traducción automática de nodos de texto */
-const orig=new WeakMap();
-function translateStatic(){
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
-    const p=n.parentElement;
-    if(!p||p.closest('script,style,svg,i,[data-k],#celebrate,#tour-dock,#tour-launch,#plan-sheet'))return NodeFilter.FILTER_REJECT;
-    return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
-  }});
-  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  nodes.forEach(n=>{
-    if(!orig.has(n))orig.set(n,n.nodeValue);
-    const src=orig.get(n);
-    if(currentLang==='ES'){n.nodeValue=src;return}
-    const key=src.replace(/\s+/g,' ').trim();
-    const t=EN[key];
-    if(t)n.nodeValue=src.match(/^\s*/)[0]+t+src.match(/\s*$/)[0];
-  });
-  document.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{
-    ['placeholder','aria-label'].forEach(a=>{
-      if(!el.hasAttribute(a))return;
-      const st='data-es-'+a;
-      if(!el.hasAttribute(st))el.setAttribute(st,el.getAttribute(a));
-      const es=el.getAttribute(st);
-      el.setAttribute(a,currentLang==='EN'?(EN_ATTR[es]||es):es);
-    });
-  });
-  document.title=currentLang==='EN'?EN_TITLE:ES_TITLE;
-  document.documentElement.lang=currentLang==='EN'?'en':'es';
-}
- 
-function toggleLanguage(){
-  currentLang=currentLang==='ES'?'EN':'ES';
-  document.getElementById('lang-label').innerText=currentLang==='ES'?'EN':'ES';
-  translateStatic();
-  document.querySelectorAll('[data-k]').forEach(el=>{el.innerText=D[currentLang][el.dataset.k]});
-  if(tipsOpen)renderTips();
-  renderPlan();
-  tourLabels();paintRating();
-}
- 
-/* Navegación */
-function switchTab(id){
-  document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id===id));
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.go)));
- 
-/* Badges */
-function setBadgeK(el,key,bg,fg){el.dataset.k=key;el.innerText=D[currentLang][key];el.style.background=bg;el.style.color=fg}
- 
-/* Fatiga */
-function actualizarFatiga(v){
-  v=Number(v);
-  document.getElementById('horasVal').innerText=v;
-  const col=v<=3?'#10B981':v<=6?'#F59E0B':'#EF4444';
-  const s=document.getElementById('skullSlider');
-  s.style.setProperty('--p',(v-1)/11);s.style.setProperty('--c',col);
-  const k=document.getElementById('ssSkull');k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop');
-  const r=document.getElementById('fatigaResult');
-  if(v<=3)setBadgeK(r,'fat-low',"#D1FAE5","#065F46");
-  else if(v<=6)setBadgeK(r,'fat-mod',"#FEF3C7","#92400E");
-  else setBadgeK(r,'fat-high',"#FEE2E2","#991B1B");
-}
- 
-/* Pomodoro */
-let timerInterval=null,totalSeg=1500,tiempoRestante=1500;
-function actualizarDisplay(){
-  const m=Math.floor(tiempoRestante/60),s=tiempoRestante%60;
-  document.getElementById('timer-display').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-function pomoVisual(){
-  const prog=totalSeg?(totalSeg-tiempoRestante)/totalSeg:0;
-  const w=document.getElementById('pomoWrap');
-  w.style.setProperty('--p',prog);
-  w.style.setProperty('--c',prog<0.4?'#EF4444':prog<0.8?'#F59E0B':'#10B981');
-}
-function fijarMinutos(m){
-  m=Math.max(1,Math.min(180,Math.round(Number(m))));
-  if(!m)return;
-  pausarTimer();totalSeg=tiempoRestante=m*60;
-  document.querySelectorAll('.chip[data-m]').forEach(c=>c.classList.toggle('active',Number(c.dataset.m)===m));
-  reiniciarVisual();actualizarDisplay();
-}
-function reiniciarVisual(){
-  const w=document.getElementById('pomoWrap');w.classList.remove('on','done');
-  w.style.setProperty('--p',0);w.style.setProperty('--c','#EF4444');
-  const msg=document.getElementById('pomoMsg');msg.style.display='none';
-}
-document.querySelectorAll('.chip[data-m]').forEach(c=>c.addEventListener('click',()=>{document.getElementById('customMin').value='';fijarMinutos(c.dataset.m)}));
-document.getElementById('customMin').addEventListener('change',e=>{if(e.target.value){document.querySelectorAll('.chip[data-m]').forEach(c=>c.classList.remove('active'));fijarMinutos(e.target.value)}});
- 
-let celTimeout=null;
-function pomoNota(key,bg,fg){const m=document.getElementById('pomoMsg');setBadgeK(m,key,bg,fg);m.style.display='inline-block'}
-function celebrar(kind){
-  const L=D[currentLang],h=kind==='hab'||kind==='rate';
-  document.getElementById('celebrate').classList.toggle('hab',h);
-  document.getElementById('celTitle').innerText=kind?L[kind+'-title']:L.title;
-  document.getElementById('celText').innerText=kind?L[kind+'-text']:L.text;
-  document.getElementById('celBtn').innerText=L.btn;
-  const box=document.getElementById('celSkulls');box.innerHTML='';
-  const cols=h?['#7C3AED','#A78BFA','#F19CBF','#C4B5FD']:['#10B981','#34D399','#059669','#6EE7B7'];
-  for(let i=0;i<48;i++){
-    const s=document.createElement('span');s.className='cel-skull';
-    const sz=28+Math.random()*44;
-    s.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;--c:'+cols[i%4]+';--r:'+(Math.random()*720-360)+'deg;animation-duration:'+(2.8+Math.random()*3)+'s;animation-delay:'+(Math.random()*2.5)+'s';
-    box.appendChild(s);
-  }
-  document.getElementById('celebrate').classList.add('show');
-  clearTimeout(celTimeout);celTimeout=setTimeout(cerrarCelebracion,9000);
-}
-function cerrarCelebracion(){document.getElementById('celebrate').classList.remove('show');clearTimeout(celTimeout)}
-function iniciarTimer(){
-  if(timerInterval||tiempoRestante<=0)return;
-  const w=document.getElementById('pomoWrap');
-  w.classList.add('on');w.classList.remove('done');
-  pomoNota('go',"#F3EEFF","#6D28D9");
-  pomoVisual();
-  timerInterval=setInterval(()=>{
-    if(tiempoRestante>0){tiempoRestante--;actualizarDisplay();pomoVisual()}
-    if(tiempoRestante<=0){
-      clearInterval(timerInterval);timerInterval=null;
-      w.classList.add('done');
-      pomoNota('pomo-done',"#D1FAE5","#065F46");
-      celebrar();
-    }
-  },1000);
-}
-function pausarManual(){
-  if(!timerInterval)return;
-  pausarTimer();
-  pomoNota('pause',"#FEF3C7","#92400E");
-}
-function pausarTimer(){clearInterval(timerInterval);timerInterval=null}
-function reiniciarTimer(){pausarTimer();tiempoRestante=totalSeg;reiniciarVisual();actualizarDisplay()}
- 
-/* Hábitos: ¿Lo intentarás? */
-function habito(e,ok){
-  e.stopPropagation();
-  const box=e.target.closest('.hab-ask'),r=box.querySelector('.hab-reply');
-  r.dataset.k=ok?'hab-yes':'hab-no';r.innerText=D[currentLang][r.dataset.k];
-  box.classList.add('answered');
-  if(ok)celebrar('hab');
-}
-document.querySelectorAll('.flip-card').forEach(c=>c.addEventListener('click',()=>{
-  if(c.classList.contains('flipped'))return;
-  setTimeout(()=>{const b=c.querySelector('.hab-ask'),r=b.querySelector('.hab-reply');b.classList.remove('answered');r.removeAttribute('data-k');r.innerText=''},650);
-}));
- 
-/* Bienestar mental: "Pero puedes hacer esto" */
-let tipsOpen=false,currentTip=-1;
-function activeTips(){
-  const a=[];document.querySelectorAll('#mental input[type=checkbox]').forEach((c,i)=>{if(c.checked)a.push(i)});
-  if(a.length>=3)a.push(4);
-  return a;
-}
-function popSkull(){const k=document.getElementById('talkSkull');k.classList.remove('pop');void k.offsetWidth;k.classList.add('pop')}
-function renderTips(){
-  const L=D[currentLang],a=activeTips();
-  if(!a.includes(currentTip))currentTip=-1;
-  const box=document.getElementById('tipsChips');box.innerHTML='';
-  a.forEach(i=>{
-    const b=document.createElement('button');
-    b.className='chip'+(i===currentTip?' active':'');b.textContent=L['tip'+i+'-l'];
-    b.onclick=()=>{currentTip=i;renderTips();popSkull()};
-    box.appendChild(b);
-  });
-  document.getElementById('tipsSay').textContent=currentTip<0?L['tips-intro']:L['tip'+currentTip+'-s'];
-}
-function toggleTips(){
-  tipsOpen=!tipsOpen;
-  document.getElementById('tips-panel').hidden=!tipsOpen;
-  if(tipsOpen){renderTips();popSkull()}
-}
- 
-/* Créditos: agradecimiento */
-function agradecer(){
-  const t=document.getElementById('toast');t.classList.add('show');
-  setTimeout(()=>switchTab('inicio'),1300);
-  setTimeout(()=>t.classList.remove('show'),4000);
-}
- 
-/* Quiz y test */
-function responderQuiz(ok){
-  const fb=document.getElementById('quiz-feedback');fb.style.display='block';
-  if(ok){setBadgeK(fb,'q-ok',"#D1FAE5","#065F46");celebrar('quiz')}
-  else setBadgeK(fb,'q-bad',"#FEE2E2","#991B1B");
-}
-function evaluarEstres(){
-  const cbs=document.querySelectorAll('#mental input[type=checkbox]');
-  let n=0;cbs.forEach(c=>{if(c.checked)n++});
-  document.getElementById('progress-bar').style.width=(n/cbs.length*100)+'%';
-  const d=document.getElementById('mental-diagnosis');
-  if(n===0)setBadgeK(d,'men-ok',"#D1FAE5","#065F46");
-  else if(n<=2)setBadgeK(d,'men-mod',"#FEF3C7","#92400E");
-  else setBadgeK(d,'men-high',"#FEE2E2","#991B1B");
-  document.getElementById('tips-wrap').hidden=n===0;
-  if(n===0){tipsOpen=false;currentTip=-1;document.getElementById('tips-panel').hidden=true}
-  else if(tipsOpen)renderTips();
-}
- 
-/* v1.0: Mi plan de hábitos */
-const PE=['👀','⏰','🍅','🔕','🌙','🧘','🔐','📧','📵','💬'];
-const NC=['#FFF3B0','#FFD6E8','#E4DBFF','#CFF3E4','#FFE3C7','#D6E9FF'];
-function mk(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
-function buildSheet(sel){
-  const es=currentLang==='ES',L=D[currentLang],sh=document.getElementById('plan-sheet');
-  sh.innerHTML='';
-  const head=mk('div','ps-head');
-  head.appendChild(mk('div','ps-title',es?'💜 Mi plan de hábitos 💜':'💜 My habit plan 💜'));
-  head.appendChild(mk('div','ps-sub',es?'LernMind · Bienestar digital universitario 🌿':'LernMind · College digital wellbeing 🌿'));
-  head.appendChild(mk('div','ps-meta','📅 '+new Date().toLocaleDateString(es?'es-CO':'en-US',{day:'numeric',month:'long',year:'numeric'})+'   ·   ✍️ '+(es?'Nombre: ____________________':'Name: ____________________')));
-  sh.appendChild(head);
-  const g=mk('div','ps-grid');
-  sel.forEach((c,i)=>{
-    const n=Number(c.dataset.plan),note=mk('div','ps-note');
-    note.style.background=NC[i%NC.length];
-    note.appendChild(mk('div','ps-emoji',PE[n]));
-    const b=mk('div');
-    b.appendChild(mk('div','ps-text',L['p'+n]));
-    b.appendChild(mk('div','ps-check','⬜ '+(es?'¡Lo logré hoy!':'Done today!')));
-    note.appendChild(b);g.appendChild(note);
-  });
-  sh.appendChild(g);
-  sh.appendChild(mk('div','ps-foot',es?'🌟 ¡Cada pequeño hábito cuenta! Lerni cree en ti 💜':'🌟 Every small habit counts! Lerni believes in you 💜'));
-}
-function planBoxes(){return [...document.querySelectorAll('#plan input[type=checkbox]')]}
-function renderPlan(){
-  const L=D[currentLang],bx=planBoxes(),sel=bx.filter(c=>c.checked);
-  const out=document.getElementById('plan-out');
-  document.getElementById('plan-bar').style.width=(sel.length/bx.length*100)+'%';
-  const cnt=document.getElementById('plan-count');
-  cnt.innerText=currentLang==='ES'?sel.length+' de '+bx.length+' hábitos elegidos':sel.length+' of '+bx.length+' habits chosen';
-  if(!sel.length){out.innerHTML='';const p=document.createElement('p');p.textContent=L['plan-empty'];p.style.color='var(--text-muted)';out.appendChild(p)}
-  else{out.innerHTML='';const ol=document.createElement('ol');sel.forEach(c=>{const li=document.createElement('li');li.textContent=L['p'+c.dataset.plan];ol.appendChild(li)});out.appendChild(ol)}
-  document.getElementById('plan-dl').disabled=!sel.length;
-  document.getElementById('plan-pr').disabled=!sel.length;
-  document.querySelectorAll('.tip-add').forEach(b=>{
-    const on=bx.find(c=>c.dataset.plan===b.dataset.plan).checked;
-    b.classList.toggle('done',on);
-    b.innerText=on?L['tip-added']:(currentLang==='ES'?'Sumar a mi plan':'Add to my plan');
-  });
-  buildSheet(sel);
-}
-function sumarPlan(btn){
-  const c=planBoxes().find(x=>x.dataset.plan===btn.dataset.plan);
-  if(c.checked)return;
-  c.checked=true;renderPlan();
-  const t=document.getElementById('toast');
-  t.querySelector('span:last-child').innerText=D[currentLang]['plan-added'];
-  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);
-  setTimeout(()=>{t.querySelector('span:last-child').innerText=D[currentLang]['toast-msg']},3200);
-}
-function descargarPlan(){
-  const L=D[currentLang],es=currentLang==='ES',sel=planBoxes().filter(c=>c.checked);
-  if(!sel.length)return;
-  const txt='💜 '+L['plan-title']+' 💜\n━━━━━━━━━━━━━━━━━━━━\n\n'+
-    sel.map(c=>PE[c.dataset.plan]+' '+L['p'+c.dataset.plan]+'\n   ⬜ '+(es?'¡Lo logré hoy!':'Done today!')).join('\n\n')+
-    '\n\n🌟 '+(es?'¡Cada pequeño hábito cuenta! Lerni cree en ti 💜':'Every small habit counts! Lerni believes in you 💜')+'\n';
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
-  a.download='mi-plan-lernmind.txt';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-document.querySelectorAll('.flip-card').forEach(c=>{
-  c.tabIndex=0;c.setAttribute('role','button');
-  c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
-});
-document.querySelectorAll('[data-k]').forEach(el=>{if(!el.innerText.trim()&&D[currentLang][el.dataset.k])el.innerText=D[currentLang][el.dataset.k]});
-renderPlan();
- 
-/* Pintar a Lerni */
-(()=>{
-const ART='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDEyLjA4cHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMSwgLmNscy0yIHsKICAgICAgICBmaWxsOiBub25lOwogICAgICAgIHN0cm9rZTogI2YxOWNiZjsKICAgICAgICBzdHJva2UtbGluZWNhcDogcm91bmQ7CiAgICAgICAgc3Ryb2tlLWxpbmVqb2luOiByb3VuZDsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDYuM3B4OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg5LjQzLDIwNS45M2wzLjYtMTUuMjFjNC4xNC0xNy40OC03LjY4LTMzLjk0LTI1LjAzLTM3Ljk4LTE4LjM5LTQuMjgtMzYuNzEsNi41Mi00MS4wMSwyMy44LTQuMzIsMTcuMzgsNywzNC44NSwyNi4wNCwzOC45bDEyLjQzLDIuNjUsMS45NC40MiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iODkuNDIiIHkxPSIyMDUuOTMiIHgyPSI2Ny40MSIgeTI9IjIxOC41MSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI4OS40MiAyMDUuOTMgOTAuNzUgMjA2Ljc5IDMxMi44NCAzNTAuODEgMzExLjAxIDM5Ni41NSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIxMjguOTcgNTE2LjUxIDc2LjI0IDQ4OS41OCA2Ny43OSAyMTguNTQiLz4KICA8L2c+CiAgPGc+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bDEuODYuMDUsMTYuMi4zOWMxOC45NS40NiwzMy44Ni0xMy41LDM0Ljc5LTMwLjU0Ljk4LTE4LjA1LTEzLjc1LTMzLjE4LTMyLjUyLTMzLjg3LTE4Ljg4LS42OS0zNS42MywxMy4zNS0zNS4yNCwzMS45N2wuMjUsMTEuOTQuMDUsMS44NiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iOTIyLjA2IiB5MT0iMzA4Ljk3IiB4Mj0iOTM2LjY4IiB5Mj0iMzI3LjE3Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bC0uNCwxLjcxLTIuOTIsMTIuMjctODAuMTEsMjM4LjY1Yy0xLjg1LDUuNS02Ljk4LDcuMzktMTIuMDksOC4zMmwtNDguNiw4LjgyIi8+CiAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjkyMi4wNiAzMDguOTcgOTIwLjUzIDMwOS40NSA2NjQuMDUgMzg5LjQ0IDY1Mi44NCA0MzIuNDUiLz4KICA8L2c+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjYwLjU1LDg2MC42N2MtMTcuODMtMy4yOS00OS42NS0xMS40Ny04Mi4wMi0zMy45NC0xMS40OC03Ljk3LTM4LjItMjguMjctNTguMjUtNjIuNzEtNDkuNDctODQuOTktMTUuMTEtMTc5LjcxLTUuMTUtMjAxLjAyLDIuNzUtNS44OCwzLjM0LTExLjcyLDYuOTktMTYuNTlsMTAuMjgtMTMuNzFjMzkuMzktNTkuNjcsOTAuNDctOTMuNDcsMTU2LjI4LTEyMS42OC43NS0uMzIsMS41Mi0uOTcsMS45NS4wNCwxMDIuMTEtMzYuNjQsMjE2LjIyLTMxLjQ5LDMxNS45NywxMC40bDMzLjQyLDE4LjQ0YzU0Ljc5LDMwLjIzLDk1LjAyLDc1LjkzLDEyMi4xNSwxMjguMWw2LjEzLDE1LjMyYzI4LjYzLDcxLjYsMjAuNDksMTU3LjktMzIuNDMsMjE4LjctMTYuODIsMTkuMzMtMzcuNDYsMzQuODUtNTkuNiw0Ny45MmwtMzMuNTMsMTMuNjljLTMuNzEsMS43Mi03LjQxLDMuNDQtMTEuMTIsNS4xNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4OS41OSw4MTEuMThjLTI0Ljg1LTI3LjY0LTI2Ljc2LTU3LjA5LTI3LjIyLTY2LjUzLTIuMjktNDcuMSwyOC4xNS04NC44NCw1NC45Mi0xMDMuMTksMjUuNTctMTcuNTIsNTMuOS0yOS40OSw4NS43OC0zNi4yNiw4LjE3LTEuNDEsMTYuMjEtLjksMjMuOTgsMS45OWwxMTkuNzMsNDQuNTksMTI1Ljg1LTM3LjMyYzEwLjMxLTMuMDYsMTkuMzguNTcsMjkuNTMsMy4yMSw0MS4yMiwxMy4wOSw3Ny4xNSwzNS44NCwxMDAuNTcsNjcuMzYsMzEuMzgsNDIuMjQsMjcuNjQsOTMuMjktNC4xOSwxMzMuMzMtNy44Myw5Ljg1LTE0LjE5LDE4LjktMjUuOTksMjYuMTQtNy41Nyw0LjY1LTE0LjIsMTAuOTktMjMuMzEsMTMuMzgtNTYsMTQuNzItMTEyLjA1LDIxLjMyLTE3MC43OCwyMS42NGwtNzcuMTUtMi41M2MtMjcuNzEtMi43Mi01Mi43Ny01Ljc2LTc0LjgxLTguNzctMzIuOTEtNC41LTUwLjQ0LTguMzctNzIuNzItMTcuMTMtMTguMDUtNy4wOS00My43NS0xNy4xOC02NC4xOS0zOS45MloiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIzMTIuNzkiIGN5PSI3MjguOTMiIHJ4PSIzNS4xMiIgcnk9IjQ4LjIxIi8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNTY5LjkzIiBjeT0iNzM0Ljg4IiByeD0iMzUuMTIiIHJ5PSI0OC4yMSIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMiIgY3g9IjQ0My4zNSIgY3k9Ijc3MC4xNCIgcng9IjE2LjUiIHJ5PSIyNy45MyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM0NS42Mjc0IDExNzkuMDM4OSkgcm90YXRlKC04Ny40Njg0KSIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQxMi4yNCw2MTAuODFjLTcuMjItNS4yNi0yLjM2LTE0LjczLTUuNjUtMTcuOTYtMS4yMy0xLjE4LTIuODktMS42OC00LjY2LTIuNDQtNC40NS0xLjgxLTEwLjk0LTQuNDQtMTUuMjgtNi4yMS00LjMxLTEuNjUtNy44NS0zLjQxLTExLjUyLTYuMTUtMTguOTQtMTMuNDgtMjkuMTgtMzUuNTYtMjkuMDQtNTguNTguMDMtNDQuNjgsMzguMDMtODAuOTIsODAuNC04Ny41Myw0My4wOC04Ljc5LDkyLjA3LDcuNDEsMTE0LjY4LDQ1LjkzLDEwLjk1LDE3LjgyLDE1LjI2LDQwLjc2LDkuNzcsNjAuOS02LjMsMjQuNzQtMjQuOTIsNDMuMDQtNDkuMDUsNTEuMi0yLjIyLDEuMDEtNC40MSwyLjM4LTUuODIsNC4zLTQuMjYsNS44OC0xLjE3LDE1LjYtOC45LDE4LjEtMy4zMywxLjI1LTcuMTMuOTUtMTAuNjQuODUtMi4xMi0uMTQtMy43Ny0uMTQtNS4wOS0uOTYtLjk4LS42NS0xLjI4LTEuODQtMS4zOC0zLjY5LS4xMi0yLjctLjE1LTYuNjctLjIyLTkuNTgsMC0zLjQ1LS4xNS03Ljk3LTIuOTgtMTAuMDMtNS42Ni00LjM2LTguMiw0LjgxLTkuMDksMTAuMS0uNTMsMy0uNjcsNi4zMy0uNzgsOS4xMy4wNCwzLjgxLTMuNzEsNC42NS02Ljk5LDQuNjYtMi42My0uMDEtMy43NS0uOTMtNC4wMi00LjAzLS42My01LjEzLS45Ny0xMS44My0xLjc4LTE2LjgyLS43OC0zLjc1LTUuODMtMy4wNC04LjQxLTEuNi0zLjgyLDIuMTktMy42NSw4LjA1LTMuODMsMTIuMDItLjA5LDMuMDIuMjQsNS45Mi0xLjYyLDguMTktMS4zNiwxLjU2LTMuNjIsMi4wMy01LjY0LDIuMjMtNC40LjM5LTguOTguMzUtMTIuNDItMmwtLjA0LS4wM1pNNDAwLjU1LDU1Ny4yOGMxMy4wNS0xMC4zNywxOS45NS0zMy4wNiw3Ljc5LTQ2LjUzLTIuODMtMy4xNS02LjMtNS4yNy0xMC41LTQuOS0yLjk0LjIxLTUuOTcsMS4xNy04LjU0LDIuNDQtMTMsNi41NS0xOS43NiwyNC4xNC0xNi4xNSwzOC41MSwxLjExLDQuMTEsMy40NSw4LjE5LDYuNzgsMTAuNjksNS44Myw0LjI1LDE0Ljc4LDQuMjEsMjAuNTgtLjE4bC4wNS0uMDNaTTUyNS41MSw1NTAuNTNjMy41NS0xMi4zNy42MS0yNi40My04LjEtMzUuNzYtNC45MS01LjI4LTExLjg5LTkuMzctMTkuMTEtNy4yNy0zLjM3Ljg4LTYuNjcsMi40MS04Ljk5LDUuMDktMy4yMiwzLjkzLTQuNDUsMTAuNDEtNC42NywxNS4zNy0uMjIsNi41NCwyLjU2LDEyLjU1LDQuNiwxOC42MiwyLjQyLDcuOSw4LjUxLDE0LjI4LDE2LjcyLDE1LjY3LDQuOTEuOTYsOS43OS0uMSwxMy43LTMuNDYsMi42NC0yLjE0LDQuODItNS4wMSw1Ljg1LTguMmwuMDItLjA1WiIvPgo8L3N2Zz4=';
-const T={
- es:{nav:'Pintar',title:'Módulo 6: Pinta a Lerni',sub:'Colorea el dibujo como quieras con tu pincel y luego guárdalo o imprímelo.',
-  tools:'Herramientas',brush:'🖌️ Pincel',eraser:'🧽 Borrador',color:'Color',size:'Grosor del pincel',undo:'↩ Deshacer',clear:'🗑 Borrar todo',
-  save:'💾 Guardar PNG',print:'🖨 Imprimir',home:'Inicio',next:'Siguiente módulo',say:'¡Hazme del color que quieras! Mi favorito es el lila 💜',confirm:'¿Borrar todo tu dibujo?'},
- en:{nav:'Paint',title:'Module 6: Paint Lerni',sub:'Color the drawing any way you like with your brush, then save or print it.',
-  tools:'Tools',brush:'🖌️ Brush',eraser:'🧽 Eraser',color:'Color',size:'Brush size',undo:'↩ Undo',clear:'🗑 Clear all',
-  save:'💾 Save PNG',print:'🖨 Print',home:'Home',next:'Next module',say:'Paint me any color you want! My favorite is lilac 💜',confirm:'Clear your whole drawing?'}
-};
-const lang=()=>T[(typeof currentLang!=='undefined'&&currentLang==='EN')?'en':'es'];
-const COLORS=['#7C3AED','#A78BFA','#C4B5FD','#F19CBF','#EF4444','#F59E0B','#FDE047','#10B981','#3B82F6','#2A1B4D','#8B5A2B','#FFFFFF'];
- 
-function paintLang(){const L=lang();document.querySelectorAll('[data-pt]').forEach(e=>e.textContent=L[e.dataset.pt])}
-const _tl=window.toggleLanguage;window.toggleLanguage=function(){_tl();paintLang()};
-paintLang();
- 
-const sheet=document.getElementById('paint-sheet');
-document.getElementById('pArt').src=ART;
-const cv=document.getElementById('pCanvas'),ctx=cv.getContext('2d');
-let color='#7C3AED',tool='brush',size=22,drawing=false,last=null;const undo=[];
-const enc=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
-const BRUSH_CUR='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDEwMDAgMTAwMCI+PGRlZnM+PHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmMTljYmY7CiAgICAgIH0KICAgIDwvc3R5bGU+PC9kZWZzPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjQ5Ni45OSIgY3k9IjY0OC4xMiIgcng9Ijc4LjU0IiByeT0iMzcuMTgiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02NzYuMDEsOTA3LjcxbC0xMC44NC03My44Ni0xMS41Ny01NC4yNWMtLjIzLTIuMDgtLjUyLTQuMTctLjktNi4yNS0uNzQtNC4xLTEuNzQtOC4xLTIuOTktMTEuOTdsLS4xMS0uNTRjLS4zOC0xLjc5LTEuMDEtMy40My0xLjg0LTQuOTEtMTYuMjgtNDEuNDYtNjEuMTktNjYuOTItMTA4LjEtNTguNDktNS4xNi45My0xMC4xNiwyLjI0LTE0Ljk3LDMuODktNTIuOTIsMS4yMy05NS40Myw0My4xNS05NS40Myw5NC42OCwwLDI5LjA5LDEzLjU1LDU1LjEyLDM0Ljg3LDcyLjQ5LDEuMjUsMS42MywyLjgyLDMuMDksNC43Miw0LjI3bDYzLjQxLDM5LjM4LDY1LjgxLDM1LjIzYzExLjU0LDYuMTgsMjUuNTYtMS45MSwyNS45OC0xNWwuNDctMTQuNTYsMjguNTUsOS4yNmMxMi40Niw0LjA0LDI0LjgyLTYuNDEsMjIuOTItMTkuMzZaIi8+PGc+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDQ0LjM0LDM0OC41Yy0yLjUzLjE4LTUuMTQsMS03LjM2LDIuMS0xMS4xOSw1LjY0LTE3LjAxLDIwLjc4LTEzLjksMzMuMTYuOTYsMy41NCwyLjk3LDcuMDUsNS44NCw5LjIxLDUuMDIsMy42NiwxMi43MiwzLjYyLDE3LjcyLS4xNmwuMDQtLjAzYzExLjIzLTguOTMsMTcuMTctMjguNDYsNi43MS00MC4wNi0yLjQ0LTIuNzEtNS40Mi00LjU0LTkuMDQtNC4yMloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01MzAuODIsMzQ5LjkzYy0yLjkuNzYtNS43NCwyLjA4LTcuNzQsNC4zOC0yLjc3LDMuMzgtMy44Myw4Ljk3LTQuMDIsMTMuMjMtLjE5LDUuNjMsMi4yMSwxMC44LDMuOTYsMTYuMDMsMi4wOSw2LjgsNy4zMywxMi4yOSwxNC4zOSwxMy40OSw0LjIzLjgzLDguNDMtLjA5LDExLjc5LTIuOTgsMi4yOC0xLjg1LDQuMTUtNC4zMSw1LjAzLTcuMDZsLjAyLS4wNWMzLjA2LTEwLjY1LjUzLTIyLjc1LTYuOTgtMzAuNzgtNC4yMy00LjU0LTEwLjI0LTguMDYtMTYuNDUtNi4yNloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00ODkuOCw4Mi4xOGMtNjUuMzYsMC0xMTguMzQsMTE0LjQtMTE4LjM0LDI1NS41M3M1Mi45OCwyNTUuNTMsMTE4LjM0LDI1NS41MywxMTguMzQtMTE0LjQsMTE4LjM0LTI1NS41My01Mi45OC0yNTUuNTMtMTE4LjM0LTI1NS41M1pNNTMzLjkyLDQyMC45MmMtMS45MS44Ny0zLjgsMi4wNC01LjAxLDMuNy0zLjY3LDUuMDYtMS4wMSwxMy40My03LjY2LDE1LjU4LTIuODYsMS4wNy02LjE0LjgyLTkuMTYuNzMtMS44Mi0uMTItMy4yNS0uMTItNC4zOC0uODItLjg1LS41Ni0xLjEtMS41OC0xLjE5LTMuMTctLjEtMi4zMy0uMTMtNS43NC0uMTktOC4yNCwwLTIuOTctLjEzLTYuODYtMi41Ni04LjY0LTQuODctMy43NS03LjA2LDQuMTQtNy44Miw4LjY5LS40NiwyLjU4LS41OCw1LjQ1LS42Nyw3Ljg2LjAzLDMuMjgtMy4yLDQuMDEtNi4wMiw0LjAyLTIuMjYtLjAxLTMuMjMtLjgtMy40Ni0zLjQ3LS41NC00LjQyLS44My0xMC4xOS0xLjU0LTE0LjQ4LS42Ny0zLjIzLTUuMDItMi42Mi03LjI0LTEuMzgtMy4yOSwxLjg5LTMuMTQsNi45My0zLjMsMTAuMzQtLjA4LDIuNi4yMSw1LjEtMS40LDcuMDUtMS4xNywxLjM1LTMuMTIsMS43NS00Ljg1LDEuOTItMy43OS4zMy03LjczLjMtMTAuNjktMS43MmwtLjA0LS4wM2MtNi4yMi00LjUzLTIuMDMtMTIuNjgtNC44Ni0xNS40Ni0xLjA2LTEuMDItMi40OC0xLjQ0LTQuMDEtMi4xLTMuODMtMS41Ni05LjQyLTMuODItMTMuMTUtNS4zNC0zLjcxLTEuNDItNi43Ni0yLjk0LTkuOTItNS4yOS0xNi4zMS0xMS42LTI1LjEyLTMwLjYxLTI1LTUwLjQzLjAyLTM4LjQ2LDMyLjc0LTY5LjY3LDY5LjIxLTc1LjM2LDM3LjA4LTcuNTcsNzkuMjYsNi4zOCw5OC43MywzOS41NCw5LjQzLDE1LjM0LDEzLjE0LDM1LjA5LDguNDEsNTIuNDMtNS40MiwyMS4zLTIxLjQ2LDM3LjA1LTQyLjIyLDQ0LjA4WiIvPjwvZz48L3N2Zz4=';
-const ERASER_CUR=enc('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 32 32"><rect x="4" y="12" width="22" height="13" rx="3" transform="rotate(-30 15 18)" fill="#F19CBF"/></svg>');
-function setCursor(){
-  const c=tool==='brush'?'url("'+BRUSH_CUR+'") 20 4':ERASER_CUR+' 8 26';
-  cv.style.setProperty('--cur-brush',c+',crosshair');
-}
-function setColor(c){color=c;tool='brush';document.getElementById('pPick').value=c;mark();setCursor()}
-function mark(){
-  document.getElementById('pBrush').classList.toggle('on',tool==='brush');
-  document.getElementById('pEraser').classList.toggle('on',tool==='eraser');
-  document.querySelectorAll('#pSw .sw').forEach(b=>b.classList.toggle('on',tool==='brush'&&b.dataset.c.toLowerCase()===color.toLowerCase()));
-}
-const sw=document.getElementById('pSw');
-COLORS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label',c);b.onclick=()=>setColor(c);sw.appendChild(b)});
-document.getElementById('pPick').oninput=e=>setColor(e.target.value);
-document.getElementById('pBrush').onclick=()=>{tool='brush';mark();setCursor()};
-document.getElementById('pEraser').onclick=()=>{tool='eraser';mark();setCursor()};
-document.getElementById('pSize').oninput=e=>size=Number(e.target.value);
-function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
-function snap(){undo.push(ctx.getImageData(0,0,cv.width,cv.height));if(undo.length>12)undo.shift()}
-function stroke(a,b){
-  ctx.globalCompositeOperation=tool==='eraser'?'destination-out':'source-over';
-  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.lineJoin='round';
-  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
-  if(a.x===b.x&&a.y===b.y){ctx.beginPath();ctx.arc(a.x,a.y,size/2,0,7);ctx.fill()}
-}
-cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);snap();drawing=true;last=pt(e);stroke(last,last)});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);stroke(last,p);last=p});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drawing=false}));
-document.getElementById('pUndo').onclick=()=>{const s=undo.pop();if(s)ctx.putImageData(s,0,0)};
-document.getElementById('pClear').onclick=()=>{if(confirm(lang().confirm)){snap();ctx.clearRect(0,0,cv.width,cv.height)}};
- 
-const lines=new Image();lines.src=ART;
-function compose(){
-  const o=document.createElement('canvas');o.width=o.height=1000;const c=o.getContext('2d');
-  c.fillStyle='#fff';c.fillRect(0,0,1000,1000);c.drawImage(cv,0,0);c.drawImage(lines,0,0,1000,1000);
-  return o.toDataURL('image/png');
-}
-document.getElementById('pSave').onclick=()=>{
-  const a=document.createElement('a');a.href=compose();a.download='mi-lerni-pintado.png';document.body.appendChild(a);a.click();a.remove();
-};
-document.getElementById('pPrint').onclick=()=>{
-  sheet.innerHTML='';const im=new Image();
-  im.onload=()=>{document.body.classList.add('printing-paint');window.print();setTimeout(()=>document.body.classList.remove('printing-paint'),500)};
-  im.src=compose();sheet.appendChild(im);
-};
-mark();setCursor();
-})();
- 
-/* Guía de Lerni: mascota grande */
-const TL={
-  ES:{next:'Siguiente 👉',start:'¡Sí, vamos! 👉',skip:'Omitir intro',close:'Cerrar',finish:'Finalizar',
-      tip:'Dar clic si necesitas ver el recorrido de nuevo',
-      hi:'¡Gracias por tu calificación! 💜 Me alegra que LernMind te haya servido. ¡Sigue cuidando tu bienestar digital!',
-      lo:'¡Gracias por tu sinceridad! 💜 Seguiré mejorando para ayudarte mejor.'},
-  EN:{next:'Next 👉',start:"Yes, let's go! 👉",skip:'Skip intro',close:'Close',finish:'Finish',
-      tip:'Click if you need to see the tour again',
-      hi:'Thanks for your rating! 💜 I am glad LernMind was useful. Keep taking care of your digital wellbeing!',
-      lo:'Thanks for your honesty! 💜 I will keep improving to help you better.'}
-};
-const TM={
-  ES:[
-    "¡Hola! 👋 Soy Lerni, la mascota de LernMind 💜",
-    "Este es el menú: desde aquí entras a los 5 módulos, a tu plan de hábitos y a los créditos.",
-    "Con este botón cambias toda la página entre español e inglés 🌎.",
-    "Esta es la pantalla de inicio: te da la bienvenida y resume de qué trata LernMind.",
-    "Aquí están los 5 módulos de aprendizaje. Puedes entrar a cualquiera con un clic.",
-    "Módulo 1: desliza la calavera y te muestro qué tan cansada queda tu vista según las horas de pantalla 👀.",
-    "Módulo 2: el temporizador Pomodoro. Elige 5, 15, 25, 45 o 60 minutos, o escribe los tuyos ⏱️.",
-    "Módulo 3: toca las tarjetas para voltearlas y descubrir posturas y estiramientos. Luego te pregunto si los intentarás 💪.",
-    "Módulo 4: un quiz para detectar phishing. ¿Te animas a responderlo? 🛡️",
-    "Módulo 5: marca lo que te pasa y la barra te muestra tu nivel de sobrecarga digital 💜.",
-    "Al final de cada módulo me encuentras con «Tu consejo para hoy». Con «Sumar a mi plan» lo guardas.",
-    "En «Mi plan» eliges tus hábitos y descargas o imprimes tu plan personal 📝.",
-    "Módulo 6: pinta a Lerni como quieras con el pincel y luego guarda o imprime tu dibujo 🎨.",
-    ["Y aquí están los créditos del proyecto. ¡Ya conoces todo LernMind! 🎉",
-     "¡Muchas gracias por recorrer LernMind conmigo! 💜 ¿Quieres calificar tu experiencia de 1 a 5 calaveras?"]
-  ],
-  EN:[
-    "Hi there! 👋 I'm Lerni, the LernMind mascot 💜",
-    "This is the menu: from here you reach the 5 modules, your habit plan and the credits.",
-    "With this button you switch the whole page between Spanish and English 🌎.",
-    "This is the home screen: it welcomes you and sums up what LernMind is about.",
-    "Here are the 5 learning modules. You can enter any of them with one click.",
-    "Module 1: slide the skull and I'll show you how tired your eyes get depending on screen hours 👀.",
-    "Module 2: the Pomodoro timer. Pick 5, 15, 25, 45 or 60 minutes, or type your own ⏱️.",
-    "Module 3: tap the cards to flip them and discover postures and stretches. Then I'll ask if you'll try them 💪.",
-    "Module 4: a quiz to spot phishing. Want to give it a try? 🛡️",
-    "Module 5: check what happens to you and the bar shows your digital overload level 💜.",
-    "At the end of each module you'll find me with “Your tip for today”. Tap “Add to my plan” to save it.",
-    "In “My plan” you pick your habits and download or print your personal plan 📝.",
-    "Module 6: paint Lerni any way you like with the brush, then save or print your drawing 🎨.",
-    ["And here are the project credits. Now you know all of LernMind! 🎉",
-     "Thank you so much for exploring LernMind with me! 💜 Would you like to rate your experience from 1 to 5 skulls?"]
-  ]
-};
-const TS=[
-  {tab:'inicio',sel:null},
-  {tab:'inicio',sel:'nav'},
-  {tab:'inicio',sel:'.lang-btn'},
-  {tab:'inicio',sel:'#inicio .hero-card'},
-  {tab:'inicio',sel:'#inicio .grid-3'},
-  {tab:'bienestar',sel:'#bienestar .interactive-box'},
-  {tab:'tiempo',sel:'#tiempo .grid-2 > .card:nth-child(2)'},
-  {tab:'habitos',sel:'#habitos .grid-3'},
-  {tab:'ciberseguridad',sel:'#ciberseguridad .grid-2 > .card:nth-child(2)'},
-  {tab:'mental',sel:'#mental > .card'},
-  {tab:'mental',sel:'#mental .tip-day'},
-  {tab:'plan',sel:'#plan .grid-2'},
-  {tab:'pintar',sel:'#pintar .grid-2'},
-  {tab:'creditos',sel:'#ratingCard',rate:true}
-];
-let tourOn=false,tStep=0,tBusy=false,tRated=0,spotEl=null,tToken=0;
-const $id=i=>document.getElementById(i);
-const TLx=()=>TL[currentLang];
- 
-function typeText(txt,token,cb){
-  const el=$id('tgText'),ch=Array.from(txt);let i=0;el.textContent='';
-  const iv=setInterval(()=>{
-    if(token!==tToken||!tourOn){clearInterval(iv);return}
-    el.textContent=ch.slice(0,++i).join('');
-    if(i>=ch.length){clearInterval(iv);if(cb)cb()}
-  },20);
-}
-function rateRow(){
-  const r=document.createElement('div');r.className='rate-row';
-  for(let n=1;n<=5;n++){const b=document.createElement('button');b.className='rate-skull';b.dataset.n=n;b.setAttribute('aria-label',n+'/5');b.innerHTML='<span></span>';b.onclick=()=>rate(n);r.appendChild(b)}
-  return r;
-}
-function sayList(list,token,withRate){
-  tBusy=true;tourLabels();
-  let i=0;
-  (function nxt(){
-    if(token!==tToken||!tourOn)return;
-    const isLast=i===list.length-1;
-    typeText(list[i],token,()=>{
-      if(isLast){
-        if(withRate){const r=$id('tgRate');r.innerHTML='';r.appendChild(rateRow());paintRating()}
-        tBusy=false;tourLabels();return;
-      }
-      i++;setTimeout(nxt,1300);
-    });
-  })();
-}
-function tourLabels(){
-  const L=TLx(),last=TS[tStep]&&TS[tStep].rate;
-  $id('waSkip').textContent=last?L.close:L.skip;
-  $id('waNext').textContent=last?L.finish:(tStep===0?L.start:L.next);
-  $id('waNext').disabled=tBusy;
-  document.querySelector('.tg-mascot').classList.toggle('talking',tBusy&&tourOn);
-  $id('launchTxt').textContent=L.tip;
-  $id('tour-launch').setAttribute('aria-label',L.tip);
-}
-function setSide(side){
-  const d=$id('tour-dock');
-  if(d.classList.contains('side-'+side))return;
-  d.classList.remove('side-l','side-r');void d.offsetWidth;d.classList.add('side-'+side);
-}
-function syncSpot(){
-  const s=$id('tour-spot');
-  if(spotEl){
-    const r=spotEl.getBoundingClientRect(),p=10;
-    s.style.left=(r.left-p)+'px';s.style.top=(r.top-p)+'px';s.style.width=(r.width+2*p)+'px';s.style.height=(r.height+2*p)+'px';
-  }else{s.style.left='50%';s.style.top='42%';s.style.width='0px';s.style.height='0px'}
-}
-function spotLoop(){if(!tourOn)return;syncSpot();requestAnimationFrame(spotLoop)}
-function centerTarget(el){
-  if(el.closest('header')){window.scrollTo({top:0,behavior:'smooth'});return}
-  const dockH=$id('tour-dock').offsetHeight,areaTop=88,areaBottom=innerHeight-dockH-18,areaH=areaBottom-areaTop;
-  const abs=el.getBoundingClientRect().top+window.scrollY,h=el.offsetHeight;
-  const elTop=h+20>=areaH?areaTop+10:areaTop+(areaH-h)/2;
-  window.scrollTo({top:Math.max(0,abs-elTop),behavior:'smooth'});
-}
-function goStep(i){
-  tStep=i;const st=TS[i],token=++tToken;
-  spotEl=null;tBusy=true;tourLabels();
-  $id('tgRate').innerHTML='';$id('tgText').textContent='';
-  switchTab(st.tab);
-  setTimeout(()=>{
-    if(token!==tToken||!tourOn)return;
-    const el=st.sel?document.querySelector(st.sel):null;
-    spotEl=el;if(el)centerTarget(el);
-    if(el){const r=el.getBoundingClientRect(),c=r.left+r.width/2;
-      setSide(r.width>innerWidth*.6?(i%2?'r':'l'):(c<innerWidth/2?'r':'l'))}
-    else setSide('l');
-    const m=TM[currentLang][i];
-    sayList(Array.isArray(m)?m:[m],token,!!st.rate);
-  },420);
-}
-function tourStart(){
-  tourOn=true;tToken++;
-  $id('tgText').textContent='';$id('tgRate').innerHTML='';
-  $id('tour-launch').hidden=true;$id('tour-dock').hidden=false;
-  document.body.classList.add('tour-on');
-  setSide('l');
-  document.body.style.paddingBottom=($id('tour-dock').offsetHeight+40)+'px';
-  spotLoop();goStep(0);
-}
-function tourNext(){
-  if(tBusy)return;
-  if(TS[tStep].rate){tourClose();return}
-  goStep(tStep+1);
-}
-function tourClose(){
-  tourOn=false;tToken++;spotEl=null;tBusy=false;
-  document.body.classList.remove('tour-on');document.body.style.paddingBottom='';
-  const d=$id('tour-dock');d.hidden=true;d.classList.remove('side-l','side-r');
-  $id('tour-launch').hidden=false;tourLabels();
-}
-function paintRating(){
-  document.querySelectorAll('.rate-skull').forEach(b=>b.classList.toggle('on',Number(b.dataset.n)<=tRated));
-  const m=$id('rateMsg');if(m)m.textContent=tRated?(tRated>=4?TLx().hi:TLx().lo):'';
-}
-function rate(n){
-  const prev=tRated;tRated=n;
-  try{localStorage.setItem('lernmind_calificacion',String(n))}catch(e){}
-  paintRating();
-  if(n===5&&prev!==5)celebrar('rate');
-  if(tourOn)typeText(n>=4?TLx().hi:TLx().lo,tToken);
-}
-document.querySelectorAll('#ratingCard .rate-skull').forEach(b=>b.onclick=()=>rate(Number(b.dataset.n)));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tourOn)tourClose()});
-window.addEventListener('resize',()=>{if(tourOn)document.body.style.paddingBottom=($id('tour-dock').offsetHeight+40)+'px'});
-tourLabels();
-$id('tour-launch').hidden=false;
-if(!/notour/.test(location.search))setTimeout(tourStart,900);
-</script>
-</body>
-</html>
+  "Cada":"Every","20 minutos":"20 minutes",", mir
