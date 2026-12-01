@@ -141,7 +141,19 @@ header {
 nav {
   display: flex;
   gap: 4px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar {
+  display: none;
+}
+nav > .nav-btn:first-child {
+  margin-left: auto;
+}
+nav > .nav-btn:last-child {
+  margin-right: auto;
 }
 .nav-btn {
   background: transparent;
@@ -156,6 +168,8 @@ nav {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex: none;
+  white-space: nowrap;
 }
 .nav-btn:hover {
   color: var(--primary);
@@ -191,13 +205,13 @@ nav {
     padding-top: 170px;
   }
   nav {
-    justify-content: center;
+    width: 100%;
   }
 }
-@media(min-width:901px) and (max-width:1500px) {
+@media(min-width:901px) and (max-width:1800px) {
   .nav-btn {
-    padding: 8px 8px;
-    font-size: .78rem;
+    padding: 7px 7px;
+    font-size: .76rem;
     gap: 4px;
   }
   nav {
@@ -205,6 +219,13 @@ nav {
   }
   .brand {
     font-size: 1.2rem;
+  }
+}
+@media(min-width:901px) and (max-width:1450px) {
+  .nav-btn {
+    padding: 6px 5px;
+    font-size: .72rem;
+    gap: 3px;
   }
 }
 
@@ -1028,7 +1049,19 @@ input[type=range] {
 }
 #pCanvas {
   touch-action: none;
-  cursor: var(--cur-brush,crosshair)!important;
+  cursor: none!important;
+}
+#pCur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+  will-change: transform;
+  filter: drop-shadow(0 2px 3px rgba(42,27,77,.3));
 }
 .paint-tools .row {
   display: flex;
@@ -1532,6 +1565,354 @@ input[type=range] {
 }
 
 /* ============================================================
+   Reseñas
+   ============================================================ */
+.rv-grid {
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr);
+  align-items: start;
+}
+@media(max-width:900px) {
+  .rv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.card .rv-label {
+  display: block;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  color: var(--ink);
+  font-size: .9rem;
+}
+.rv-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--lilac-mid);
+  border-radius: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+  resize: vertical;
+}
+.rv-input:focus {
+  border-color: var(--primary);
+}
+.rv-count {
+  text-align: right;
+  font-size: .78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.rv-pick {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--lilac-soft);
+  border: 2px dashed var(--lilac);
+  border-radius: 16px;
+  padding: 12px;
+}
+.rv-tile {
+  position: relative;
+  flex: none;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: 3px solid var(--lilac-mid);
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+  transition: .2s;
+}
+.rv-tile[hidden] {
+  display: none;
+}
+.rv-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rv-tile:hover {
+  border-color: var(--primary);
+}
+.rv-tile.on {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124,58,237,.25);
+}
+.rv-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+}
+.rv-tile.on .rv-check {
+  display: flex;
+}
+.rv-pick-info {
+  flex: 1;
+  min-width: 150px;
+}
+.card .rv-pick-info p {
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.rv-pick-info .btn[hidden] {
+  display: none;
+}
+.rv-err {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: .88rem;
+  background: #FEE2E2;
+  color: #991B1B;
+}
+.rv-err[hidden] {
+  display: none;
+}
+.rv-err.ok {
+  background: #D1FAE5;
+  color: #065F46;
+}
+.rv-form > .btn-primary {
+  margin-top: 14px;
+}
+.rv-board {
+  background: var(--lilac-soft);
+  border: 2px dashed var(--lilac);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.rv-wallhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rv-wallhead h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.rv-total {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.rv-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(210px,1fr));
+  gap: 28px 18px;
+  padding-top: 22px;
+}
+.rv-empty {
+  grid-column: 1/-1;
+}
+.rv-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 16px 14px;
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 rgba(42,27,77,.18);
+  color: var(--ink);
+  font-weight: 600;
+  transition: transform .2s;
+  animation: fadeIn .4s ease-out;
+}
+.rv-note:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+.rv-note:nth-child(even) {
+  transform: rotate(1deg);
+}
+.rv-note:hover {
+  transform: rotate(0) translateY(-3px);
+}
+.rv-note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 74px;
+  height: 18px;
+  margin-left: -37px;
+  background: rgba(241,156,191,.7);
+  transform: rotate(-3deg);
+}
+.rv-note::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: 64px;
+  height: 64px;
+  background: var(--c);
+  opacity: .14;
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  pointer-events: none;
+}
+.rv-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 22px;
+}
+.rv-skull {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: var(--c);
+  -webkit-mask: var(--k-ghost) center/contain no-repeat;
+  mask: var(--k-ghost) center/contain no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(42,27,77,.25));
+}
+.rv-who {
+  min-width: 0;
+}
+.rv-name {
+  font-weight: 800;
+  font-size: .95rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.rv-date {
+  font-size: .74rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.rv-text {
+  font-size: .92rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  position: relative;
+  z-index: 1;
+}
+.rv-draw {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 rgba(42,27,77,.15);
+}
+
+.rv-rate {
+  display: flex;
+  gap: 6px;
+}
+.rv-star {
+  border: 0;
+  background: transparent;
+  padding: 4px;
+  line-height: 0;
+  color: #D9D3EA;
+  cursor: pointer;
+  transition: transform .15s, color .15s;
+}
+.rv-star .fi {
+  width: 30px;
+  height: 30px;
+}
+.rv-star.on {
+  color: #F59E0B;
+}
+.rv-star:hover {
+  transform: scale(1.15);
+}
+.rv-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #D9D3EA;
+  position: relative;
+  z-index: 1;
+}
+.rv-stars .fi {
+  width: 16px;
+  height: 16px;
+}
+.rv-stars .on {
+  color: #F59E0B;
+}
+.rv-stars b {
+  margin-left: 6px;
+  font-size: .78rem;
+  color: var(--ink);
+}
+.rv-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+}
+.rv-delp {
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255,255,255,.75);
+  color: #B91C1C;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: .2s;
+}
+.rv-delp:hover {
+  background: #fff;
+}
+.rv-delp.low {
+  background: #FEE2E2;
+}
+.rv-delp .fi {
+  width: 13px;
+  height: 13px;
+}
+.rv-del {
+  position: absolute;
+  top: 10px;
+  right: 8px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.7);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+  transition: .2s;
+}
+.rv-del:hover {
+  background: #fff;
+  color: #DC2626;
+}
+
+/* ============================================================
    Accesibilidad y reducción de movimiento
    ============================================================ */
 @media(prefers-reduced-motion:reduce) {
@@ -1594,6 +1975,18 @@ input[type=range] {
 <symbol id="fa-chair" viewBox="0 0 448 512"><path d="M152 256l0-181.8c-24.5 20.5-40 51.4-40 85.8l0 96 40 0zm48 0l48 0 0-205.4c-7.7-1.7-15.8-2.6-24-2.6s-16.3 .9-24 2.6L200 256zM296 74.2l0 181.8 40 0 0-96c0-34.4-15.5-65.2-40-85.8zM32 256l32 0 0-96C64 71.6 135.6 0 224 0S384 71.6 384 160l0 96 32 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96-256 0 0 96c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-96c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32z"/></symbol>
 <symbol id="fa-child-reaching" viewBox="0 0 384 512"><path d="M256 64a64 64 0 1 0 -128 0 64 64 0 1 0 128 0zM152.9 169.3c-23.7-8.4-44.5-24.3-58.8-45.8L74.6 94.2C64.8 79.5 45 75.6 30.3 85.4S11.6 115 21.4 129.8L40.9 159c18.1 27.1 42.8 48.4 71.1 62.4L112 480c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96 32 0 0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-258.4c29.1-14.2 54.4-36.2 72.7-64.2l18.2-27.9c9.6-14.8 5.4-34.6-9.4-44.3s-34.6-5.5-44.3 9.4L291 122.4c-21.8 33.4-58.9 53.6-98.8 53.6-12.6 0-24.9-2-36.6-5.8-.9-.3-1.8-.7-2.7-.9z"/></symbol>
 <symbol id="fa-moon" viewBox="0 0 512 512"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z"/></symbol>
+<symbol id="fa-palette" viewBox="0 0 512 512"><path d="M512 256c0 .9 0 1.8 0 2.7-.4 36.5-33.6 61.3-70.1 61.3L344 320c-26.5 0-48 21.5-48 48 0 3.4 .4 6.7 1 9.9 2.1 10.2 6.5 20 10.8 29.9 6.1 13.8 12.1 27.5 12.1 42 0 31.8-21.6 60.7-53.4 62-3.5 .1-7 .2-10.6 .2-141.4 0-256-114.6-256-256S114.6 0 256 0 512 114.6 512 256zM128 288a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm0-96a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM288 96a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm96 96a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></symbol>
+<symbol id="fa-paintbrush" viewBox="0 0 576 512"><path d="M480.5 10.3L259.1 158c-29.1 19.4-47.6 50.9-50.6 85.3 62.3 12.8 111.4 61.9 124.3 124.3 34.5-3 65.9-21.5 85.3-50.6L565.7 95.5c6.7-10.1 10.3-21.9 10.3-34.1 0-33.9-27.5-61.4-61.4-61.4-12.1 0-24 3.6-34.1 10.3zM288 400c0-61.9-50.1-112-112-112S64 338.1 64 400c0 3.9 .2 7.8 .6 11.6 1.8 17.5-10.2 36.4-27.8 36.4L32 448c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0c61.9 0 112-50.1 112-112z"/></symbol>
+<symbol id="fa-eraser" viewBox="0 0 576 512"><path d="M178.5 416l123 0 65.3-65.3-173.5-173.5-126.7 126.7 112 112zM224 480l-45.5 0c-17 0-33.3-6.7-45.3-18.7L17 345C6.1 334.1 0 319.4 0 304s6.1-30.1 17-41L263 17C273.9 6.1 288.6 0 304 0s30.1 6.1 41 17L527 199c10.9 10.9 17 25.6 17 41s-6.1 30.1-17 41l-135 135 120 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0z"/></symbol>
+<symbol id="fa-rotate-left" viewBox="0 0 512 512"><path d="M24 192l144 0c9.7 0 18.5-5.8 22.2-14.8s1.7-19.3-5.2-26.2l-46.7-46.7c75.3-58.6 184.3-53.3 253.5 15.9 75 75 75 196.5 0 271.5s-196.5 75-271.5 0c-10.2-10.2-19-21.3-26.4-33-9.5-14.9-29.3-19.3-44.2-9.8s-19.3 29.3-9.8 44.2C49.7 408.7 61.4 423.5 75 437 175 537 337 537 437 437S537 175 437 75C342.8-19.3 193.3-24.7 92.7 58.8L41 7C34.1 .2 23.8-1.9 14.8 1.8S0 14.3 0 24L0 168c0 13.3 10.7 24 24 24z"/></symbol>
+<symbol id="fa-trash-can" viewBox="0 0 448 512"><path d="M136.7 5.9C141.1-7.2 153.3-16 167.1-16l113.9 0c13.8 0 26 8.8 30.4 21.9L320 32 416 32c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 96C14.3 96 0 81.7 0 64S14.3 32 32 32l96 0 8.7-26.1zM32 144l384 0 0 304c0 35.3-28.7 64-64 64L96 512c-35.3 0-64-28.7-64-64l0-304zm88 64c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24zm104 0c-13.3 0-24 10.7-24 24l0 192c0 13.3 10.7 24 24 24s24-10.7 24-24l0-192c0-13.3-10.7-24-24-24z"/></symbol>
+<symbol id="fa-floppy-disk" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-242.7c0-17-6.7-33.3-18.7-45.3L352 50.7C340 38.7 323.7 32 306.7 32L64 32zm32 96c0-17.7 14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-160 0c-17.7 0-32-14.3-32-32l0-64zM224 288a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></symbol>
+<symbol id="fa-print" viewBox="0 0 512 512"><path d="M64 64C64 28.7 92.7 0 128 0L341.5 0c17 0 33.3 6.7 45.3 18.7l42.5 42.5c12 12 18.7 28.3 18.7 45.3l0 37.5-384 0 0-80zM0 256c0-35.3 28.7-64 64-64l384 0c35.3 0 64 28.7 64 64l0 96c0 17.7-14.3 32-32 32l-32 0 0 64c0 35.3-28.7 64-64 64l-256 0c-35.3 0-64-28.7-64-64l0-64-32 0c-17.7 0-32-14.3-32-32l0-96zM128 416l0 32 256 0 0-96-256 0 0 64zM456 272a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"/></symbol>
+<symbol id="fa-star" viewBox="0 0 576 512"><path d="M309.5-18.9c-4.1-8-12.4-13.1-21.4-13.1s-17.3 5.1-21.4 13.1L193.1 125.3 33.2 150.7c-8.9 1.4-16.3 7.7-19.1 16.3s-.5 18 5.8 24.4l114.4 114.5-25.2 159.9c-1.4 8.9 2.3 17.9 9.6 23.2s16.9 6.1 25 2L288.1 417.6 432.4 491c8 4.1 17.7 3.3 25-2s11-14.2 9.6-23.2L441.7 305.9 556.1 191.4c6.4-6.4 8.6-15.8 5.8-24.4s-10.1-14.9-19.1-16.3L383 125.3 309.5-18.9z"/></symbol>
+<symbol id="fa-comments" viewBox="0 0 576 512"><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14L35.2 349.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32S384 46.8 384 144zm0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14z"/></symbol>
+<symbol id="fa-paper-plane" viewBox="0 0 576 512"><path d="M536.4-26.3c9.8-3.5 20.6-1 28 6.3s9.8 18.2 6.3 28l-178 496.9c-5 13.9-18.1 23.1-32.8 23.1-14.2 0-27-8.6-32.3-21.7l-64.2-158c-4.5-11-2.5-23.6 5.2-32.6l94.5-112.4c5.1-6.1 4.7-15-.9-20.6s-14.6-6-20.6-.9L229.2 276.1c-9.1 7.6-21.6 9.6-32.6 5.2L38.1 216.8c-13.1-5.3-21.7-18.1-21.7-32.3 0-14.7 9.2-27.8 23.1-32.8l496.9-178z"/></symbol>
+<symbol id="fa-image" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm64 80a48 48 0 1 1 0 96 48 48 0 1 1 0-96zM272 224c8.4 0 16.1 4.4 20.5 11.5l88 144c4.5 7.4 4.7 16.7 .5 24.3S368.7 416 360 416L88 416c-8.9 0-17.2-5-21.3-12.9s-3.5-17.5 1.6-24.8l56-80c4.5-6.4 11.8-10.2 19.7-10.2s15.2 3.8 19.7 10.2l26.4 37.8 61.4-100.5c4.4-7.1 12.1-11.5 20.5-11.5z"/></symbol>
+<symbol id="fa-check" viewBox="0 0 448 512"><path d="M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"/></symbol>
 </defs></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo-mark" viewBox="0 0 64 64">
@@ -1621,7 +2014,8 @@ input[type=range] {
     <button class="nav-btn" data-tab="ciberseguridad"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-shield-halved"/></svg><span>4. Ciberseguridad</span></button>
     <button class="nav-btn" data-tab="mental"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-brain"/></svg><span>5. Bienestar Mental</span></button>
     <button class="nav-btn" data-tab="plan"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-circle-info"/></svg><span>Mi plan</span></button>
-    <button class="nav-btn" data-tab="pintar"><span aria-hidden="true">🎨</span><span data-pt="nav">Pintar</span></button>
+    <button class="nav-btn" data-tab="pintar"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-palette"/></svg><span data-pt="nav">Pintar</span></button>
+    <button class="nav-btn" data-tab="resenas"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-comments"/></svg><span>Reseñas</span></button>
     <button class="nav-btn" data-tab="creditos"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-graduation-cap"/></svg><span>Créditos</span></button>
   </nav>
   <button class="lang-btn" onclick="toggleLanguage()"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-globe"/></svg><span id="lang-label">EN</span></button>
@@ -1805,17 +2199,45 @@ input[type=range] {
   <div class="grid-2 paint-grid">
     <div class="card"><div class="paint-stage"><canvas id="pCanvas" width="1000" height="1000"></canvas><img id="pArt" alt="Lerni"></div></div>
     <div class="card paint-tools"><h3 data-pt="tools">Herramientas</h3>
-      <div class="row"><button class="btn btn-primary on" id="pBrush" data-pt="brush">🖌️ Pincel</button><button class="btn btn-secondary" id="pEraser" data-pt="eraser">🧽 Borrador</button></div>
+      <div class="row"><button class="btn btn-primary on" id="pBrush"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-paintbrush"/></svg> <span data-pt="brush">Pincel</span></button><button class="btn btn-secondary" id="pEraser"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-eraser"/></svg> <span data-pt="eraser">Borrador</span></button></div>
       <p style="font-weight:700;margin-top:8px" data-pt="color">Color</p>
       <div class="swatches" id="pSw"></div>
       <div class="row" style="align-items:center"><input type="color" id="pPick" value="#7C3AED" aria-label="Color"></div>
       <p style="font-weight:700" data-pt="size">Grosor del pincel</p><input type="range" id="pSize" min="4" max="70" value="22">
-      <div class="row"><button class="btn btn-secondary" id="pUndo" data-pt="undo">↩ Deshacer</button><button class="btn btn-secondary" id="pClear" data-pt="clear">🗑 Borrar todo</button></div>
-      <div class="row"><button class="btn btn-primary" id="pSave" data-pt="save">💾 Guardar PNG</button><button class="btn btn-primary" id="pPrint" data-pt="print">🖨 Imprimir</button></div>
+      <div class="row"><button class="btn btn-secondary" id="pUndo"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-rotate-left"/></svg> <span data-pt="undo">Deshacer</span></button><button class="btn btn-secondary" id="pClear"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-trash-can"/></svg> <span data-pt="clear">Borrar todo</span></button></div>
+      <div class="row"><button class="btn btn-primary" id="pSave"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-floppy-disk"/></svg> <span data-pt="save">Guardar PNG</span></button><button class="btn btn-primary" id="pPrint"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-print"/></svg> <span data-pt="print">Imprimir</span></button></div>
       <div class="mascot-card"><span class="talk-skull" aria-hidden="true"></span><div class="bubble" data-pt="say">¡Hazme del color que quieras! Mi favorito es el lila 💜</div></div>
     </div>
   </div>
-  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span data-pt="home">Inicio</span></button><button class="arrow-btn next" data-go="creditos"><span data-pt="next">Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span data-pt="home">Inicio</span></button><button class="arrow-btn next" data-go="resenas"><span data-pt="next">Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
+</section>
+
+<section id="resenas" class="tab-content">
+  <h2 class="mod-title"><span class="ic ic-head" style="width:40px"></span> Módulo 7: Reseñas</h2>
+  <p style="color:var(--text-muted);margin-bottom:24px">Deja tu opinión sobre LernMind en una notita con calavera. Puedes adjuntar el dibujo que pintaste de Lerni 💜</p>
+  <div class="grid-2 rv-grid">
+    <div class="card rv-form"><h3>Deja tu reseña</h3>
+      <label class="rv-label" for="rvName">Tu nombre</label>
+      <input id="rvName" class="rv-input" type="text" maxlength="20" autocomplete="off" placeholder="Escribe el nombre que quieras">
+      <label class="rv-label" for="rvMsg">Tu reseña</label>
+      <textarea id="rvMsg" class="rv-input" rows="4" maxlength="180" placeholder="Cuéntanos qué te pareció LernMind..."></textarea>
+      <div class="rv-count" id="rvCount">0/180</div>
+      <div class="rv-label" id="rvRateLbl">Tu puntuación</div>
+      <div class="rv-rate" id="rvRate" role="radiogroup" aria-labelledby="rvRateLbl"></div>
+      <div class="rv-label">Tu dibujo (opcional)</div>
+      <div class="rv-pick">
+        <button type="button" class="rv-tile" id="rvTile" aria-pressed="false" hidden><img id="rvThumb" alt=""><span class="rv-check"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-check"/></svg></span></button>
+        <div class="rv-pick-info"><p id="rvPickMsg"></p><button type="button" class="btn btn-secondary" id="rvGoPaint" data-go="pintar"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-palette"/></svg> <span>Ir a Pintar</span></button></div>
+      </div>
+      <p style="margin-top:10px;font-size:.85rem">La fecha se agrega automáticamente 📅</p>
+      <div id="rvErr" class="rv-err" role="alert" hidden></div>
+      <button type="button" class="btn btn-primary" id="rvSend"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-paper-plane"/></svg> <span>Publicar reseña</span></button>
+      <div class="mascot-card"><span class="talk-skull" aria-hidden="true"></span><div class="bubble" id="rvBubble" aria-live="polite">¡Cuéntame qué te pareció! Aquí cuidamos las palabras, así que sé amable 💜</div></div>
+    </div>
+    <div class="rv-board"><div class="rv-wallhead"><h3>Lo que dice la comunidad</h3><span class="rv-total" id="rvTotal"></span></div>
+      <div class="rv-wall" id="rvList" aria-live="polite"></div></div>
+  </div>
+  <div class="mod-nav"><button class="arrow-btn home" data-go="inicio"><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-left"/></svg><span>Inicio</span></button><button class="arrow-btn next" data-go="creditos"><span>Siguiente módulo</span><svg class="fi" viewBox="0 0 512 512" aria-hidden="true"><use href="#fa-arrow-right"/></svg></button></div>
 </section>
 
 <section id="creditos" class="tab-content" style="text-align:center">
@@ -1989,6 +2411,12 @@ const D={
 const EN={
   "¿Qué tal tu experiencia?":"How was your experience?","Califica LernMind de 1 a 5 calaveras":"Rate LernMind from 1 to 5 skulls",
   "Mi plan":"My plan",
+  "Reseñas":"Reviews","Módulo 7: Reseñas":"Module 7: Reviews",
+  "Deja tu opinión sobre LernMind en una notita con calavera. Puedes adjuntar el dibujo que pintaste de Lerni 💜":"Leave your opinion about LernMind on a little skull note. You can attach the drawing you painted of Lerni 💜",
+  "Deja tu reseña":"Leave your review","Tu nombre":"Your name","Tu reseña":"Your review","Tu dibujo (opcional)":"Your drawing (optional)",
+  "La fecha se agrega automáticamente 📅":"The date is added automatically 📅","Publicar reseña":"Post review","Ir a Pintar":"Go to Paint",
+  "Lo que dice la comunidad":"What the community says","Tu puntuación":"Your rating",
+  "¡Cuéntame qué te pareció! Aquí cuidamos las palabras, así que sé amable 💜":"Tell me what you thought! We watch our words here, so be kind 💜",
   "Mi Plan de Hábitos":"My Habit Plan",
   "Elige los hábitos que quieres poner en práctica a partir de hoy. Tu plan se arma solo y puedes descargarlo.":"Choose the habits you want to start practicing today. Your plan builds itself and you can download it.",
   "Elige tus hábitos":"Choose your habits",
@@ -2064,7 +2492,7 @@ const EN={
   "Promover hábitos digitales saludables, ergonomía, gestión del tiempo y ciberseguridad en la comunidad universitaria.":"Promote healthy digital habits, ergonomics, time management and cybersecurity in the university community.",
   "© 2026 LernMind Aplicaciones Multimedia | Proyecto Universitario":"© 2026 LernMind Multimedia Applications | University Project"
 };
-const EN_ATTR={"Otro":"Other","Minutos personalizados":"Custom minutes","Horas continuas de pantalla":"Continuous screen hours"};
+const EN_ATTR={"Escribe el nombre que quieras":"Type any name you like","Cuéntanos qué te pareció LernMind...":"Tell us what you thought of LernMind...","Otro":"Other","Minutos personalizados":"Custom minutes","Horas continuas de pantalla":"Continuous screen hours"};
 const EN_TITLE="LernMind | Digital Wellbeing for College Students";
 const ES_TITLE=document.title;
  
@@ -2106,12 +2534,19 @@ function toggleLanguage(){
   if(tipsOpen)renderTips();
   renderPlan();
   tourLabels();paintRating();
+  if(window.LM_rv)window.LM_rv.relang();
 }
  
 /* ---------- Navegación ---------- */
 function switchTab(id){
   document.querySelectorAll('.tab-content').forEach(t=>t.classList.toggle('active',t.id===id));
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  const nv=document.querySelector('header nav'),ab=document.querySelector('.nav-btn.active');
+  if(nv&&ab&&nv.scrollWidth>nv.clientWidth){
+    const nr=nv.getBoundingClientRect(),ar=ab.getBoundingClientRect();
+    nv.scrollTo({left:nv.scrollLeft+(ar.left-nr.left)-(nr.width-ar.width)/2,behavior:'smooth'});
+  }
+  if(id==='resenas'&&window.LM_rv)window.LM_rv.refresh();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
@@ -2345,11 +2780,11 @@ renderPlan();
 const ART='data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwMCAxMDAwIj4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDEyLjA4cHg7CiAgICAgIH0KCiAgICAgIC5jbHMtMSwgLmNscy0yIHsKICAgICAgICBmaWxsOiBub25lOwogICAgICAgIHN0cm9rZTogI2YxOWNiZjsKICAgICAgICBzdHJva2UtbGluZWNhcDogcm91bmQ7CiAgICAgICAgc3Ryb2tlLWxpbmVqb2luOiByb3VuZDsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBzdHJva2Utd2lkdGg6IDYuM3B4OwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8Zz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg5LjQzLDIwNS45M2wzLjYtMTUuMjFjNC4xNC0xNy40OC03LjY4LTMzLjk0LTI1LjAzLTM3Ljk4LTE4LjM5LTQuMjgtMzYuNzEsNi41Mi00MS4wMSwyMy44LTQuMzIsMTcuMzgsNywzNC44NSwyNi4wNCwzOC45bDEyLjQzLDIuNjUsMS45NC40MiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iODkuNDIiIHkxPSIyMDUuOTMiIHgyPSI2Ny40MSIgeTI9IjIxOC41MSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI4OS40MiAyMDUuOTMgOTAuNzUgMjA2Ljc5IDMxMi44NCAzNTAuODEgMzExLjAxIDM5Ni41NSIvPgogICAgPHBvbHlsaW5lIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSIxMjguOTcgNTE2LjUxIDc2LjI0IDQ4OS41OCA2Ny43OSAyMTguNTQiLz4KICA8L2c+CiAgPGc+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bDEuODYuMDUsMTYuMi4zOWMxOC45NS40NiwzMy44Ni0xMy41LDM0Ljc5LTMwLjU0Ljk4LTE4LjA1LTEzLjc1LTMzLjE4LTMyLjUyLTMzLjg3LTE4Ljg4LS42OS0zNS42MywxMy4zNS0zNS4yNCwzMS45N2wuMjUsMTEuOTQuMDUsMS44NiIvPgogICAgPGxpbmUgY2xhc3M9ImNscy0xIiB4MT0iOTIyLjA2IiB5MT0iMzA4Ljk3IiB4Mj0iOTM2LjY4IiB5Mj0iMzI3LjE3Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MzYuNjgsMzI3LjE3bC0uNCwxLjcxLTIuOTIsMTIuMjctODAuMTEsMjM4LjY1Yy0xLjg1LDUuNS02Ljk4LDcuMzktMTIuMDksOC4zMmwtNDguNiw4LjgyIi8+CiAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjkyMi4wNiAzMDguOTcgOTIwLjUzIDMwOS40NSA2NjQuMDUgMzg5LjQ0IDY1Mi44NCA0MzIuNDUiLz4KICA8L2c+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjYwLjU1LDg2MC42N2MtMTcuODMtMy4yOS00OS42NS0xMS40Ny04Mi4wMi0zMy45NC0xMS40OC03Ljk3LTM4LjItMjguMjctNTguMjUtNjIuNzEtNDkuNDctODQuOTktMTUuMTEtMTc5LjcxLTUuMTUtMjAxLjAyLDIuNzUtNS44OCwzLjM0LTExLjcyLDYuOTktMTYuNTlsMTAuMjgtMTMuNzFjMzkuMzktNTkuNjcsOTAuNDctOTMuNDcsMTU2LjI4LTEyMS42OC43NS0uMzIsMS41Mi0uOTcsMS45NS4wNCwxMDIuMTEtMzYuNjQsMjE2LjIyLTMxLjQ5LDMxNS45NywxMC40bDMzLjQyLDE4LjQ0YzU0Ljc5LDMwLjIzLDk1LjAyLDc1LjkzLDEyMi4xNSwxMjguMWw2LjEzLDE1LjMyYzI4LjYzLDcxLjYsMjAuNDksMTU3LjktMzIuNDMsMjE4LjctMTYuODIsMTkuMzMtMzcuNDYsMzQuODUtNTkuNiw0Ny45MmwtMzMuNTMsMTMuNjljLTMuNzEsMS43Mi03LjQxLDMuNDQtMTEuMTIsNS4xNyIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE4OS41OSw4MTEuMThjLTI0Ljg1LTI3LjY0LTI2Ljc2LTU3LjA5LTI3LjIyLTY2LjUzLTIuMjktNDcuMSwyOC4xNS04NC44NCw1NC45Mi0xMDMuMTksMjUuNTctMTcuNTIsNTMuOS0yOS40OSw4NS43OC0zNi4yNiw4LjE3LTEuNDEsMTYuMjEtLjksMjMuOTgsMS45OWwxMTkuNzMsNDQuNTksMTI1Ljg1LTM3LjMyYzEwLjMxLTMuMDYsMTkuMzguNTcsMjkuNTMsMy4yMSw0MS4yMiwxMy4wOSw3Ny4xNSwzNS44NCwxMDAuNTcsNjcuMzYsMzEuMzgsNDIuMjQsMjcuNjQsOTMuMjktNC4xOSwxMzMuMzMtNy44Myw5Ljg1LTE0LjE5LDE4LjktMjUuOTksMjYuMTQtNy41Nyw0LjY1LTE0LjIsMTAuOTktMjMuMzEsMTMuMzgtNTYsMTQuNzItMTEyLjA1LDIxLjMyLTE3MC43OCwyMS42NGwtNzcuMTUtMi41M2MtMjcuNzEtMi43Mi01Mi43Ny01Ljc2LTc0LjgxLTguNzctMzIuOTEtNC41LTUwLjQ0LTguMzctNzIuNzItMTcuMTMtMTguMDUtNy4wOS00My43NS0xNy4xOC02NC4xOS0zOS45MloiLz4KICA8ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIzMTIuNzkiIGN5PSI3MjguOTMiIHJ4PSIzNS4xMiIgcnk9IjQ4LjIxIi8+CiAgPGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNTY5LjkzIiBjeT0iNzM0Ljg4IiByeD0iMzUuMTIiIHJ5PSI0OC4yMSIvPgogIDxlbGxpcHNlIGNsYXNzPSJjbHMtMiIgY3g9IjQ0My4zNSIgY3k9Ijc3MC4xNCIgcng9IjE2LjUiIHJ5PSIyNy45MyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM0NS42Mjc0IDExNzkuMDM4OSkgcm90YXRlKC04Ny40Njg0KSIvPgogIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQxMi4yNCw2MTAuODFjLTcuMjItNS4yNi0yLjM2LTE0LjczLTUuNjUtMTcuOTYtMS4yMy0xLjE4LTIuODktMS42OC00LjY2LTIuNDQtNC40NS0xLjgxLTEwLjk0LTQuNDQtMTUuMjgtNi4yMS00LjMxLTEuNjUtNy44NS0zLjQxLTExLjUyLTYuMTUtMTguOTQtMTMuNDgtMjkuMTgtMzUuNTYtMjkuMDQtNTguNTguMDMtNDQuNjgsMzguMDMtODAuOTIsODAuNC04Ny41Myw0My4wOC04Ljc5LDkyLjA3LDcuNDEsMTE0LjY4LDQ1LjkzLDEwLjk1LDE3LjgyLDE1LjI2LDQwLjc2LDkuNzcsNjAuOS02LjMsMjQuNzQtMjQuOTIsNDMuMDQtNDkuMDUsNTEuMi0yLjIyLDEuMDEtNC40MSwyLjM4LTUuODIsNC4zLTQuMjYsNS44OC0xLjE3LDE1LjYtOC45LDE4LjEtMy4zMywxLjI1LTcuMTMuOTUtMTAuNjQuODUtMi4xMi0uMTQtMy43Ny0uMTQtNS4wOS0uOTYtLjk4LS42NS0xLjI4LTEuODQtMS4zOC0zLjY5LS4xMi0yLjctLjE1LTYuNjctLjIyLTkuNTgsMC0zLjQ1LS4xNS03Ljk3LTIuOTgtMTAuMDMtNS42Ni00LjM2LTguMiw0LjgxLTkuMDksMTAuMS0uNTMsMy0uNjcsNi4zMy0uNzgsOS4xMy4wNCwzLjgxLTMuNzEsNC42NS02Ljk5LDQuNjYtMi42My0uMDEtMy43NS0uOTMtNC4wMi00LjAzLS42My01LjEzLS45Ny0xMS44My0xLjc4LTE2LjgyLS43OC0zLjc1LTUuODMtMy4wNC04LjQxLTEuNi0zLjgyLDIuMTktMy42NSw4LjA1LTMuODMsMTIuMDItLjA5LDMuMDIuMjQsNS45Mi0xLjYyLDguMTktMS4zNiwxLjU2LTMuNjIsMi4wMy01LjY0LDIuMjMtNC40LjM5LTguOTguMzUtMTIuNDItMmwtLjA0LS4wM1pNNDAwLjU1LDU1Ny4yOGMxMy4wNS0xMC4zNywxOS45NS0zMy4wNiw3Ljc5LTQ2LjUzLTIuODMtMy4xNS02LjMtNS4yNy0xMC41LTQuOS0yLjk0LjIxLTUuOTcsMS4xNy04LjU0LDIuNDQtMTMsNi41NS0xOS43NiwyNC4xNC0xNi4xNSwzOC41MSwxLjExLDQuMTEsMy40NSw4LjE5LDYuNzgsMTAuNjksNS44Myw0LjI1LDE0Ljc4LDQuMjEsMjAuNTgtLjE4bC4wNS0uMDNaTTUyNS41MSw1NTAuNTNjMy41NS0xMi4zNy42MS0yNi40My04LjEtMzUuNzYtNC45MS01LjI4LTExLjg5LTkuMzctMTkuMTEtNy4yNy0zLjM3Ljg4LTYuNjcsMi40MS04Ljk5LDUuMDktMy4yMiwzLjkzLTQuNDUsMTAuNDEtNC42NywxNS4zNy0uMjIsNi41NCwyLjU2LDEyLjU1LDQuNiwxOC42MiwyLjQyLDcuOSw4LjUxLDE0LjI4LDE2LjcyLDE1LjY3LDQuOTEuOTYsOS43OS0uMSwxMy43LTMuNDYsMi42NC0yLjE0LDQuODItNS4wMSw1Ljg1LTguMmwuMDItLjA1WiIvPgo8L3N2Zz4=';
 const T={
  es:{nav:'Pintar',title:'Módulo 6: Pinta a Lerni',sub:'Colorea el dibujo como quieras con tu pincel y luego guárdalo o imprímelo.',
-  tools:'Herramientas',brush:'🖌️ Pincel',eraser:'🧽 Borrador',color:'Color',size:'Grosor del pincel',undo:'↩ Deshacer',clear:'🗑 Borrar todo',
-  save:'💾 Guardar PNG',print:'🖨 Imprimir',home:'Inicio',next:'Siguiente módulo',say:'¡Hazme del color que quieras! Mi favorito es el lila 💜',confirm:'¿Borrar todo tu dibujo?'},
+  tools:'Herramientas',brush:'Pincel',eraser:'Borrador',color:'Color',size:'Grosor del pincel',undo:'Deshacer',clear:'Borrar todo',
+  save:'Guardar PNG',print:'Imprimir',home:'Inicio',next:'Siguiente módulo',say:'¡Hazme del color que quieras! Mi favorito es el lila 💜',confirm:'¿Borrar todo tu dibujo?'},
  en:{nav:'Paint',title:'Module 6: Paint Lerni',sub:'Color the drawing any way you like with your brush, then save or print it.',
-  tools:'Tools',brush:'🖌️ Brush',eraser:'🧽 Eraser',color:'Color',size:'Brush size',undo:'↩ Undo',clear:'🗑 Clear all',
-  save:'💾 Save PNG',print:'🖨 Print',home:'Home',next:'Next module',say:'Paint me any color you want! My favorite is lilac 💜',confirm:'Clear your whole drawing?'}
+  tools:'Tools',brush:'Brush',eraser:'Eraser',color:'Color',size:'Brush size',undo:'Undo',clear:'Clear all',
+  save:'Save PNG',print:'Print',home:'Home',next:'Next module',say:'Paint me any color you want! My favorite is lilac 💜',confirm:'Clear your whole drawing?'}
 };
 const lang=()=>T[(typeof currentLang!=='undefined'&&currentLang==='EN')?'en':'es'];
 const COLORS=['#7C3AED','#A78BFA','#C4B5FD','#F19CBF','#EF4444','#F59E0B','#FDE047','#10B981','#3B82F6','#2A1B4D','#8B5A2B','#FFFFFF'];
@@ -2367,9 +2802,17 @@ let color='#7C3AED',tool='brush',size=22,drawing=false,last=null;const undo=[];
 const enc=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
 const BRUSH_CUR='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDEwMDAgMTAwMCI+PGRlZnM+PHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmMTljYmY7CiAgICAgIH0KICAgIDwvc3R5bGU+PC9kZWZzPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjQ5Ni45OSIgY3k9IjY0OC4xMiIgcng9Ijc4LjU0IiByeT0iMzcuMTgiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik02NzYuMDEsOTA3LjcxbC0xMC44NC03My44Ni0xMS41Ny01NC4yNWMtLjIzLTIuMDgtLjUyLTQuMTctLjktNi4yNS0uNzQtNC4xLTEuNzQtOC4xLTIuOTktMTEuOTdsLS4xMS0uNTRjLS4zOC0xLjc5LTEuMDEtMy40My0xLjg0LTQuOTEtMTYuMjgtNDEuNDYtNjEuMTktNjYuOTItMTA4LjEtNTguNDktNS4xNi45My0xMC4xNiwyLjI0LTE0Ljk3LDMuODktNTIuOTIsMS4yMy05NS40Myw0My4xNS05NS40Myw5NC42OCwwLDI5LjA5LDEzLjU1LDU1LjEyLDM0Ljg3LDcyLjQ5LDEuMjUsMS42MywyLjgyLDMuMDksNC43Miw0LjI3bDYzLjQxLDM5LjM4LDY1LjgxLDM1LjIzYzExLjU0LDYuMTgsMjUuNTYtMS45MSwyNS45OC0xNWwuNDctMTQuNTYsMjguNTUsOS4yNmMxMi40Niw0LjA0LDI0LjgyLTYuNDEsMjIuOTItMTkuMzZaIi8+PGc+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNDQ0LjM0LDM0OC41Yy0yLjUzLjE4LTUuMTQsMS03LjM2LDIuMS0xMS4xOSw1LjY0LTE3LjAxLDIwLjc4LTEzLjksMzMuMTYuOTYsMy41NCwyLjk3LDcuMDUsNS44NCw5LjIxLDUuMDIsMy42NiwxMi43MiwzLjYyLDE3LjcyLS4xNmwuMDQtLjAzYzExLjIzLTguOTMsMTcuMTctMjguNDYsNi43MS00MC4wNi0yLjQ0LTIuNzEtNS40Mi00LjU0LTkuMDQtNC4yMloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik01MzAuODIsMzQ5LjkzYy0yLjkuNzYtNS43NCwyLjA4LTcuNzQsNC4zOC0yLjc3LDMuMzgtMy44Myw4Ljk3LTQuMDIsMTMuMjMtLjE5LDUuNjMsMi4yMSwxMC44LDMuOTYsMTYuMDMsMi4wOSw2LjgsNy4zMywxMi4yOSwxNC4zOSwxMy40OSw0LjIzLjgzLDguNDMtLjA5LDExLjc5LTIuOTgsMi4yOC0xLjg1LDQuMTUtNC4zMSw1LjAzLTcuMDZsLjAyLS4wNWMzLjA2LTEwLjY1LjUzLTIyLjc1LTYuOTgtMzAuNzgtNC4yMy00LjU0LTEwLjI0LTguMDYtMTYuNDUtNi4yNloiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik00ODkuOCw4Mi4xOGMtNjUuMzYsMC0xMTguMzQsMTE0LjQtMTE4LjM0LDI1NS41M3M1Mi45OCwyNTUuNTMsMTE4LjM0LDI1NS41MywxMTguMzQtMTE0LjQsMTE4LjM0LTI1NS41My01Mi45OC0yNTUuNTMtMTE4LjM0LTI1NS41M1pNNTMzLjkyLDQyMC45MmMtMS45MS44Ny0zLjgsMi4wNC01LjAxLDMuNy0zLjY3LDUuMDYtMS4wMSwxMy40My03LjY2LDE1LjU4LTIuODYsMS4wNy02LjE0LjgyLTkuMTYuNzMtMS44Mi0uMTItMy4yNS0uMTItNC4zOC0uODItLjg1LS41Ni0xLjEtMS41OC0xLjE5LTMuMTctLjEtMi4zMy0uMTMtNS43NC0uMTktOC4yNCwwLTIuOTctLjEzLTYuODYtMi41Ni04LjY0LTQuODctMy43NS03LjA2LDQuMTQtNy44Miw4LjY5LS40NiwyLjU4LS41OCw1LjQ1LS42Nyw3Ljg2LjAzLDMuMjgtMy4yLDQuMDEtNi4wMiw0LjAyLTIuMjYtLjAxLTMuMjMtLjgtMy40Ni0zLjQ3LS41NC00LjQyLS44My0xMC4xOS0xLjU0LTE0LjQ4LS42Ny0zLjIzLTUuMDItMi42Mi03LjI0LTEuMzgtMy4yOSwxLjg5LTMuMTQsNi45My0zLjMsMTAuMzQtLjA4LDIuNi4yMSw1LjEtMS40LDcuMDUtMS4xNywxLjM1LTMuMTIsMS43NS00Ljg1LDEuOTItMy43OS4zMy03LjczLjMtMTAuNjktMS43MmwtLjA0LS4wM2MtNi4yMi00LjUzLTIuMDMtMTIuNjgtNC44Ni0xNS40Ni0xLjA2LTEuMDItMi40OC0xLjQ0LTQuMDEtMi4xLTMuODMtMS41Ni05LjQyLTMuODItMTMuMTUtNS4zNC0zLjcxLTEuNDItNi43Ni0yLjk0LTkuOTItNS4yOS0xNi4zMS0xMS42LTI1LjEyLTMwLjYxLTI1LTUwLjQzLjAyLTM4LjQ2LDMyLjc0LTY5LjY3LDY5LjIxLTc1LjM2LDM3LjA4LTcuNTcsNzkuMjYsNi4zOCw5OC43MywzOS41NCw5LjQzLDE1LjM0LDEzLjE0LDM1LjA5LDguNDEsNTIuNDMtNS40MiwyMS4zLTIxLjQ2LDM3LjA1LTQyLjIyLDQ0LjA4WiIvPjwvZz48L3N2Zz4=';
 const ERASER_CUR=enc('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 32 32"><rect x="4" y="12" width="22" height="13" rx="3" transform="rotate(-30 15 18)" fill="#F19CBF"/></svg>');
+const BRUSH_SVG=atob(BRUSH_CUR.split(',')[1]);
+const FELIZ_SVG='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDEwMDAgMTAwMCI+PGRlZnM+PHN0eWxlPgogICAgICAuY2xzLTEgewogICAgICAgIGZpbGw6ICNmMTljYmY7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogI2VmYjRjZjsKICAgICAgfQogICAgPC9zdHlsZT48L2RlZnM+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMzY2LjI0LDgyOC40NmMtMjUuNzktMTguNzctOC40My01Mi41Ny0yMC4xNi02NC4xMS00LjQxLTQuMjItMTAuMy01Ljk5LTE2LjYzLTguNzEtMTUuODktNi40NS0zOS4wNC0xNS44Ni01NC41My0yMi4xNS0xNS4zOC01Ljg5LTI4LjAxLTEyLjE4LTQxLjEyLTIxLjk0LTY3LjYxLTQ4LjExLTEwNC4xNy0xMjYuOTMtMTAzLjY3LTIwOS4xLjEtMTU5LjQ4LDEzNS43Ni0yODguODYsMjg2Ljk3LTMxMi40NSwxNTMuNzYtMzEuMzgsMzI4LjY1LDI2LjQ0LDQwOS4zNiwxNjMuOTQsMzkuMDgsNjMuNjEsNTQuNDgsMTQ1LjQ5LDM0Ljg3LDIxNy4zOC0yMi40OCw4OC4zLTg4Ljk3LDE1My42Mi0xNzUuMDcsMTgyLjc2LTcuOTEsMy42MS0xNS43NSw4LjQ4LTIwLjc5LDE1LjM2LTE1LjIyLDIwLjk5LTQuMTksNTUuNjctMzEuNzgsNjQuNjEtMTEuODgsNC40NS0yNS40NSwzLjM5LTM3Ljk2LDMuMDMtNy41NS0uNDktMTMuNDctLjQ5LTE4LjE3LTMuNDEtMy41MS0yLjMxLTQuNTctNi41Ny00LjkyLTEzLjE2LS40My05LjY0LS41My0yMy44MS0uNzktMzQuMTksMC0xMi4zMy0uNTMtMjguNDMtMTAuNjItMzUuODItMjAuMjEtMTUuNTYtMjkuMjgsMTcuMTktMzIuNDQsMzYuMDQtMS45LDEwLjY5LTIuNCwyMi41OS0yLjc5LDMyLjYuMTMsMTMuNTktMTMuMjYsMTYuNjEtMjQuOTcsMTYuNjUtOS4zOS0uMDUtMTMuMzktMy4zMi0xNC4zNC0xNC4zOC0yLjI0LTE4LjMxLTMuNDUtNDIuMjQtNi4zNi02MC4wNi0yLjc5LTEzLjQtMjAuOC0xMC44Ni0zMC4wMS01LjcxLTEzLjYzLDcuODMtMTMuMDEsMjguNzQtMTMuNjksNDIuODktLjMyLDEwLjc4Ljg2LDIxLjEzLTUuNzksMjkuMjMtNC44NCw1LjU4LTEyLjkyLDcuMjQtMjAuMTIsNy45NS0xNS43MSwxLjM4LTMyLjA2LDEuMjYtNDQuMzMtNy4xNWwtLjE1LS4xWk0zMjQuNTIsNjM3LjRjNDYuNTgtMzcuMDEsNzEuMjEtMTE4LDI3LjgtMTY2LjA5LTEwLjExLTExLjIzLTIyLjQ4LTE4LjgyLTM3LjQ5LTE3LjQ5LTEwLjQ5Ljc1LTIxLjMyLDQuMTctMzAuNSw4LjctNDYuNDIsMjMuMzktNzAuNTQsODYuMTctNTcuNjQsMTM3LjQ4LDMuOTcsMTQuNjksMTIuMzIsMjkuMjMsMjQuMiwzOC4xNywyMC43OSwxNS4xOCw1Mi43NSwxNS4wMyw3My40Ni0uNjVsLjE2LS4xMlpNNzcwLjU2LDYxMy4zYzEyLjY3LTQ0LjE2LDIuMTgtOTQuMzQtMjguOTMtMTI3LjY0LTE3LjU0LTE4Ljg0LTQyLjQ1LTMzLjQzLTY4LjIxLTI1Ljk0LTEyLjAyLDMuMTMtMjMuOCw4LjYxLTMyLjA5LDE4LjE3LTExLjQ4LDE0LjAxLTE1Ljg5LDM3LjE4LTE2LjY2LDU0Ljg1LS43OSwyMy4zNCw5LjE1LDQ0Ljc5LDE2LjQxLDY2LjQ1LDguNjUsMjguMTgsMzAuMzksNTAuOTgsNTkuNjcsNTUuOTQsMTcuNTMsMy40MywzNC45Ni0uMzcsNDguODktMTIuMzYsOS40NC03LjY1LDE3LjIxLTE3Ljg4LDIwLjg3LTI5LjI4bC4wNi0uMTlaIi8+PGVsbGlwc2UgY2xhc3M9ImNscy0xIiBjeD0iNzAzLjg2IiBjeT0iNDk1IiByeD0iMTQuMjkiIHJ5PSIxOS4wNSIvPjxlbGxpcHNlIGNsYXNzPSJjbHMtMSIgY3g9IjY4MS4yNCIgY3k9IjU5Ni4xOSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIyNzIuOSIgY3k9IjQ5My44MSIgcng9IjE0LjI5IiByeT0iMTkuMDUiLz48ZWxsaXBzZSBjbGFzcz0iY2xzLTEiIGN4PSIzMTMuMzgiIGN5PSI1OTguNTciIHJ4PSIxNC4yOSIgcnk9IjE5LjA1Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjI3My4wOCA1NDUuMjMgMjg0Ljg5IDUwOC4xNSAzMDAuMDYgNTQzLjk4IDMzNy4xNCA1NTUuOCAzMDEuMyA1NzAuOTcgMjg5LjQ5IDYwOC4wNCAyNzQuMzIgNTcyLjIxIDIzNy4yNCA1NjAuMzkgMjczLjA4IDU0NS4yMyIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE1MC45MiwxMjAuMTVsOS4wNi0yOC40NSwxMS42NCwyNy40OWMxMS44MywyNy45NiwzNS4yOSw0OS4zNiw2NC4yMiw1OC41OGwyOC40NSw5LjA2LTI3LjQ5LDExLjY0Yy0yNy45NiwxMS44My00OS4zNiwzNS4yOS01OC41OCw2NC4yMmwtOS4wNiwyOC40NS0xMS42NC0yNy40OWMtMTEuODMtMjcuOTYtMzUuMjktNDkuMzYtNjQuMjItNTguNThsLTI4LjQ1LTkuMDYsMjcuNDktMTEuNjRjMjcuOTYtMTEuODMsNDkuMzYtMzUuMjksNTguNTgtNjQuMjJaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTMyLjA4LDI2MC43MmgwczAsMCwwLDBjMi4zOCwzMi4zMiwyOS42LDU3LjE1LDYyLDU2LjU1aDBzMCwwLDAsMGMtMzIuMzIsMi4zOC01Ny4xNSwyOS42LTU2LjU1LDYyaDBzMCwwLDAsMGMtMi4zOC0zMi4zMi0yOS42LTU3LjE1LTYyLTU2LjU1aDBzMCwwLDAsMGMzMi4zMi0yLjM4LDU3LjE1LTI5LjYsNTYuNTUtNjJaIi8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjY5Ni44OSA1NDYuNDIgNzA4LjcgNTA5LjM0IDcyMy44NyA1NDUuMTggNzYwLjk1IDU1Ni45OSA3MjUuMTEgNTcyLjE2IDcxMy4zIDYwOS4yMyA2OTguMTMgNTczLjQgNjYxLjA1IDU2MS41OCA2OTYuODkgNTQ2LjQyIi8+PGVsbGlwc2UgY2xhc3M9ImNscy0yIiBjeD0iMzQ3LjkiIGN5PSI2ODkuNjQiIHJ4PSI1Ny4xNCIgcnk9IjI2Ljc5Ii8+PGVsbGlwc2UgY2xhc3M9ImNscy0yIiBjeD0iNjYyLjE5IiBjeT0iNjg5LjY0IiByeD0iNTcuMTQiIHJ5PSIyNi43OSIvPjwvc3ZnPg==';
+const cur=document.createElement('img');cur.id='pCur';cur.alt='';cur.setAttribute('aria-hidden','true');document.body.appendChild(cur);
+let off={x:44,y:68};
 function setCursor(){
-  const c=tool==='brush'?'url("'+BRUSH_CUR+'") 20 4':ERASER_CUR+' 8 26';
-  cv.style.setProperty('--cur-brush',c+',crosshair');
+  if(tool==='brush'){cur.src='data:image/svg+xml,'+encodeURIComponent(BRUSH_SVG.replace(/#f19cbf/gi,color));off={x:72*.61,y:72*.945}}
+  else{cur.src=FELIZ_SVG;off={x:36,y:36}}
+}
+function moveCur(e){
+  if(e.pointerType==='touch'){cur.style.display='none';return}
+  cur.style.display='block';cur.style.transform='translate3d('+(e.clientX-off.x)+'px,'+(e.clientY-off.y)+'px,0)';
 }
 function setColor(c){color=c;tool='brush';document.getElementById('pPick').value=c;mark();setCursor()}
 function mark(){
@@ -2392,8 +2835,10 @@ function stroke(a,b){
   if(a.x===b.x&&a.y===b.y){ctx.beginPath();ctx.arc(a.x,a.y,size/2,0,7);ctx.fill()}
 }
 cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);snap();drawing=true;last=pt(e);stroke(last,last)});
-cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pt(e);stroke(last,p);last=p});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{drawing=false}));
+cv.addEventListener('pointerenter',moveCur);
+cv.addEventListener('pointerleave',()=>{if(!drawing)cur.style.display='none'});
+cv.addEventListener('pointermove',e=>{moveCur(e);if(!drawing)return;const p=pt(e);stroke(last,p);last=p});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,e=>{drawing=false;if(e.type==='pointercancel'||!cv.matches(':hover'))cur.style.display='none'}));
 document.getElementById('pUndo').onclick=()=>{const s=undo.pop();if(s)ctx.putImageData(s,0,0)};
 document.getElementById('pClear').onclick=()=>{if(confirm(lang().confirm)){snap();ctx.clearRect(0,0,cv.width,cv.height)}};
 
@@ -2412,7 +2857,208 @@ document.getElementById('pPrint').onclick=()=>{
   im.onload=()=>{document.body.classList.add('printing-paint');window.print();setTimeout(()=>document.body.classList.remove('printing-paint'),500)};
   im.src=compose();sheet.appendChild(im);
 };
+window.LM_paint={
+  hasDrawing(){const d=new Uint32Array(ctx.getImageData(0,0,cv.width,cv.height).data.buffer);for(let i=0;i<d.length;i++)if(d[i])return true;return false},
+  thumb(){const o=document.createElement('canvas');o.width=o.height=400;const c=o.getContext('2d');
+    c.fillStyle='#fff';c.fillRect(0,0,400,400);c.drawImage(cv,0,0,400,400);if(lines.complete)c.drawImage(lines,0,0,400,400);
+    return o.toDataURL('image/jpeg',.82)}
+};
 mark();setCursor();
+})();
+
+/* ---------- Reseñas: notas con calavera ---------- */
+(()=>{
+/* ---------- Moderación de reseñas (filtro local) ---------- */
+const LEET={'0':'o','1':'i','3':'e','4':'a','5':'s','7':'t','8':'b','@':'a','$':'s'};
+function modToks(s){
+  s=String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,m=>m==='̃'?m:'');
+  return s.split(/[^a-z0-9@$̃]+/).filter(Boolean).map(t=>{
+    if(/[a-z]/.test(t))t=t.replace(/[0134578@$]/g,c=>LEET[c]);
+    return t.replace(/(.)\1+/g,'$1');
+  });
+}
+const modN=w=>modToks(w)[0];
+const MOD_EXACT=new Set(('puta puto putita putito mierda joder jodete jodido carajo cabron cabrona pendejo pendeja culo culero culera verga vergon chingar chingada chingado chingue coño marica maricon marico malparido malparida gonorrea hijueputa hijoeputa hdp hpta hptas pta ptm ctm csm zorra cagar cagada idiota imbecil estupido estupida tarado tarada joto sudaca '+
+ 'porno porn pornografia pornografico nudes tetas pene vagina pija masturbacion masturbar orgasmo follar follame culiar culiado culiao '+
+ 'fuck fucking fucker motherfucker shit shitty bullshit bitch bastard asshole dick cock pussy cunt whore slut nigger nigga faggot fag tranny retard retarded dumbass jackass douche wtf stfu kys').split(' ').map(modN));
+const MOD_SUB=['hijueput','hijodeput','hijoeput','malparid','gonorrea','mierd','pendej','cabron','fuck','bitch','nigger','pussy','whore','bastard','pornogra','motherf'].map(modN);
+const MOD_PHR=['te voy a matar','te mato','matate','suicidate','muerete','ojala te mueras','kill yourself','i will kill you'].map(p=>modToks(p).join(' '));
+function modBadWords(text){
+  const t=modToks(text),cand=t.slice();
+  let run='';
+  t.forEach(x=>{
+    if(x.length===1&&/[a-z]/.test(x))run+=x;
+    else{if(run.length>=3)cand.push(run.replace(/(.)\1+/g,'$1'));run=''}
+  });
+  if(run.length>=3)cand.push(run.replace(/(.)\1+/g,'$1'));
+  for(const c of cand){
+    if(MOD_EXACT.has(c)||MOD_EXACT.has(c.replace(/s$/,'')))return true;
+    if(MOD_SUB.some(w=>c.includes(w)))return true;
+  }
+  const j=t.join(' ');
+  return MOD_PHR.some(p=>j.includes(p));
+}
+function modContact(text){
+  return /https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|co|io|me|xyz|ly|edu|info|ru)\b|@[a-z0-9_.]{3,}|\+?\d[\d\s().-]{7,}\d/i.test(text);
+}
+
+const KEY='lernmind_resenas',MAX=40;
+const COL=[['#FFF3B0','#F59E0B'],['#FFD6E8','#F19CBF'],['#E4DBFF','#7C3AED'],['#CFF3E4','#10B981'],['#FFE3C7','#F97316'],['#D6E9FF','#3B82F6']];
+const TT={
+  ES:{loc:'es-CO',anon:'Anónimo',total:n=>n+(n===1?' reseña':' reseñas'),
+    empty:'Aún no hay reseñas. ¡Sé la primera en dejar una notita! 💜',
+    pickNone:'Todavía no has pintado a Lerni. Ve a Pintar, colorea tu dibujo y vuelve aquí 🎨',
+    pickHas:'Toca tu dibujo para adjuntarlo a tu reseña.',pickOn:'¡Dibujo adjunto! Toca otra vez para quitarlo.',
+    short:'Escribe al menos 5 letras en tu reseña.',
+    badMsg:'Tu reseña tiene palabras inapropiadas. Por favor reescríbela con respeto 💜',
+    badName:'Ese nombre no es apropiado. Elige otro, por favor 💜',
+    contact:'Por seguridad no se permiten enlaces, correos ni teléfonos.',
+    ok:'¡Gracias! Tu reseña ya está en el tablero 💜',del:'Eliminar reseña',delq:'¿Eliminar esta reseña?',
+    alt:'Mi dibujo de Lerni',drawAlt:'Dibujo de Lerni',
+    rate:'Elige una puntuación de 1 a 5 estrellas.',star:n=>n+(n===1?' estrella':' estrellas'),score:n=>'Puntuación: '+n+' de 5',
+    delb:'Eliminar',hi:'¡Cuéntame qué te pareció! Aquí cuidamos las palabras, así que sé amable 💜',
+    win:t=>'¡Ojo! Puedes eliminar tu reseña solo durante 2 minutos. Te quedan '+t+' ⏳',
+    warn:t=>'⚠️ ¡Date prisa! Solo te quedan '+t+' para eliminar tu reseña. Después quedará fija.',
+    gone:'Ya pasaron los 2 minutos: tu reseña quedó fija en el tablero 📌',
+    deleted:'Listo, eliminé tu reseña. Puedes escribir otra cuando quieras 💜',late:'Ya pasaron los 2 minutos, esta reseña ya no se puede eliminar.'},
+  EN:{loc:'en-US',anon:'Anonymous',total:n=>n+(n===1?' review':' reviews'),
+    empty:'No reviews yet. Be the first to leave a little note! 💜',
+    pickNone:"You haven't painted Lerni yet. Go to Paint, color your drawing and come back here 🎨",
+    pickHas:'Tap your drawing to attach it to your review.',pickOn:'Drawing attached! Tap again to remove it.',
+    short:'Write at least 5 letters in your review.',
+    badMsg:'Your review has inappropriate words. Please rewrite it respectfully 💜',
+    badName:'That name is not appropriate. Please pick another one 💜',
+    contact:'For safety, links, emails and phone numbers are not allowed.',
+    ok:'Thank you! Your review is now on the board 💜',del:'Delete review',delq:'Delete this review?',
+    alt:'My Lerni drawing',drawAlt:'Lerni drawing',
+    rate:'Pick a rating from 1 to 5 stars.',star:n=>n+(n===1?' star':' stars'),score:n=>'Rating: '+n+' out of 5',
+    delb:'Delete',hi:'Tell me what you thought! We watch our words here, so be kind 💜',
+    win:t=>'Heads up! You can delete your review only for 2 minutes. You have '+t+' left ⏳',
+    warn:t=>'⚠️ Hurry! Only '+t+' left to delete your review. After that it stays pinned.',
+    gone:'The 2 minutes are over: your review is now pinned to the board 📌',
+    deleted:"Done, I deleted your review. You can write another whenever you like 💜",late:'The 2 minutes are over, this review can no longer be deleted.'}
+};
+const T=()=>TT[currentLang];
+const $=i=>document.getElementById(i);
+let sel=false,thumb='';
+function load(){
+  try{
+    const a=JSON.parse(localStorage.getItem(KEY)||'[]');
+    if(!Array.isArray(a))return[];
+    return a.filter(r=>r&&typeof r.m==='string'&&typeof r.t==='number').slice(0,MAX).map(r=>({
+      id:String(r.id||r.t),n:String(r.n||'').slice(0,20),t:r.t,s:Math.min(5,Math.max(0,r.s|0)),m:r.m.slice(0,180),c:Math.abs(r.c|0)%COL.length,
+      d:(typeof r.d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(r.d))?r.d:''}));
+  }catch(e){return[]}
+}
+let items=load();
+function save(){
+  let a=items.slice();
+  for(let k=0;k<5;k++){
+    try{localStorage.setItem(KEY,JSON.stringify(a));return}
+    catch(e){a=a.slice(0,Math.max(0,a.length-3))}
+  }
+}
+const WIN=120000;
+const left=r=>WIN-(Date.now()-r.t);
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+let notice='',noticeUntil=0,rate=0,active=new Set();
+function tick(){
+  const L=T(),now=Date.now();
+  let mn=null,expired=false;
+  document.querySelectorAll('.rv-delp').forEach(b=>{
+    const r=items.find(x=>x.id===b.dataset.id);
+    if(!r||left(r)<=0){expired=true;return}
+    b.querySelector('span').textContent=L.delb+' · '+fmt(left(r));
+    b.classList.toggle('low',left(r)<=30000);
+  });
+  items.forEach(r=>{if(left(r)>0&&(mn===null||left(r)<mn))mn=left(r)});
+  const was=active;active=new Set(items.filter(r=>left(r)>0).map(r=>r.id));
+  const ended=[...was].some(id=>!active.has(id)&&items.some(x=>x.id===id));
+  if(ended){notice=L.gone;noticeUntil=now+7000}
+  let txt=L.hi;
+  if(now<noticeUntil)txt=notice;
+  else if(mn!==null)txt=mn<=30000?L.warn(fmt(mn)):L.win(fmt(mn));
+  const bb=$('rvBubble');if(bb.textContent!==txt)bb.textContent=txt;
+  if(expired||ended)render();
+}
+setInterval(tick,1000);
+function drawRate(){
+  const L=T(),g=$('rvRate');g.innerHTML='';
+  for(let i=1;i<=5;i++){
+    const b=mk('button','rv-star'+(i<=rate?' on':''));b.type='button';b.setAttribute('role','radio');
+    b.setAttribute('aria-checked',String(i===rate));b.setAttribute('aria-label',L.star(i));b.title=L.star(i);
+    b.innerHTML='<svg class="fi" viewBox="0 0 576 512" aria-hidden="true"><use href="#fa-star"/></svg>';
+    b.onclick=()=>{rate=i;drawRate();say('')};g.appendChild(b);
+  }
+}
+function render(){
+  const L=T(),list=$('rvList');
+  list.innerHTML='';
+  $('rvTotal').textContent=L.total(items.length);
+  if(!items.length){
+    const w=mk('div','skull-talk rv-empty');
+    w.appendChild(mk('span','talk-skull'));w.appendChild(mk('div','bubble',L.empty));
+    list.appendChild(w);return;
+  }
+  items.forEach(r=>{
+    const c=COL[r.c],n=mk('article','rv-note');
+    n.style.background=c[0];n.style.setProperty('--c',c[1]);
+    const top=mk('div','rv-top');top.appendChild(mk('span','rv-skull'));
+    const who=mk('div','rv-who');
+    who.appendChild(mk('div','rv-name',r.n||L.anon));
+    who.appendChild(mk('div','rv-date',new Date(r.t).toLocaleDateString(L.loc,{day:'numeric',month:'short',year:'numeric'})));
+    top.appendChild(who);n.appendChild(top);
+    if(r.s){const st=mk('div','rv-stars');st.setAttribute('role','img');st.setAttribute('aria-label',L.score(r.s));
+      for(let i=1;i<=5;i++)st.insertAdjacentHTML('beforeend','<svg class="fi'+(i<=r.s?' on':'')+'" viewBox="0 0 576 512" aria-hidden="true"><use href="#fa-star"/></svg>');
+      st.appendChild(mk('b','',r.s+'/5'));n.appendChild(st)}
+    n.appendChild(mk('p','rv-text',r.m));
+    if(r.d){const im=mk('img','rv-draw');im.src=r.d;im.alt=L.drawAlt;n.appendChild(im)}
+    if(left(r)>0){
+      const f=mk('div','rv-foot'),del=mk('button','rv-delp');del.type='button';del.dataset.id=r.id;
+      del.innerHTML='<svg class="fi" viewBox="0 0 448 512" aria-hidden="true"><use href="#fa-trash-can"/></svg><span></span>';
+      del.onclick=()=>{
+        if(left(r)<=0){say(L.late);render();return}
+        if(confirm(L.delq)){items=items.filter(x=>x.id!==r.id);save();notice=L.deleted;noticeUntil=Date.now()+6000;render()}};
+      f.appendChild(del);n.appendChild(f);
+    }
+    list.appendChild(n);
+  });
+  tick();
+}
+function paintPick(){
+  const L=T(),tile=$('rvTile'),has=!tile.hidden;
+  tile.classList.toggle('on',sel);tile.setAttribute('aria-pressed',String(sel));
+  tile.setAttribute('aria-label',L.alt);$('rvThumb').alt=L.alt;
+  $('rvPickMsg').textContent=!has?L.pickNone:sel?L.pickOn:L.pickHas;
+  $('rvGoPaint').hidden=has;
+}
+function refreshPick(){
+  const P=window.LM_paint,has=!!(P&&P.hasDrawing());
+  if(has){thumb=P.thumb();$('rvThumb').src=thumb}else{thumb='';sel=false}
+  $('rvTile').hidden=!has;
+  paintPick();
+}
+function count(){$('rvCount').textContent=$('rvMsg').value.length+'/180'}
+function say(msg,ok){const e=$('rvErr');e.hidden=!msg;e.textContent=msg||'';e.classList.toggle('ok',!!ok)}
+$('rvTile').onclick=()=>{sel=!sel;paintPick()};
+$('rvMsg').addEventListener('input',count);
+$('rvSend').onclick=()=>{
+  const L=T(),name=$('rvName').value.replace(/\s+/g,' ').trim(),msg=$('rvMsg').value.trim();
+  if(msg.length<5)return say(L.short);
+  if(!rate)return say(L.rate);
+  if(modContact(name)||modContact(msg))return say(L.contact);
+  if(name&&modBadWords(name))return say(L.badName);
+  if(modBadWords(msg))return say(L.badMsg);
+  items.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:name,t:Date.now(),s:rate,m:msg,
+    c:Math.floor(Math.random()*COL.length),d:(sel&&thumb)?thumb:''});
+  if(items.length>MAX)items.length=MAX;
+  save();render();
+  $('rvName').value='';$('rvMsg').value='';count();sel=false;rate=0;drawRate();refreshPick();
+  say(L.ok,true);setTimeout(()=>{if($('rvErr').classList.contains('ok'))say('')},4500);
+};
+function relang(){notice='';noticeUntil=0;drawRate();render();refreshPick();say('');count()}
+window.LM_rv={refresh:refreshPick,relang:relang};
+drawRate();render();refreshPick();
 })();
 
 /* ---------- Guía de Lerni: mascota grande ---------- */
@@ -2429,7 +3075,7 @@ const TL={
 const TM={
   ES:[
     "¡Hola! 👋 Soy Lerni, la mascota de LernMind 💜",
-    "Este es el menú: desde aquí entras a los 5 módulos, a tu plan de hábitos y a los créditos.",
+    "Este es el menú: desde aquí entras a los 5 módulos, a tu plan de hábitos, a las reseñas y a los créditos.",
     "Con este botón cambias toda la página entre español e inglés 🌎.",
     "Esta es la pantalla de inicio: te da la bienvenida y resume de qué trata LernMind.",
     "Aquí están los 5 módulos de aprendizaje. Puedes entrar a cualquiera con un clic.",
@@ -2441,12 +3087,13 @@ const TM={
     "Al final de cada módulo me encuentras con «Tu consejo para hoy». Con «Sumar a mi plan» lo guardas.",
     "En «Mi plan» eliges tus hábitos y descargas o imprimes tu plan personal 📝.",
     "Módulo 6: pinta a Lerni como quieras con el pincel y luego guarda o imprime tu dibujo 🎨.",
+    "Módulo 7: aquí dejas tu reseña en una notita con calavera. ¡Puedes adjuntar el dibujo que pintaste! Eso sí, sin groserías 💜.",
     ["Y aquí están los créditos del proyecto. ¡Ya conoces todo LernMind! 🎉",
      "¡Muchas gracias por recorrer LernMind conmigo! 💜 ¿Quieres calificar tu experiencia de 1 a 5 calaveras?"]
   ],
   EN:[
     "Hi there! 👋 I'm Lerni, the LernMind mascot 💜",
-    "This is the menu: from here you reach the 5 modules, your habit plan and the credits.",
+    "This is the menu: from here you reach the 5 modules, your habit plan, the reviews and the credits.",
     "With this button you switch the whole page between Spanish and English 🌎.",
     "This is the home screen: it welcomes you and sums up what LernMind is about.",
     "Here are the 5 learning modules. You can enter any of them with one click.",
@@ -2458,6 +3105,7 @@ const TM={
     "At the end of each module you'll find me with “Your tip for today”. Tap “Add to my plan” to save it.",
     "In “My plan” you pick your habits and download or print your personal plan 📝.",
     "Module 6: paint Lerni any way you like with the brush, then save or print your drawing 🎨.",
+    "Module 7: here you leave your review on a little skull note. You can attach the drawing you painted! No bad words though 💜.",
     ["And here are the project credits. Now you know all of LernMind! 🎉",
      "Thank you so much for exploring LernMind with me! 💜 Would you like to rate your experience from 1 to 5 skulls?"]
   ]
@@ -2476,6 +3124,7 @@ const TS=[
   {tab:'mental',sel:'#mental .tip-day'},
   {tab:'plan',sel:'#plan .grid-2'},
   {tab:'pintar',sel:'#pintar .grid-2'},
+  {tab:'resenas',sel:'#resenas .grid-2'},
   {tab:'creditos',sel:'#ratingCard',rate:true}
 ];
 let tourOn=false,tStep=0,tBusy=false,tRated=0,spotEl=null,tToken=0;
