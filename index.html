@@ -3251,7 +3251,7 @@ $('rvTile').onclick=()=>{sel=!sel;paintPick()};
 $('rvMsg').addEventListener('input',count);
 function errMsg(e){
   const L=T(),c=e&&e.code;
-  return c==='impersona'?L.impersona:c==='badMsg'?L.badMsg:c==='badName'?L.badName:c==='contact'?L.contact:c==='rate'?L.wait:L.net;
+  return c==='impersona'?L.impersona:c==='badMsg'?L.badMsg:c==='badName'?L.badName:c==='contact'?L.contact:c==='rate'?L.wait:(c?L.net+' ['+c+']':L.net);
 }
 function publish(p,pin){
   const k=newKey(),btn=$('rvSend');btn.disabled=true;
