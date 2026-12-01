@@ -3109,9 +3109,8 @@ async function localApi(method,b){
     localStorage.setItem(LK,'{"n":0,"u":0}');
   };
   if(method==='POST'){
-    const owner=isOwnerName(b.n||'');
+    const owner=isOwnerName(b.n||'')||modImpersona(b.n||'',true)||modImpersona(b.m||'',false);
     if(owner)await pinOk(b.pin);
-    else if(modImpersona(b.n||'',true))err('impersona');
     return {id:now.toString(36)+Math.random().toString(36).slice(2,8),t:now,v:owner?1:0};
   }
   if(method==='DELETE'){await pinOk(b.pin);return {ok:true}}
@@ -3128,7 +3127,7 @@ const TT={
     badMsg:'Tu reseña tiene palabras inapropiadas. Por favor reescríbela con respeto 💜',
     badName:'Ese nombre no es apropiado. Elige otro, por favor 💜',
     contact:'Por seguridad no se permiten enlaces, correos ni teléfonos.',
-    pinTitle:'Nombre verificado',pinMsg:'¡Hola! Para publicar con este nombre necesito tu contraseña 💜',pinLbl:'Contraseña',pinOkB:'Verificar y publicar',pinCancel:'Cancelar',
+    pinTitle:'Nombre verificado',pinMsg:'¡Hola! Para publicar como creadora o con este nombre necesito tu contraseña. Así evitamos suplantaciones 💜',pinLbl:'Contraseña',pinOkB:'Verificar y publicar',pinCancel:'Cancelar',
     pinBad:'Contraseña incorrecta. Inténtalo de nuevo.',pinLock:'Demasiados intentos. Espera unos minutos e inténtalo otra vez.',pinEmpty:'Escribe la contraseña.',pinOff:'La verificación todavía no está activada en el servidor.',verified:'Cuenta verificada',
     impersona:'No se permite presentarse como creador, administrador o parte del equipo de LernMind. Usa tu propio nombre 💜',
     net:'No pudimos publicar tu reseña. Revisa tu conexión e inténtalo de nuevo.',wait:'Espera unos segundos antes de publicar otra reseña.',
@@ -3148,7 +3147,7 @@ const TT={
     badMsg:'Your review has inappropriate words. Please rewrite it respectfully 💜',
     badName:'That name is not appropriate. Please pick another one 💜',
     contact:'For safety, links, emails and phone numbers are not allowed.',
-    pinTitle:'Verified name',pinMsg:'Hi! To post with this name I need your password 💜',pinLbl:'Password',pinOkB:'Verify and post',pinCancel:'Cancel',
+    pinTitle:'Verified name',pinMsg:'Hi! To post as the creator or with this name I need your password. This prevents impersonation 💜',pinLbl:'Password',pinOkB:'Verify and post',pinCancel:'Cancel',
     pinBad:'Wrong password. Please try again.',pinLock:'Too many attempts. Wait a few minutes and try again.',pinEmpty:'Type the password.',pinOff:'Verification is not enabled on the server yet.',verified:'Verified account',
     impersona:'You cannot present yourself as a creator, admin or member of the LernMind team. Please use your own name 💜',
     net:'We could not publish your review. Check your connection and try again.',wait:'Please wait a few seconds before posting another review.',
@@ -3351,8 +3350,7 @@ $('rvSend').onclick=()=>{
   if(modContact(name)||modContact(msg))return say(L.contact);
   if(name&&modBadWords(name))return say(L.badName);
   if(modBadWords(msg))return say(L.badMsg);
-  const owner=isOwnerName(name);
-  if(!owner&&(modImpersona(name,true)||modImpersona(msg,false)))return say(L.impersona);
+  const owner=isOwnerName(name)||modImpersona(name,true)||modImpersona(msg,false);
   const p={name,msg,s:tRated,att:(sel&&thumb)?thumb:'',nd:(thumb&&!sel)?1:0,c:Math.floor(Math.random()*COL.length)};
   if(owner)return openPin(pin=>publish(p,pin));
   publish(p,'').catch(e=>{console.warn(e);say(errMsg(e))});
