@@ -3081,6 +3081,7 @@ const TT={
     badMsg:'Tu reseña tiene palabras inapropiadas. Por favor reescríbela con respeto 💜',
     badName:'Ese nombre no es apropiado. Elige otro, por favor 💜',
     contact:'Por seguridad no se permiten enlaces, correos ni teléfonos.',
+    delTitle:'Eliminar reseña',delMsg:'Para eliminar una reseña necesito la contraseña. Así evitamos suplantaciones y que se borren reseñas ajenas 💜',delOk:'Verificar y eliminar',delNo:'No autorizado. Para evitar suplantaciones, solo se puede eliminar una reseña con la contraseña correcta.',
     pinTitle:'Nombre verificado',pinMsg:'¡Hola! Para publicar como creadora o con este nombre necesito tu contraseña. Así evitamos suplantaciones 💜',pinLbl:'Contraseña',pinOkB:'Verificar y publicar',pinCancel:'Cancelar',
     pinBad:'Contraseña incorrecta. Inténtalo de nuevo.',pinLock:'Demasiados intentos. Espera unos minutos e inténtalo otra vez.',pinEmpty:'Escribe la contraseña.',pinOff:'La verificación todavía no está activada en el servidor.',verified:'Cuenta verificada',
     impersona:'No se permite presentarse como creador, administrador o parte del equipo de LernMind. Usa tu propio nombre 💜',
@@ -3092,7 +3093,7 @@ const TT={
     win:t=>'¡Ojo! Puedes eliminar tu reseña solo durante 2 minutos. Te quedan '+t+' ⏳',
     warn:t=>'⚠️ ¡Date prisa! Solo te quedan '+t+' para eliminar tu reseña. Después quedará fija.',
     gone:'Ya pasaron los 2 minutos: tu reseña quedó fija en el tablero 📌',
-    deleted:'Listo, eliminé tu reseña. Puedes escribir otra cuando quieras 💜',late:'Ya pasaron los 2 minutos, esta reseña ya no se puede eliminar.'},
+    deleted:'Listo, la reseña fue eliminada 💜',late:'Ya pasaron los 2 minutos, esta reseña ya no se puede eliminar.'},
   EN:{loc:'en-US',anon:'Anonymous',total:n=>n+(n===1?' review':' reviews'),
     empty:'No reviews yet. Be the first to leave a little note! 💜',
     pickNone:"You haven't painted Lerni yet. Go to Paint, color your drawing and come back here 🎨",
@@ -3101,6 +3102,7 @@ const TT={
     badMsg:'Your review has inappropriate words. Please rewrite it respectfully 💜',
     badName:'That name is not appropriate. Please pick another one 💜',
     contact:'For safety, links, emails and phone numbers are not allowed.',
+    delTitle:'Delete review',delMsg:'I need the password to delete a review. This prevents impersonation and stops other people from deleting reviews that are not theirs 💜',delOk:'Verify and delete',delNo:'Not authorized. To prevent impersonation, a review can only be deleted with the correct password.',
     pinTitle:'Verified name',pinMsg:'Hi! To post as the creator or with this name I need your password. This prevents impersonation 💜',pinLbl:'Password',pinOkB:'Verify and post',pinCancel:'Cancel',
     pinBad:'Wrong password. Please try again.',pinLock:'Too many attempts. Wait a few minutes and try again.',pinEmpty:'Type the password.',pinOff:'Verification is not enabled on the server yet.',verified:'Verified account',
     impersona:'You cannot present yourself as a creator, admin or member of the LernMind team. Please use your own name 💜',
@@ -3112,7 +3114,7 @@ const TT={
     win:t=>'Heads up! You can delete your review only for 2 minutes. You have '+t+' left ⏳',
     warn:t=>'⚠️ Hurry! Only '+t+' left to delete your review. After that it stays pinned.',
     gone:'The 2 minutes are over: your review is now pinned to the board 📌',
-    deleted:"Done, I deleted your review. You can write another whenever you like 💜",late:'The 2 minutes are over, this review can no longer be deleted.'}
+    deleted:"Done, the review was deleted 💜",late:'The 2 minutes are over, this review can no longer be deleted.'}
 };
 const T=()=>TT[currentLang];
 const $=i=>document.getElementById(i);
@@ -3176,23 +3178,8 @@ const left=r=>WIN-(Date.now()-r.t);
 const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 let notice='',noticeUntil=0,active=new Set();
 function tick(){
-  const L=T(),now=Date.now();
-  let mn=null,expired=false;
-  document.querySelectorAll('.rv-delp').forEach(b=>{
-    const r=items.find(x=>x.id===b.dataset.id);
-    if(!r||left(r)<=0){expired=true;return}
-    b.querySelector('span').textContent=L.delb+' · '+fmt(left(r));
-    b.classList.toggle('low',left(r)<=30000);
-  });
-  items.forEach(r=>{if(isMine(r)&&left(r)>0&&(mn===null||left(r)<mn))mn=left(r)});
-  const was=active;active=new Set(items.filter(r=>isMine(r)&&left(r)>0).map(r=>r.id));
-  const ended=[...was].some(id=>!active.has(id)&&items.some(x=>x.id===id));
-  if(ended){notice=L.gone;noticeUntil=now+7000}
-  let txt=L.hi;
-  if(now<noticeUntil)txt=notice;
-  else if(mn!==null)txt=mn<=30000?L.warn(fmt(mn)):L.win(fmt(mn));
-  const bb=$('rvBubble');if(bb.textContent!==txt)bb.textContent=txt;
-  if(expired||ended)render();
+  const L=T(),txt=Date.now()<noticeUntil?notice:L.hi;
+  const bb=$('rvBubble');if(bb&&bb.textContent!==txt)bb.textContent=txt;
 }
 setInterval(tick,1000);
 function drawRate(){
@@ -3230,12 +3217,13 @@ function render(){
     body.appendChild(mk('p','rv-text',r.m));
     if(r.d){const mi=mk('div','rv-mini'),im=mk('img','rv-draw');im.src=r.d;im.alt=L.drawAlt;mi.appendChild(im);mi.appendChild(mk('span','',L.miniCap));body.appendChild(mi)}
     n.appendChild(body);
-    if(isMine(r)&&left(r)>0){
+    {
       const f=mk('div','rv-foot'),del=mk('button','rv-delp');del.type='button';del.dataset.id=r.id;
-      del.innerHTML='<svg class="fi" viewBox="0 0 448 512" aria-hidden="true"><use href="#fa-trash-can"/></svg><span></span>';
-      del.onclick=()=>{
-        if(left(r)<=0){say(L.late);render();return}
-        if(confirm(L.delq)){api('DELETE',{id:r.id,k:mine[r.id]}).catch(e=>console.warn(e));items=items.filter(x=>x.id!==r.id);delete mine[r.id];saveMine();save();notice=L.deleted;noticeUntil=Date.now()+6000;render()}};
+      del.innerHTML='<svg class="fi" viewBox="0 0 448 512" aria-hidden="true"><use href="#fa-trash-can"/></svg><span>'+L.delb+'</span>';
+      del.onclick=()=>openPin(pin=>api('DELETE',{id:r.id,pin}).then(()=>{
+        items=items.filter(x=>x.id!==r.id);delete mine[r.id];saveMine();save();
+        notice=L.deleted;noticeUntil=Date.now()+6000;render();
+      }),'del');
       f.appendChild(del);n.appendChild(f);
     }
     list.appendChild(n);
@@ -3277,10 +3265,11 @@ function publish(p,pin){
   })).finally(()=>{btn.disabled=false});
 }
 /* Ventana de contraseña (mismo estilo de la página) */
-function openPin(submit){
+function openPin(submit,mode){
   const L=T(),ov=$('pinOv'),inp=$('pinIn'),er=$('pinErr'),ok=$('pinOk'),cancel=$('pinCancel');
-  $('pinTitle').textContent=L.pinTitle;$('pinMsg').textContent=L.pinMsg;$('pinLbl').textContent=L.pinLbl;
-  ok.textContent=L.pinOkB;cancel.textContent=L.pinCancel;
+  const del=mode==='del';
+  $('pinTitle').textContent=del?L.delTitle:L.pinTitle;$('pinMsg').textContent=del?L.delMsg:L.pinMsg;$('pinLbl').textContent=L.pinLbl;
+  ok.textContent=del?L.delOk:L.pinOkB;cancel.textContent=L.pinCancel;
   inp.value='';er.hidden=true;ov.hidden=false;setTimeout(()=>inp.focus(),50);
   const close=()=>{ov.hidden=true;inp.value=''};
   const go=()=>{
@@ -3289,7 +3278,7 @@ function openPin(submit){
     ok.disabled=true;er.hidden=true;
     submit(pin).then(close).catch(e=>{
       const c=e&&e.code;
-      er.textContent=c==='pin_bad'?L.pinBad:c==='pin_locked'?L.pinLock:c==='pin_required'?L.pinOff:errMsg(e);
+      er.textContent=c==='pin_bad'?(del?L.delNo:L.pinBad):c==='pin_locked'?L.pinLock:c==='pin_required'?L.pinOff:errMsg(e);
       er.hidden=false;if(c==='pin_bad'){inp.select()}
     }).finally(()=>{ok.disabled=false});
   };
